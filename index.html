@@ -1,0 +1,1957 @@
+<!doctype html>
+<html lang="ko" data-theme="dark" data-accent="5">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One UI 9.0 · Lenovo</title>
+<script>
+(() => {
+  const root = document.documentElement;
+  let lang = new URLSearchParams(location.search).get('lang');
+  try {
+    if (localStorage.getItem('oneui_changelog_theme') === 'light') root.dataset.theme = 'light';
+    const a = localStorage.getItem('oneui_changelog_accent');
+    if (/^[0-6]$/.test(a)) root.dataset.accent = a;
+    if (!['ko','en'].includes(lang)) lang = localStorage.getItem('oneui_changelog_lang');
+  } catch {}
+  root.lang = lang === 'en' ? 'en' : 'ko';
+})();
+</script>
+<style>
+:root {
+  --r-section: 22px;
+  --r-hero: 26px;
+  --r-chrome: 22px;
+  --glass-section: #212736B8;
+  --glass-hero: #242B3B94;
+  --glass-chrome: #1D2230B8;
+  --size-display: 28px;
+  --size-heading: 22px;
+  --size-title: 16px;
+  --size-muted: 13px;
+  --size-caption: 12px;
+  --size-eyebrow: 11px;
+  --size-pill: 12px;
+  --size-body: 13px;
+  --t-enter: 220ms;
+  --t-leave: 300ms;
+  --t-hero: 680ms;
+  --t-slide: 240ms;
+  --t-down: 120ms;
+  --t-up: 280ms;
+  --font-text: 'Segoe UI Variable Text','Segoe UI','Malgun Gothic',system-ui,sans-serif;
+  --font-display: 'Segoe UI Variable Display','Segoe UI','Malgun Gothic',system-ui,sans-serif;
+  --font-mono: 'Cascadia Mono','Consolas','Malgun Gothic',monospace;
+  --rim-width: 1px;
+  --r-pill: 11px;
+  --pad-pill: 4px 10px;
+  --pad-section: 18px;
+  --gap-section: 10px;
+  --gap-page: 12px;
+  --gap-pane: 18px;
+  --hero-pad: 20px 24px;
+  --chrome-pad: 12px 18px;
+  --pane-max: 964px;
+  --prose-max: 848px;
+  --ease: cubic-bezier(0.3333333333,1,0.6666666667,1);
+  --rim-normal: linear-gradient(to bottom, #FFFFFF48 0%, #FFFFFF2B 30%, #FFFFFF21 72%, #FFFFFF2E 100%);
+  --sheen: linear-gradient(to bottom, #FFFFFF14 0%, #FFFFFF05 16%, #FFFFFF00 45%, #0000000D 100%);
+  --bg: #141720;
+  --card: #1B202C;
+  --text: #F6F7FA;
+  --edge: #2A3244;
+  --ok: #7CE0AE;
+  --warn: #F4C87A;
+  --danger: #F28A8A;
+  --info: #8BCEEE;
+  --muted: #B3BCCB;
+}
+:root[data-theme="light"] {
+  --bg: #F6F7FA;
+  --card: #FFFFFF;
+  --text: #141720;
+  --edge: #2A3244;
+  --ok: #487C67;
+  --warn: #836E4C;
+  --danger: #A06063;
+  --info: #52768B;
+  --muted: #6C727F;
+}
+:root[data-accent="0"] {
+  --primary: #E47C83;
+  --light1: #C25D66;
+  --light2: #4D2E38;
+  --ink: #140809;
+  --secondary: #9CB8DE;
+  --tertiary: #EFB58E;
+  --accent-border: #CF7077;
+  --rim: #F9E0E1;
+  --accent: #E47C83;
+  --hero-rim: linear-gradient(to bottom, #F9E0E170 0%, #F9E0E13B 35%, #F9E0E12B 72%, #F9E0E140 100%);
+  --hero-wash: linear-gradient(to bottom right, #E47C8324 0%, #E47C830B 50%, #E47C8300 100%);
+  --ambient: radial-gradient(circle var(--ambient-radius-2) at 52% 38%, #EFB58E14 0%, #EFB58E06 55%, #EFB58E00 100%), radial-gradient(circle var(--ambient-radius-1) at 16% 88%, #4D2E3861 0%, #4D2E3826 44%, #4D2E3809 78%, #4D2E3800 100%), radial-gradient(circle var(--ambient-radius-0) at 84% 8%, #C25D6640 0%, #C25D661A 38%, #C25D6606 76%, #C25D6600 100%);
+  --ambient-radius-0: 60vmax;
+  --ambient-radius-1: 58vmax;
+  --ambient-radius-2: 48vmax;
+}
+:root[data-accent="0"][data-theme="light"] {
+  --accent: #A45D65;
+}
+:root[data-accent="1"] {
+  --primary: #F2A7C9;
+  --light1: #C8729A;
+  --light2: #4B3046;
+  --ink: #14090F;
+  --secondary: #9CB8DE;
+  --tertiary: #B5A5D5;
+  --accent-border: #CE6C99;
+  --rim: #FCEAF2;
+  --accent: #F2A7C9;
+  --hero-rim: linear-gradient(to bottom, #FCEAF270 0%, #FCEAF23B 35%, #FCEAF22B 72%, #FCEAF240 100%);
+  --hero-wash: linear-gradient(to bottom right, #F2A7C924 0%, #F2A7C90B 50%, #F2A7C900 100%);
+  --ambient: radial-gradient(circle var(--ambient-radius-2) at 52% 38%, #B5A5D514 0%, #B5A5D506 55%, #B5A5D500 100%), radial-gradient(circle var(--ambient-radius-1) at 16% 88%, #4B304661 0%, #4B304626 44%, #4B304609 78%, #4B304600 100%), radial-gradient(circle var(--ambient-radius-0) at 84% 8%, #C8729A40 0%, #C8729A1A 38%, #C8729A06 76%, #C8729A00 100%);
+  --ambient-radius-0: 60vmax;
+  --ambient-radius-1: 58vmax;
+  --ambient-radius-2: 48vmax;
+}
+:root[data-accent="1"][data-theme="light"] {
+  --accent: #8E667D;
+}
+:root[data-accent="2"] {
+  --primary: #7FCBB9;
+  --light1: #4F9E8C;
+  --light2: #284742;
+  --ink: #071210;
+  --secondary: #9CB8DE;
+  --tertiary: #B5A5D5;
+  --accent-border: #4C9D8B;
+  --rim: #E0F3EE;
+  --accent: #7FCBB9;
+  --hero-rim: linear-gradient(to bottom, #E0F3EE70 0%, #E0F3EE3B 35%, #E0F3EE2B 72%, #E0F3EE40 100%);
+  --hero-wash: linear-gradient(to bottom right, #7FCBB924 0%, #7FCBB90B 50%, #7FCBB900 100%);
+  --ambient: radial-gradient(circle var(--ambient-radius-2) at 52% 38%, #B5A5D514 0%, #B5A5D506 55%, #B5A5D500 100%), radial-gradient(circle var(--ambient-radius-1) at 16% 88%, #28474261 0%, #28474226 44%, #28474209 78%, #28474200 100%), radial-gradient(circle var(--ambient-radius-0) at 84% 8%, #4F9E8C40 0%, #4F9E8C1A 38%, #4F9E8C06 76%, #4F9E8C00 100%);
+  --ambient-radius-0: 60vmax;
+  --ambient-radius-1: 58vmax;
+  --ambient-radius-2: 48vmax;
+}
+:root[data-accent="2"][data-theme="light"] {
+  --accent: #4E7973;
+}
+:root[data-accent="3"] {
+  --primary: #F2E58E;
+  --light1: #C4B558;
+  --light2: #46442D;
+  --ink: #131207;
+  --secondary: #8FC5B9;
+  --tertiary: #9CB8DE;
+  --accent-border: #9B8D34;
+  --rim: #FCF9E4;
+  --accent: #F2E58E;
+  --hero-rim: linear-gradient(to bottom, #FCF9E470 0%, #FCF9E43B 35%, #FCF9E42B 72%, #FCF9E440 100%);
+  --hero-wash: linear-gradient(to bottom right, #F2E58E24 0%, #F2E58E0B 50%, #F2E58E00 100%);
+  --ambient: radial-gradient(circle var(--ambient-radius-2) at 52% 38%, #9CB8DE14 0%, #9CB8DE06 55%, #9CB8DE00 100%), radial-gradient(circle var(--ambient-radius-1) at 16% 88%, #46442D61 0%, #46442D26 44%, #46442D09 78%, #46442D00 100%), radial-gradient(circle var(--ambient-radius-0) at 84% 8%, #C4B55840 0%, #C4B5581A 38%, #C4B55806 76%, #C4B55800 100%);
+  --ambient-radius-0: 60vmax;
+  --ambient-radius-1: 58vmax;
+  --ambient-radius-2: 48vmax;
+}
+:root[data-accent="3"][data-theme="light"] {
+  --accent: #777351;
+}
+:root[data-accent="4"] {
+  --primary: #82AD78;
+  --light1: #5A8850;
+  --light2: #2D4533;
+  --ink: #081008;
+  --secondary: #8FC5B9;
+  --tertiary: #9CB8DE;
+  --accent-border: #68985D;
+  --rim: #E1EBDF;
+  --accent: #82AD78;
+  --hero-rim: linear-gradient(to bottom, #E1EBDF70 0%, #E1EBDF3B 35%, #E1EBDF2B 72%, #E1EBDF40 100%);
+  --hero-wash: linear-gradient(to bottom right, #82AD7824 0%, #82AD780B 50%, #82AD7800 100%);
+  --ambient: radial-gradient(circle var(--ambient-radius-2) at 52% 38%, #9CB8DE14 0%, #9CB8DE06 55%, #9CB8DE00 100%), radial-gradient(circle var(--ambient-radius-1) at 16% 88%, #2D453361 0%, #2D453326 44%, #2D453309 78%, #2D453300 100%), radial-gradient(circle var(--ambient-radius-0) at 84% 8%, #5A885040 0%, #5A88501A 38%, #5A885006 76%, #5A885000 100%);
+  --ambient-radius-0: 60vmax;
+  --ambient-radius-1: 58vmax;
+  --ambient-radius-2: 48vmax;
+}
+:root[data-accent="4"][data-theme="light"] {
+  --accent: #5C795A;
+}
+:root[data-accent="5"] {
+  --primary: #6EA6D8;
+  --light1: #4780B5;
+  --light2: #2A3E54;
+  --ink: #070C12;
+  --secondary: #8FC5B9;
+  --tertiary: #B5A5D5;
+  --accent-border: #5591C6;
+  --rim: #DCEAF6;
+  --accent: #6EA6D8;
+  --hero-rim: linear-gradient(to bottom, #DCEAF670 0%, #DCEAF63B 35%, #DCEAF62B 72%, #DCEAF640 100%);
+  --hero-wash: linear-gradient(to bottom right, #6EA6D824 0%, #6EA6D80B 50%, #6EA6D800 100%);
+  --ambient: radial-gradient(circle var(--ambient-radius-2) at 52% 38%, #B5A5D514 0%, #B5A5D506 55%, #B5A5D500 100%), radial-gradient(circle var(--ambient-radius-1) at 16% 88%, #2A3E5461 0%, #2A3E5426 44%, #2A3E5409 78%, #2A3E5400 100%), radial-gradient(circle var(--ambient-radius-0) at 84% 8%, #4780B540 0%, #4780B51A 38%, #4780B506 76%, #4780B500 100%);
+  --ambient-radius-0: 60vmax;
+  --ambient-radius-1: 58vmax;
+  --ambient-radius-2: 48vmax;
+}
+:root[data-accent="5"][data-theme="light"] {
+  --accent: #4F7599;
+}
+:root[data-accent="6"] {
+  --primary: #A68BCB;
+  --light1: #7B60A3;
+  --light2: #3D3154;
+  --ink: #0E0A14;
+  --secondary: #8FC5B9;
+  --tertiary: #9CB8DE;
+  --accent-border: #9C7FC5;
+  --rim: #EAE3F3;
+  --accent: #A68BCB;
+  --hero-rim: linear-gradient(to bottom, #EAE3F370 0%, #EAE3F33B 35%, #EAE3F32B 72%, #EAE3F340 100%);
+  --hero-wash: linear-gradient(to bottom right, #A68BCB24 0%, #A68BCB0B 50%, #A68BCB00 100%);
+  --ambient: radial-gradient(circle var(--ambient-radius-2) at 52% 38%, #9CB8DE14 0%, #9CB8DE06 55%, #9CB8DE00 100%), radial-gradient(circle var(--ambient-radius-1) at 16% 88%, #3D315461 0%, #3D315426 44%, #3D315409 78%, #3D315400 100%), radial-gradient(circle var(--ambient-radius-0) at 84% 8%, #7B60A340 0%, #7B60A31A 38%, #7B60A306 76%, #7B60A300 100%);
+  --ambient-radius-0: 60vmax;
+  --ambient-radius-1: 58vmax;
+  --ambient-radius-2: 48vmax;
+}
+:root[data-accent="6"][data-theme="light"] {
+  --accent: #7C6999;
+}
+
+* { box-sizing:border-box; min-width:0 }
+html { color-scheme:dark; background:var(--bg); color:var(--text); overflow-wrap:anywhere;
+  --line:var(--edge); --tile:#222939; --rim-top:#FFFFFF48; --soft:#DAE0EC; --control:#828DA1;
+  scroll-padding-top:100px }
+html[data-theme="light"] { color-scheme:light; --line:#D7DDE6; --tile:#F2F5F9; --soft:#38465B;
+  --rim-top:#fff; --control:#70798B }
+html[lang=ko] [lang=en]:not(button),html[lang=en] [lang=ko]:not(button),[hidden] { display:none!important }
+body { margin:0 auto; max-width:calc(var(--pane-max) + 48px); padding:18px 24px;
+  font:1rem/1.62 var(--font-text); word-break:keep-all }
+:lang(en) { word-break:normal }
+h1,h2,h3,p,figure,ul,ol { margin:0 }
+h1,h2,h3,.version { font-family:var(--font-display); line-height:1.35; letter-spacing:-.025em }
+h1 { font-size:clamp(1.6rem,4vw,2.2rem); margin:6px 0 10px }
+h2,.version { font-size:1.375rem }
+h3 { font-size:1.025rem }
+button,select,summary { color:inherit; font:600 .89rem/1.4 var(--font-text); cursor:pointer;
+  background:transparent; border:0; border-radius:11px; padding:9px 13px; transition:background-color 220ms var(--ease) }
+button,select { max-width:100%; overflow-wrap:anywhere }
+select { background:var(--card); border:1px solid var(--control); color:var(--text); padding:7px 10px }
+a,.inline-link-btn { color:var(--accent); text-decoration:underline; text-underline-offset:3px }
+.inline-link-btn { padding:2px }
+:focus-visible { outline:2px solid var(--text); outline-offset:3px }
+::selection,.solid,[aria-selected=true],[aria-pressed=true],.badge { background:var(--primary); color:var(--ink) }
+.solid,[aria-selected=true],[aria-pressed=true] { box-shadow:inset 0 0 0 1px var(--ink) }
+svg { display:block; flex:none; width:1.3em; height:1.3em; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
+.sprite { position:absolute; width:0; height:0 }
+.flex,.bar,.tabs,.prefs,.picker,.toc,.action,.meta,.sizes,.cap { display:flex; align-items:center; flex-wrap:wrap; gap:10px }
+.top { justify-content:space-between; margin-bottom:14px }
+.tabs,.langs { gap:3px; background:var(--card); border:1px solid var(--line); border-radius:15px; padding:4px }
+.tabs button,.prefs button,.action { display:inline-flex; align-items:center; gap:7px; justify-content:center }
+.prefs { gap:12px }
+.langs button { padding:7px 10px; font-size:.82rem }
+.picker { gap:1px }
+.picker button { width:30px; height:36px; padding:0 }
+.picker span { width:21px; height:21px; border-radius:50%; background:var(--dot); color:var(--dot-ink);
+  display:grid; place-items:center; box-shadow:inset 0 0 0 1px #0004 }
+.picker svg { width:15px; height:15px; stroke-width:3; visibility:hidden }
+[aria-checked=true] span { outline:2px solid var(--text); outline-offset:2px }
+[aria-checked=true] svg { visibility:visible }
+#theme { padding:9px; border:1px solid var(--control); background:var(--card); color:var(--text) }
+[data-theme=dark] #moon,[data-theme=light] #sun { display:none }
+.hero { background:var(--hero-wash) padding-box,var(--hero-rim) border-box; border:1px solid transparent;
+  border-radius:var(--r-hero); position:relative; isolation:isolate; padding:24px 28px; margin-bottom:12px }
+.hero::before { content:""; position:absolute; inset:0; border-radius:25px; z-index:-1;
+  background:var(--hero-wash),var(--ambient) no-repeat,var(--card) }
+[data-theme=light] .hero { border-color:var(--line); background:var(--card) }
+[data-theme=light] .hero::before { background:var(--hero-wash) }
+.hero-line { display:grid; align-items:center; grid-template-columns:1fr 24%; gap:12px }
+.art { width:100%; height:auto; color:var(--primary); stroke-width:1.5 }
+.eyebrow { font:bold .75rem/1.5 var(--font-text); letter-spacing:.13em }
+.hero p { font-size:.94rem; text-wrap:pretty }
+.devices { margin-top:14px; gap:6px 20px; font-size:.85rem; font-weight:600 }
+.devices span,.stat b,.cap { display:flex; align-items:center; gap:7px }
+.devices svg { color:var(--primary) }
+[data-theme=light] .devices svg { color:var(--accent) }
+.bar,.toc { position:sticky; z-index:3; top:0; background:var(--bg); padding:10px 2px; margin:0 0 8px; gap:14px }
+.bar label { display:flex; gap:8px; align-items:center; font-size:.85rem; font-weight:600 }
+.bar select { width:162px }
+.action { margin-left:auto; font-size:.85rem; background:var(--tile); border:1px solid var(--control) }
+.toc { justify-content:space-evenly; gap:4px }
+.toc a { color:var(--text); text-decoration:none; font-size:.9rem; font-weight:600; padding:7px 10px; border-radius:11px }
+.toc b { color:var(--accent); margin-right:8px; font-variant-numeric:tabular-nums }
+.panel,.stat { border-radius:var(--r-section); background:var(--card); border:1px solid var(--line);
+  border-top-color:var(--rim-top); box-shadow:0 4px 12px #10172808 }
+.panel { margin-bottom:14px; padding:24px 26px }
+.badge { border-radius:11px; font:700 .765rem/1.45 var(--font-text); padding:4px 10px; letter-spacing:normal }
+.card { padding:0 }
+.disclose { display:block; width:100%; text-align:left; padding:20px 26px; border-radius:22px }
+.version { font-weight:700 }
+.meta { gap:7px 12px }
+.date,.tool-tag { color:var(--muted); font-size:.83rem; font-weight:500 }
+.date { margin-left:auto; font-variant-numeric:tabular-nums }
+.chev { width:22px; height:22px; color:var(--soft) }
+[aria-expanded=true] .chev,details[open] summary svg { transform:rotate(180deg) }
+.description { display:block; margin:7px 28px 0 0; color:var(--soft); font-size:.96rem; font-weight:400; line-height:1.6; text-wrap:pretty }
+.body { padding:0 26px 24px }
+.block { padding:20px 0; border-top:1px solid var(--line) }
+.block h3 { margin-bottom:14px; flex-wrap:wrap }
+ul,ol { padding-inline-start:1.4em }
+li::marker { color:var(--accent) }
+li+li { margin-top:10px }
+li,.note,.tile,.case p,.case ol,.drawer { color:var(--soft) }
+strong,.tile h3,.tile b { color:var(--text) }
+.highlights { list-style:none; padding:0; display:grid; gap:16px }
+.highlights li { display:grid; grid-template-columns:36px 1fr; gap:12px; margin:0; font-size:.96rem }
+.highlights strong,.note strong { display:block; font-size:1rem; margin-bottom:3px }
+.symbol { width:36px; height:36px; border-radius:12px; background:var(--tile); color:var(--text); display:grid; place-items:center }
+[data-theme=dark] .symbol { color:var(--accent) }
+.note,.tile,pre { border-radius:16px; padding:16px 18px; background:var(--tile); font-size:.94rem }
+.note { border-inline-start:4px solid var(--primary) }
+.sizes { gap:6px 20px; margin:8px 0; font-weight:600 }
+code,pre { font: .9em/1.55 var(--font-mono); overflow-wrap:anywhere; word-break:normal }
+code { background:var(--tile); color:var(--text); padding:1px 3px; border-radius:5px }
+pre { white-space:pre-wrap; font-size:.88rem }
+pre code { padding:0; font:inherit }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+.three { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.stats { margin:16px 0 12px }
+.stat { padding:16px; border-radius:17px; font-size:.86rem; color:var(--muted) }
+.stat b { font-size:1.08rem; margin-bottom:3px; color:var(--text); line-height:1.45 }
+.stat svg,.cap>svg { color:var(--accent) }
+.panel>h2 { margin-bottom:18px }
+.tile h3 { margin-bottom:5px }
+.flow { padding:16px; text-align:center }
+.flow figcaption { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:.9rem }
+.flow .nodes { display:grid; grid-template-columns:1fr 21% 1fr; align-items:center; gap:6px; margin-top:14px }
+.nodes div { padding:10px 4px; border-radius:12px; background:var(--card); color:var(--muted); font-size:.82rem }
+.nodes b { display:block; font-size:1rem }
+.nodes svg { width:100%; height:auto; stroke-width:2.5 }
+.before { color:var(--warn) }
+.after { color:var(--ok) }
+[data-theme=light] .before,[data-theme=light] .after { color:var(--text) }
+.steps { padding:0; list-style:none; margin-top:20px; gap:20px }
+.steps li { margin:0; font-size:.94rem }
+.steps b { display:block; color:var(--text); margin:0 0 5px }
+.steps i { font-style:normal; color:var(--accent); margin-right:7px }
+.checks .tile { display:grid; grid-template-columns:24px 1fr; gap:9px }
+.checks svg { margin-top:2px; color:var(--text) }
+.case { display:grid; grid-template-columns:32px 1fr; gap:12px; font-size:.97rem; padding:3px 0 }
+.case+.case,details+details { border-top:1px solid var(--line) }
+.case+.case { padding-top:18px; margin-top:17px }
+.case h3 { margin:3px 0 8px }
+.case .badge { align-self:start; text-align:center; padding:6px }
+.case p+p { margin-top:8px }
+.case li { margin:2px 0 }
+summary { list-style:none; padding:15px 4px; font-size:1rem; flex-wrap:nowrap!important; justify-content:space-between; gap:10px }
+summary::-webkit-details-marker { display:none }
+summary svg { margin-left:auto; flex-shrink:0 }
+.drawer { padding:0 4px 16px; font-size:.94rem }
+.copy-row { justify-content:flex-end; margin:10px 0 }
+table { width:100%; border-collapse:collapse; table-layout:fixed }
+td,th { padding:9px; border-bottom:1px solid var(--line); text-align:left }
+footer { padding:16px; text-align:center; font-size:.83rem; color:var(--muted) }
+footer a { display:inline-block; max-width:100% }
+@media(hover:hover) and (pointer:fine) {
+  button:not(.solid,[aria-selected=true],[aria-pressed=true],.disclose):hover,.toc a:hover,summary:hover { background:var(--line) }
+  .disclose:hover .version { color:var(--accent) }
+}
+@media(max-width:810px) {
+  body { padding:12px 16px }
+  .top { justify-content:center; gap:10px 24px }
+  .prefs { gap:10px }
+  .bar select { width:130px }
+  .stat { padding:13px }
+  .toc a { padding:8px 6px }
+}
+@media(max-width:680px) {
+  body { padding:10px 12px }
+  html { scroll-padding-top:145px }
+  .top { gap:7px }
+  .tabs,.prefs { width:100%; justify-content:space-between }
+  .tabs button { flex:1 1 auto; padding:9px 4px }
+  .picker { gap:0 }
+  .picker button { width:clamp(24px,7.25vw,30px); height:34px }
+  .picker span { width:18px; height:18px }
+  .langs { padding:2px; gap:0 }
+  .langs button { padding:7px 9px; font-size:.78rem }
+  .prefs { gap:3px }
+  #theme { padding:7px }
+  .hero { padding:18px; margin-bottom:4px }
+  .hero-line { display:block; position:relative }
+  .art { position:absolute; right:-5px; top:-5px; width:80px }
+  h1,.eyebrow { max-width:calc(100% - 72px) }
+  .eyebrow { font-size:.65rem; letter-spacing:.08em }
+  h1 { font-size:1.45rem }
+  .hero p { font-size:.875rem }
+  .devices { display:grid; gap:5px; font-size:.79rem }
+  .bar { display:grid; grid-template-columns:1fr 1fr auto; gap:7px; padding:8px 0 }
+  .bar label { display:grid; gap:4px; font-size:.76rem }
+  .bar select { width:100%; padding:7px 4px; font-size:.82rem; height:38px }
+  .action { padding:8px; font-size:.8rem; align-self:end; min-height:38px }
+  .toc { gap:2px; justify-content:space-between; padding:8px 0 }
+  .toc a { font-size:.8rem; padding:6px 2px }
+  .toc b { display:none }
+  .panel { padding:18px 16px }
+  .card { padding:0 }
+  .disclose { padding:16px }
+  .meta { gap:5px 9px }
+  .chev { margin-left:auto }
+  .date { order:3; margin:0; font-size:.8rem }
+  .tool-tag { order:4; font-size:.8rem }
+  .version,h2 { font-size:1.2rem }
+  .description { margin:8px 0 0; font-size:.9rem }
+  .body { padding:0 16px 16px }
+  .highlights li { grid-template-columns:1fr; gap:0 }
+  .highlights .symbol { display:none }
+  .note,.tile { padding:13px }
+  .grid { grid-template-columns:minmax(0,1fr); gap:10px }
+  .stats { gap:6px; margin:12px 0 }
+  .stat { padding:8px 12px; border-radius:13px; display:flex; flex-wrap:wrap; gap:3px 10px; align-items:center; justify-content:space-between; font-size:.76rem }
+  .stat b { font-size:.88rem; margin:0 }
+  .steps { margin-top:14px }
+  .case { grid-template-columns:1fr; gap:6px }
+  .case .badge { justify-self:start; padding:2px 9px }
+  .nodes b { font-size:.92rem }
+  .drawer table { display:block }
+  .drawer thead { display:none }
+  .drawer tbody,.drawer tr,.drawer td,.drawer th { display:block; width:100% }
+  .drawer tr { padding:10px 0; border-bottom:1px solid var(--line) }
+  .drawer td,.drawer th { border:0; padding:3px 0; font-size:.86rem; line-height:1.55 }
+  .drawer tbody th[scope=row],.drawer tbody tr>td:first-child { color:var(--text); font-weight:600; margin-bottom:2px }
+  summary { font-size:.9rem; padding-inline:0 }
+  .drawer { padding-inline:0 }
+}
+@media(max-width:405px) {
+  .langs button { padding:7px 6px }
+  .action svg { display:none }
+  .toc a { font-size:.76rem }
+}
+@media(max-height:460px),(max-width:340px) { .bar,.toc { position:static } }
+@media(prefers-reduced-motion:reduce) { * { transition:none!important; animation:none!important; scroll-behavior:auto!important } }
+@media print {
+  html,body,* { background:none!important; color:#111!important; box-shadow:none!important; border-color:#aaa!important }
+  body { padding:0; max-width:none }
+  .top,.toc,.art,.action,.chev,.copy-row,.hero::before { display:none!important }
+  .bar { position:static }
+  .panel,.body,.disclose { padding:8px }
+  .case,.tile,tr,h2,h3 { break-inside:avoid }
+  h2,h3 { break-after:avoid }
+}
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+<defs>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-log" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2Q7 5 4 5v7q0 6 8 10 8-4 8-10V5q-3 0-8-3Z M8 12l3 3 5-6"/></symbol>
+  <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 17h4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9H3zM10 20v-6h4v6"/></symbol>
+  <symbol id="i-update" viewBox="0 0 24 24"><path d="M4 10a8 8 0 0 1 14-4l2 3m0-6v6h-6M20 14a8 8 0 0 1-14 4l-2-3m0 6v-6h6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
+  <symbol id="i-stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16q-1 0-1-2V5q0-2 2-2h9q2 0 2 1"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-4v.5"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24"><path d="M4 7h16l-4-4M20 17H4l4 4"/></symbol>
+  <symbol id="orbit" viewBox="0 0 220 130">
+    <ellipse cx="110" cy="65" rx="105" ry="37" transform="rotate(-17 110 65)" stroke-opacity=".45"/>
+    <ellipse cx="110" cy="65" rx="88" ry="53" transform="rotate(15 110 65)" stroke-dasharray="2 6" stroke-opacity=".55"/>
+    <path d="M39 16v12m-6-6h12M185 94v16m-8-8h16" stroke-width="2"/>
+    <circle cx="23" cy="73" r="4" fill="currentColor"/><circle cx="177" cy="19" r="3" fill="currentColor"/>
+  </symbol>
+  <linearGradient id="surface" x2="1" y2="1">
+    <stop stop-color="var(--rim)"/><stop offset=".54" stop-color="var(--primary)"/><stop offset="1" stop-color="var(--light1)"/>
+  </linearGradient>
+</defs>
+</svg>
+<header class="flex top">
+  <nav class="tabs" role="tablist" aria-label="One UI 9">
+    <button id="tab-btn-changelog" role="tab" aria-controls="view-changelog" aria-selected="true"><svg aria-hidden="true"><use href="#i-log"/></svg> <span lang="ko">패치내역</span><span lang="en">Changelog</span></button>
+    <button id="tab-btn-pi" role="tab" aria-controls="view-pi" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#i-shield"/></svg> Play Integrity</button>
+  </nav>
+  <div class="prefs">
+    <div class="picker" role="radiogroup" id="accents" aria-label="강조색"></div>
+    <button id="theme" aria-label="라이트 모드">
+      <svg id="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>
+      <svg id="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg>
+    </button>
+    <div class="flex langs" role="group" aria-label="한국어 / English">
+      <button lang="ko" aria-pressed="true">한국어</button><button lang="en" aria-pressed="false">English</button>
+    </div>
+  </div>
+</header>
+<main>
+<div id="view-changelog" role="tabpanel" tabindex="0" aria-labelledby="tab-btn-changelog">
+  <header class="hero">
+    <div class="hero-line">
+      <div>
+        <div class="eyebrow">LENOVO TABLET PORT &nbsp; / &nbsp; ANDROID 17</div>
+        <h1>One UI 9.0 <span lang="ko">패치내역</span><span lang="en">Changelog</span></h1>
+        <p>Verified Boot Green · <span lang="ko">비루팅</span><span lang="en">Non-root</span> Play Integrity 3/3 STRONG · Widevine L1</p>
+        <div class="flex devices"><span><svg aria-hidden="true"><use href="#i-tablet"/></svg> Legion Y700 4Gen · TB322FC</span><span><svg aria-hidden="true"><use href="#i-tablet"/></svg> YogaPad Pro 12.7 · TB520FU</span></div>
+      </div>
+      <svg viewBox="0 0 220 130" class="art" aria-hidden="true">
+        <use href="#orbit"/>
+        <g transform="rotate(-10 110 65)">
+          <rect x="53" y="33" width="130" height="90" rx="14" fill="var(--light2)" stroke="var(--primary)"/>
+          <rect x="46" y="25" width="130" height="90" rx="14" fill="var(--light1)" stroke="var(--rim)"/>
+          <rect x="39" y="17" width="130" height="90" rx="14" fill="var(--ink)" stroke="var(--rim)"/>
+          <rect x="44" y="22" width="120" height="80" rx="10" fill="url(#surface)" stroke="none"/>
+          <path d="M44 87Q62 48 110 72T164 43V92Q164 102 154 102H54Q44 102 44 92Z" fill="var(--light2)" stroke="none" opacity=".85"/>
+          <path d="M44 92Q91 106 115 65T164 45V92Q164 102 154 102H54Q44 102 44 92Z" fill="var(--secondary)" opacity=".72" stroke="none"/>
+          <path d="M92 97h24" stroke="var(--ink)" stroke-width="2.5"/>
+        </g>
+      </svg>
+    </div>
+  </header>
+  <div class="bar">
+    <label><span lang="ko">버전</span><span lang="en">Version</span><select id="ver"></select></label>
+    <label><span lang="ko">기기</span><span lang="en">Device</span><select id="dev"></select></label>
+    <button id="bulk" class="action"><svg aria-hidden="true"><use href="#i-stack"/></svg> <span></span></button>
+  </div>
+  <div id="cards-root"></div>
+  <section class="panel" id="info-card"></section>
+</div>
+<div id="view-pi" role="tabpanel" tabindex="0" aria-labelledby="tab-btn-pi" hidden>
+  <section class="hero" id="pi-scope">
+    <div class="hero-line">
+      <div>
+        <div class="eyebrow">ONE UI 9.0 &nbsp; / &nbsp; ANDROID 17</div>
+        <h1>Play Integrity <span lang="ko">가이드</span><span lang="en">Guide</span></h1>
+        <p><span lang="ko">잠긴 레노버 태블릿에서 하드웨어 증명과 앱에 표시되는 기기 정보가 어떻게 연결되는지 살펴보세요.</span><span lang="en">See how hardware attestation relates to the device identity apps see on locked Lenovo tablets.</span></p>
+      </div>
+      <svg viewBox="0 0 220 130" class="art" aria-hidden="true">
+        <use href="#orbit"/>
+        <path d="M110 8Q86 23 64 24v38q0 38 46 60 46-22 46-60V24q-22-1-46-16Z" fill="url(#surface)" stroke="var(--rim)" stroke-width="2"/>
+        <path d="M110 20Q90 32 74 33v29q0 31 36 48 36-17 36-48V33q-16-1-36-13Z" fill="var(--light2)" stroke="var(--rim)"/>
+        <path d="m91 62 13 13 26-29" stroke="var(--rim)" stroke-width="8"/>
+      </svg>
+    </div>
+    <div class="grid three stats">
+      <div class="stat"><b><svg aria-hidden="true"><use href="#i-shield"/></svg> 3/3 STRONG</b><span lang="ko">하드웨어 기반 증명</span><span lang="en">Hardware-backed</span></div>
+      <div class="stat"><b><svg aria-hidden="true"><use href="#i-lock"/></svg> <span lang="ko">비루팅 · 잠금 유지</span><span lang="en">Non-root · Locked</span></b><span lang="ko">순정 부팅 환경</span><span lang="en">Stock boot environment</span></div>
+      <div class="stat"><b><svg aria-hidden="true"><use href="#i-tablet"/></svg> TB322FC · TB520FU</b>Verified Boot Green</div>
+    </div>
+    <p><span lang="ko">위 두 모델의 배포본에서 확인한 결과입니다. 현재 기기의 판정은 별도로 확인하세요.</span><span lang="en">These results were reported for the two models above. Check your own device separately.</span></p>
+  </section>
+  <nav class="toc" aria-label="Play Integrity">
+    <a href="#pi-scope"><b>01</b><span lang="ko">요약</span><span lang="en">Scope</span></a>
+    <a href="#pi-why"><b>02</b><span lang="ko">작동 원리</span><span lang="en">How it works</span></a>
+    <a href="#pi-traps"><b>03</b><span lang="ko">필수 조건</span><span lang="en">Checks</span></a>
+    <a href="#pi-help"><b>04</b><span lang="ko">문제 해결</span><span lang="en">Help</span></a>
+    <a href="#pi-reference"><b>05</b><span lang="ko">기술 자료</span><span lang="en">Reference</span></a>
+  </nav>
+  <section class="panel" id="pi-why">
+    <h2 class="cap"><svg aria-hidden="true"><use href="#i-flow"/></svg> <span lang="ko">기기 정보가 일치하는 과정</span><span lang="en">How device identities line up</span></h2>
+    <div class="grid">
+      <figure class="tile flow">
+        <figcaption><strong><span lang="ko">적용 전 · 불일치</span><span lang="en">Before · Mismatch</span></strong><b class="before">BASIC <span lang="ko">만 통과</span><span lang="en">only</span></b></figcaption>
+        <div class="nodes">
+          <div><span lang="ko">하드웨어</span><span lang="en">Hardware</span><b>Lenovo</b></div>
+          <svg class="before" viewBox="0 0 90 40" aria-hidden="true"><path d="M 2 20h22m42 0h22" stroke-dasharray="4 5"/><circle cx="45" cy="20" r="15"/><path d="m39 14 12 12m0-12L39 26"/></svg>
+          <div>GMS · Build<b>Samsung</b></div>
+        </div>
+      </figure>
+      <figure class="tile flow">
+        <figcaption><strong><span lang="ko">적용 후 · 일치</span><span lang="en">After · Match</span></strong><b class="after">3/3 STRONG</b></figcaption>
+        <div class="nodes">
+          <div><span lang="ko">하드웨어</span><span lang="en">Hardware</span><b>Lenovo</b></div>
+          <svg class="after" viewBox="0 0 90 40" aria-hidden="true"><path d="M 2 20h28m30 0h28"/><circle cx="45" cy="20" r="15"/><path d="m38 20 5 5 9-11"/></svg>
+          <div>GMS · Build<b>Lenovo</b></div>
+        </div>
+      </figure>
+    </div>
+    <ol class="steps grid three" id="pi-evidence">
+      <li><b><i>01</i><span lang="ko">하드웨어 증명</span><span lang="en">Hardware attestation</span></b><span lang="ko">StrongBox 또는 TEE는 레노버 기기 정보를 증명합니다. One UI의 기본 모델명은 삼성입니다.</span><span lang="en">StrongBox or the TEE attests to Lenovo hardware. One UI normally reports a Samsung model.</span></li>
+      <li><b><i>02</i><span lang="ko">단일 프로세스만 정합</span><span lang="en">Single process in scope</span></b><span lang="ko">프레임워크는 Google Play 서비스(GMS)의 unstable 프로세스(<code>com.google.android.gms.unstable</code>)에서만 벤더 정보를 Build에 반영합니다.</span><span lang="en">The framework uses vendor values for Build only in the Google Play services unstable process (<code>com.google.android.gms.unstable</code>).</span></li>
+      <li><b><i>03</i><span lang="ko">결과 확인</span><span lang="en">Reported result</span></b><span lang="ko">다른 앱에는 삼성 모델명이 유지됩니다. 해당 구성에서 BASIC·DEVICE·STRONG 통과와 Play 프로텍트 인증을 확인했습니다.</span><span lang="en">Other apps keep the Samsung model. This setup showed BASIC, DEVICE and STRONG alongside Play Protect certification.</span></li>
+    </ol>
+  </section>
+  <section class="panel" id="pi-traps">
+    <h2 class="cap"><svg aria-hidden="true"><use href="#i-check"/></svg> <span lang="ko">먼저 확인할 네 가지 조건</span><span lang="en">Four prerequisites</span></h2>
+    <div class="grid checks">
+      <div class="tile"><svg aria-hidden="true"><use href="#i-lock"/></svg> <div><h3><span lang="ko">부트로더 잠금과 AVB Green</span><span lang="en">Locked bootloader and green AVB</span></h3><span lang="ko">잠금 상태와 Verified Boot가 green인지 함께 확인하세요.</span><span lang="en">Check both the lock state and the green Verified Boot state.</span></div></div>
+      <div class="tile"><svg aria-hidden="true"><use href="#i-stack"/></svg> <div><h3><span lang="ko">기기에 맞는 순정 /vendor SPL</span><span lang="en">Matching stock /vendor SPL</span></h3><span lang="ko">기종별 순정 벤더 보안 패치 수준을 확인하세요. OS·boot·vendor 패치는 최근 1년 이내여야 합니다.</span><span lang="en">Check the model’s stock vendor security patch level. OS, boot and vendor patches must be within a year.</span></div></div>
+      <div class="tile"><svg aria-hidden="true"><use href="#i-grid"/></svg> <div><h3><span lang="ko">충돌하는 루팅 모듈 없음</span><span lang="en">No conflicting root modules</span></h3><span lang="ko">기기 정보나 증명을 바꾸는 모듈은 충돌할 수 있습니다. 이전에 사용했다면 아래 첫 항목을 확인하세요.</span><span lang="en">Modules that change identity or attestation can conflict. See the first case below if you used one.</span></div></div>
+      <div class="tile"><svg aria-hidden="true"><use href="#i-shield"/></svg> <div><h3><span lang="ko">하드웨어 증명과 Widevine 프로비저닝</span><span lang="en">Intact attestation and Widevine provisioning</span></h3><span lang="ko">출고 시 증명과 DRM 상태를 확인하세요. TB520FU v1.9부터는 벤더 지문 조회에 persist가 필요 없습니다.</span><span lang="en">Check factory attestation and DRM provisioning. TB520FU v1.9+ reads the vendor fingerprint independently of persist.</span></div></div>
+    </div>
+  </section>
+  <section class="panel" id="pi-help">
+    <h2 class="cap"><svg aria-hidden="true"><use href="#i-info"/></svg> <span lang="ko">상황별 문제 해결</span><span lang="en">Troubleshooting</span></h2>
+    <div class="case"><span class="badge">1</span><div>
+      <h3><span lang="ko">루팅 모듈을 사용하다가 이전하는 경우</span><span lang="en">Migrating from root modules</span></h3>
+      <ol>
+        <li><span lang="ko">PIF(PlayIntegrityFix)·TrickyStore·AlwaysStrong·TEESimulator를 비활성화하거나 삭제하고 재부팅하세요.</span><span lang="en">Disable or remove PIF (PlayIntegrityFix), TrickyStore, AlwaysStrong and TEESimulator, then reboot.</span></li>
+        <li><span lang="ko">Google Play 서비스와 Google Play 스토어의 앱 데이터를 모두 삭제하세요.</span><span lang="en">Clear app data for both Google Play services and Google Play Store.</span></li>
+        <li><span lang="ko">Play 스토어를 다시 열어 인증 상태와 무결성 결과를 확인하세요.</span><span lang="en">Reopen Play Store, check certification and verify the integrity result.</span></li>
+      </ol>
+    </div></div>
+    <div class="case"><span class="badge">2</span><div>
+      <h3><span lang="ko">초기화 설치 후 세 항목 모두 X · Play 프로텍트 미인증</span><span lang="en">Clean install · All three checks show X and Play Protect is uncertified</span></h3>
+      <p><span lang="ko">데이터를 지우지 말고 검사 요청이 성공했는지 먼저 확인하세요. 오류 코드와 반환된 라벨을 기록하세요. X 표시만으로는 응답 내용을 알 수 없습니다.</span><span lang="en">Keep your data intact. Check whether the request succeeded and record any error code and returned labels. Three X marks alone cannot tell you what was returned.</span></p>
+      <p><span lang="ko">TB322FC의 Widevine System ID</span><span lang="en">On TB322FC, Widevine System ID</span> <code>2147483647 (0x7FFFFFFF)</code><span lang="ko">는 여러 경로에서 나오는 null 대체값입니다. 키박스 미프로비저닝이나 인증서 조회 실패 등이 가능하며 이 값만으로 키박스 누락이나 무결성 실패 원인을 확정할 수 없습니다.</span><span lang="en"> is a null fallback with several possible causes, including an unprovisioned keybox or a certificate lookup failure. It proves neither a missing keybox nor the cause of an integrity failure.</span></p>
+      <p><span lang="ko">로컬 속성만으로 Google 서버의 증명 판정을 대신할 수 없습니다. 아래</span><span lang="en">Local properties cannot replace Google’s server-side attestation check. Use the</span> <a href="#pi-diagnostic"><span lang="ko">비루팅 ADB 확인표</span><span lang="en">non-root ADB checklist</span></a><span lang="ko">로 부팅·벤더·증명 로그와 기존 DRM 화면을 함께 확인하세요.</span><span lang="en"> below to compare boot, vendor and attestation signals with an existing DRM screen.</span></p>
+    </div></div>
+    <div class="case"><span class="badge">3</span><div>
+      <h3><code>ro.boot.veritymode=eio</code> <span lang="ko">와 enforcing의 차이</span><span lang="en">vs enforcing</span></h3>
+      <p><span lang="ko">검증 오류가 나면 eio는 입출력 오류를 반환하고 enforcing은 재시작합니다. TB520FU에서 Verified Boot Green과 eio, 3/3 STRONG이 함께 관찰됐습니다.</span><span lang="en">On verification errors, eio returns an I/O error while enforcing restarts the device. TB520FU has shown eio alongside green Verified Boot and 3/3 STRONG.</span></p>
+      <p><span lang="ko">enforcing 복귀는 부트로더의 관리 상태에 달려 있습니다. 지원되는 ‘dm-verity enforcing’ 재부팅 후에도 같은 기록이 남으면 eio가 유지될 수 있습니다. 이후 OTA로 검증 대상이 바뀌고 손상 표시와 이전 기록이 해제되면 복귀할 수 있습니다.</span><span lang="en">Returning to enforcing depends on the bootloader’s managed-verity state. Even a supported “dm-verity enforcing” reboot can leave eio in place if the same record remains. A later verified OTA may restore enforcing if the digest changes and the corruption flag and prior record clear.</span></p>
+    </div></div>
+  </section>
+  <section class="panel" id="pi-reference">
+    <h2 class="cap"><svg aria-hidden="true"><use href="#i-log"/></svg> <span lang="ko">기술 자료 · 포팅 개발자 참고 (접힘)</span><span lang="en">Technical reference · For porters (Collapsed)</span></h2>
+    <details id="pi-hidden-traps">
+      <summary class="flex"><span lang="ko">숨은 전제조건 · 주의사항 (6대 함정)</span><span lang="en">Hidden prerequisites &amp; traps (6 gates)</span> <svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <div class="drawer">
+        <p><span lang="ko">부트로더 잠금(<code>Green</code>) 상태에서도 아래 6가지 시스템 조건 중 하나라도 어긋나면 Java 훅과 무관하게 <code>BASIC ONLY</code>에 머뭅니다. 타 기기 포팅·AI 디버깅 시 우선 점검하세요.</span><span lang="en">Even on a locked <code>Verified Boot Green</code> device, missing any of the 6 system gates below keeps Play Integrity at <code>BASIC ONLY</code> regardless of the Java hook.</span></p>
+        <table>
+          <thead><tr><th><span lang="ko">숨은 함정</span><span lang="en">Hidden trap</span></th><th><span lang="ko">실패 원인</span><span lang="en">Why it fails</span></th><th><span lang="ko">필수 확인 · 해결</span><span lang="en">Required check / fix</span></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span lang="ko">1. OEM <code>init</code>의 <code>*_for_attestation</code> 덮어쓰기</span><span lang="en">1. OEM <code>init</code> overwriting <code>*_for_attestation</code></span></th><td><span lang="ko">삼성 One UI <code>/system/bin/init</code>이 부팅 시 <code>ro.product.{model,name}_for_attestation</code>을 삼성 값으로 덮어써 하드웨어 증명 ID가 깨집니다.</span><span lang="en">Samsung One UI <code>/system/bin/init</code> overwrites <code>ro.product.{model,name}_for_attestation</code> at boot, breaking KeyMint hardware attestation IDs.</span></td><td><span lang="ko"><code>getprop | grep attestation</code>으로 5종 모두 출고 기기 값인지 확인 (본 포트는 <code>/system/bin/init</code> 4B 패치로 덮어쓰기 차단, 오프셋은 빌드별 상이).</span><span lang="en">Verify all 5 props keep factory values via <code>getprop | grep attestation</code> (this port patches <code>/system/bin/init</code> 4B; offset is build-specific).</span></td></tr>
+            <tr><th scope="row"><span lang="ko">2. 빌드 성격 불일치</span><span lang="en">2. Build flags mismatch</span></th><td><span lang="ko"><code>userdebug</code>, <code>test-keys</code>, <code>ro.debuggable=1</code>, <code>ro.secure=0</code>이면 Java <code>Build.*</code> 정렬만으로 DroidGuard를 통과하지 못합니다.</span><span lang="en"><code>userdebug</code>, <code>test-keys</code>, <code>ro.debuggable=1</code> or <code>ro.secure=0</code> fails DroidGuard even when Java <code>Build.*</code> fields match.</span></td><td><span lang="ko"><code>user</code> · <code>release-keys</code> · <code>ro.debuggable=0</code> · <code>ro.secure=1</code> 구성 필수.</span><span lang="en">Require <code>user</code>, <code>release-keys</code>, <code>ro.debuggable=0</code> and <code>ro.secure=1</code>.</span></td></tr>
+            <tr><th scope="row"><span lang="ko">3. SELinux 커스텀 <code>ro.*</code> 읽기 거부</span><span lang="en">3. SELinux blocking custom <code>ro.*</code> read</span></th><td><span lang="ko">엄격한 Enforcing 정책에서 <code>gmscore_app</code>의 커스텀 <code>default_prop</code> 읽기가 거부되면 <code>SystemProperties.get()</code>이 조용히 빈 문자열을 반환합니다.</span><span lang="en">Under strict Enforcing SEPolicy, denying <code>gmscore_app</code> read access makes <code>SystemProperties.get()</code> silently return empty.</span></td><td><span lang="ko"><code>dmesg</code>/<code>logcat</code> AVC 확인 후 <code>exported_default_prop</code> 등 GMS가 읽을 수 있는 라벨·정책 보장.</span><span lang="en">Check <code>dmesg</code>/<code>logcat</code> for AVCs and label/allow the prop for GMS read (e.g. <code>exported_default_prop</code>).</span></td></tr>
+            <tr><th scope="row"><span lang="ko">4. GRF 벤더의 동적 <code>persist</code> 지문</span><span lang="en">4. GRF dynamic <code>persist</code> fingerprint</span></th><td><span lang="ko"><code>TB520FU</code>처럼 <code>/vendor/build.prop</code>에 정적 지문이 없고 <code>persist/fingerprint.txt</code>를 읽는 기기는 타 롬 경유 시 빈 값·구버전 지문이 남습니다.</span><span lang="en">GRF devices like <code>TB520FU</code> omit static vendor fingerprints and read <code>persist/fingerprint.txt</code>, which can be missing or stale.</span></td><td><span lang="ko"><code>persist</code>·<code>/vendor</code> 무변조로 <code>/system/build.prop</code>에 공식 리테일 지문(<code>ro.oneui.vendor.fingerprint</code>)을 명시해 최우선 조회.</span><span lang="en">Set the stock retail fingerprint as <code>ro.oneui.vendor.fingerprint</code> in <code>/system/build.prop</code> and read it first without modifying <code>persist</code> or <code>/vendor</code>.</span></td></tr>
+            <tr><th scope="row"><span lang="ko">5. ART 부트 이미지 &amp; <code>odrefresh</code> 캐시</span><span lang="en">5. ART boot image &amp; <code>odrefresh</code> cache</span></th><td><span lang="ko"><code>boot-framework.{art,oat,vdex}</code>와 <code>/data/misc/apexdata/com.android.art/dalvik-cache/</code> 캐시가 남아 있으면 패치된 <code>framework.jar</code>가 무시됩니다.</span><span lang="en">Stale <code>boot-framework.*</code> or <code>odrefresh</code> bootclasspath caches under <code>/data/misc/apexdata/com.android.art/dalvik-cache/</code> can mask patched <code>framework.jar</code>.</span></td><td><span lang="ko">DEX <code>ZIP_STORED</code> 4B 정렬 유지, 구 <code>boot-framework.*</code> 정리 및 <code>odrefresh</code> 반영 확인.</span><span lang="en">Keep DEX <code>ZIP_STORED</code> 4B-aligned, clear stale <code>boot-framework.*</code> and verify <code>odrefresh</code> reloads the DEX.</span></td></tr>
+            <tr><th scope="row"><span lang="ko">6. 보조 필드 &amp; KeyMint 메타데이터</span><span lang="en">6. Auxiliary fields &amp; KeyMint metadata</span></th><td><span lang="ko"><code>Build.BOARD</code>, <code>SECURITY_PATCH</code>, <code>first_api_level</code>, KeyMint <code>osVersion</code>/SPL이 출고 벤더와 어긋나면 교차 검증에 실패합니다.</span><span lang="en">Mismatches in <code>Build.BOARD</code>, <code>SECURITY_PATCH</code>, <code>first_api_level</code> or KeyMint <code>osVersion</code>/SPL break verification.</span></td><td><span lang="ko">OS·<code>boot</code>·<code>vendor</code> 전 파티션 SPL 1년 이내 유지, 타 롬에서 어긋난 보조 필드는 동일 방식으로 정렬.</span><span lang="en">Keep OS, <code>boot</code> and <code>vendor</code> SPLs within 1 year and align any differing auxiliary fields.</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <details id="pi-blueprint">
+      <summary class="flex"><span lang="ko">구현 원리 · 핵심 참고 코드 (<code>OneUiSamsungIdentity.java</code>)</span><span lang="en">Implementation &amp; reference code (<code>OneUiSamsungIdentity.java</code>)</span> <svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <div class="drawer">
+        <ol>
+          <li><span lang="ko"><strong>호출 타이밍:</strong> <code>framework.jar</code>의 <code>ActivityThread.handleBindApplication(AppBindData data)</code> 최상단(<code>ContentProvider</code>·<code>Application.onCreate()</code> 이전)에 <code>OneUiSamsungIdentity.onBind(data);</code> 1줄을 배치합니다.</span><span lang="en"><strong>Hook timing:</strong> Call <code>OneUiSamsungIdentity.onBind(data);</code> at the very start of <code>ActivityThread.handleBindApplication(AppBindData data)</code> before any <code>ContentProvider</code> or <code>Application.onCreate()</code>.</span></li>
+          <li><span lang="ko"><strong>단일 프로세스 한정 (v1.16+):</strong> <code>com.google.android.gms.unstable</code> 외 모든 프로세스(기본 <code>com.google.android.gms</code> 포함)는 즉시 반환해 기존 <code>SM-X840</code>/<code>SM-X940</code> 모델명과 서클 투 서치 스크롤 번역 등 삼성 기능 플래그를 유지합니다.</span><span lang="en"><strong>Single-process scope (v1.16+):</strong> Return immediately for every process other than <code>com.google.android.gms.unstable</code> (including the main <code>com.google.android.gms</code> process) so all other apps retain <code>SM-X840</code>/<code>SM-X940</code> and Samsung feature flags such as Circle to Search Scroll &amp; Translate.</span></li>
+          <li><span lang="ko"><strong>GRF 안전 지문 파싱:</strong> <code>ro.oneui.vendor.fingerprint</code>를 먼저 읽고 비어 있을 때만 <code>ro.vendor.build.fingerprint</code>로 폴백해 <code>Build</code> 7필드 + <code>Build.VERSION</code> 2필드를 채웁니다.</span><span lang="en"><strong>GRF-safe parsing:</strong> Read <code>ro.oneui.vendor.fingerprint</code> first and fall back to <code>ro.vendor.build.fingerprint</code> to populate 7 <code>Build</code> + 2 <code>Build.VERSION</code> fields.</span></li>
+          <li><span lang="ko"><strong>Android 15~17 ART 갱신:</strong> bootclasspath 내부에서 ART <code>Field.offset</code> + <code>Unsafe.putObject(cls, (long) offset, val)</code>로 <code>static final</code> 필드를 갱신합니다 (타 Android/ART 버전 초기 이식 시 <code>DEBUG_BRINGUP=true</code>로 예외 확인 권장).</span><span lang="en"><strong>Android 15–17 ART write:</strong> Inside bootclasspath, read ART <code>Field.offset</code> and update <code>static final</code> fields via <code>Unsafe.putObject(cls, (long) offset, val)</code> (enable <code>DEBUG_BRINGUP=true</code> during initial bring-up on other ART versions).</span></li>
+        </ol>
+        <div class="flex copy-row"><span role="status" aria-live="polite"></span><button class="solid flex" data-copy="ref-code"><svg aria-hidden="true"><use href="#i-copy"/></svg> <span lang="ko">코드 복사</span><span lang="en">Copy code</span></button></div>
+        <pre><code id="ref-code">package android.app;
+
+import android.os.Build;
+import android.os.SystemProperties;
+import java.lang.reflect.Field;
+import sun.misc.Unsafe;
+
+/**
+ * Minimal bootclasspath bridge for LOCKED (Verified Boot Green) ports.
+ * Call 1 line at the VERY START of ActivityThread.handleBindApplication(AppBindData data):
+ *     OneUiSamsungIdentity.onBind(data);
+ */
+public final class OneUiSamsungIdentity {
+    private static final boolean DEBUG_BRINGUP = false;
+
+    public static void onBind(Object bindData) {
+        if (!(bindData instanceof ActivityThread.AppBindData)) return;
+        String proc = ((ActivityThread.AppBindData) bindData).processName;
+        if (!"com.google.android.gms.unstable".equals(proc)) {
+            return;
+        }
+        try {
+            // 1) GRF-safe priority: /system/build.prop override -&gt; stock /vendor/build.prop fallback
+            String fp = SystemProperties.get("ro.oneui.vendor.fingerprint", "");
+            if (fp.isEmpty()) {
+                fp = SystemProperties.get("ro.vendor.build.fingerprint", "");
+            }
+            // Format: brand/product/device:release/id/incremental:type/tags
+            int c1 = fp.indexOf(':');
+            int c2 = c1 &gt; 0 ? fp.indexOf(':', c1 + 1) : -1;
+            if (c1 &lt;= 0 || c2 &lt;= c1) return;
+
+            String[] left = fp.substring(0, c1).split("/", -1);
+            String[] mid  = fp.substring(c1 + 1, c2).split("/", -1);
+            if (left.length != 3 || mid.length != 3) return;
+            for (String s : left) if (s.isEmpty()) return;
+            for (String s : mid)  if (s.isEmpty()) return;
+
+            String man = SystemProperties.get("ro.product.vendor.manufacturer", "");
+            String mod = SystemProperties.get("ro.product.vendor.model", "");
+            if (man.isEmpty() || mod.isEmpty()) return;
+
+            // 2) Android 15–17 ART bootclasspath static final write
+            Field uf = Unsafe.class.getDeclaredField("theUnsafe");
+            uf.setAccessible(true);
+            Unsafe unsafe = (Unsafe) uf.get(null);
+
+            Field offsetField = Field.class.getDeclaredField("offset");
+            offsetField.setAccessible(true);
+
+            // 3) Align 7 Build + 2 Build.VERSION fields
+            put(unsafe, offsetField, Build.class, "BRAND",        left[0]);
+            put(unsafe, offsetField, Build.class, "PRODUCT",      left[1]);
+            put(unsafe, offsetField, Build.class, "DEVICE",       left[2]);
+            put(unsafe, offsetField, Build.class, "MANUFACTURER", man);
+            put(unsafe, offsetField, Build.class, "MODEL",        mod);
+            put(unsafe, offsetField, Build.class, "FINGERPRINT",  fp);
+            put(unsafe, offsetField, Build.class, "ID",           mid[1]);
+            put(unsafe, offsetField, Build.VERSION.class, "RELEASE",     mid[0]);
+            put(unsafe, offsetField, Build.VERSION.class, "INCREMENTAL", mid[2]);
+
+            if (DEBUG_BRINGUP) {
+                android.util.Log.i("VendorIdBridge", "Aligned " + proc + " -&gt; " + Build.FINGERPRINT);
+            }
+        } catch (Throwable t) {
+            if (DEBUG_BRINGUP) {
+                android.util.Log.e("VendorIdBridge", "Failed for " + proc, t);
+            }
+        }
+    }
+
+    private static void put(Unsafe unsafe, Field offsetField, Class&lt;?&gt; cls, String name, String val)
+            throws Exception {
+        unsafe.putObject(cls, (long) offsetField.getInt(cls.getDeclaredField(name)), val);
+    }
+}</code></pre>
+      </div>
+    </details>
+    <details id="pi-compare">
+      <summary class="flex"><span lang="ko">구조 비교 · 실기 검증 결과 (PIF/TrickyStore 대비 &amp; 두 모델)</span><span lang="en">Structural comparison &amp; live device results</span> <svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <div class="drawer" id="pi-verified">
+        <p><strong><span lang="ko">기존 루팅 우회 모듈과의 구조 차이</span><span lang="en">Comparison vs. root bypass modules</span></strong></p>
+        <table>
+          <thead><tr><th><span lang="ko">항목</span><span lang="en">Aspect</span></th><th>PIF / TrickyStore</th><th><span lang="ko">벤더 정합 방식 (잠금 + Green)</span><span lang="en">Vendor alignment (Locked + Green)</span></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span lang="ko">부트로더</span><span lang="en">Bootloader</span></th><td><span lang="ko">언락 (<code>Orange</code>) 가능</span><span lang="en">Works on unlocked (<code>Orange</code>)</span></td><td><span lang="ko">잠금 (<code>Green</code>) 필수</span><span lang="en">Locked (<code>Green</code>) required</span></td></tr>
+            <tr><th scope="row"><span lang="ko">루팅 여부</span><span lang="en">Root</span></th><td><span lang="ko">필요 (Zygisk / KernelSU)</span><span lang="en">Required (Zygisk / KernelSU)</span></td><td><span lang="ko">불필요 (비루팅 기본 동작)</span><span lang="en">Not required (non-root default)</span></td></tr>
+            <tr><th scope="row"><span lang="ko">증명 키</span><span lang="en">Attestation key</span></th><td><span lang="ko">외부 공유 <code>keybox.xml</code> 주입</span><span lang="en">Shared external <code>keybox.xml</code></span></td><td><span lang="ko">기기 출고 순정 StrongBox/TEE + Google RKP</span><span lang="en">Device factory StrongBox/TEE + Google RKP</span></td></tr>
+            <tr><th scope="row"><span lang="ko">지문·유지보수</span><span lang="en">Fingerprint &amp; upkeep</span></th><td><span lang="ko">타 기기 스푸핑 · 키박스 폐기 시 갱신 필요</span><span lang="en">Foreign spoof · manual keybox/FP updates</span></td><td><span lang="ko">기기 공식 벤더 지문 · 공유 키박스 미사용</span><span lang="en">Device’s official vendor FP · no shared keybox</span></td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:16px"><strong><span lang="ko">실기 검증 결과 (PIF · TrickyStore · AlwaysStrong 미설치)</span><span lang="en">Live verification (without PIF / TrickyStore / AlwaysStrong)</span></strong></p>
+        <table>
+          <thead><tr><th><span lang="ko">항목</span><span lang="en">Check</span></th><th>TB322FC (Y700 4Gen)</th><th>TB520FU (YogaPad Pro)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span lang="ko">일반 앱 모델</span><span lang="en">Non-GMS model</span></th><td>SM-X840</td><td>SM-X940</td></tr>
+            <tr><th scope="row"><span lang="ko">증명 백엔드</span><span lang="en">Attestation backend</span></th><td>StrongBox + Google RKP</td><td>TEE + Google RKP</td></tr>
+            <tr><th scope="row"><span lang="ko">GMS 벤더 지문</span><span lang="en">Aligned vendor FP</span></th><td><code>ZUXOS_2.5.10.031_261126_PRC</code></td><td><code>ZUI_18.5.10.037_260929_ROW</code></td></tr>
+            <tr><th scope="row"><span lang="ko">지문 조회 (v1.9+)</span><span lang="en">FP lookup (v1.9+)</span></th><td><code>ro.vendor.build.fingerprint</code></td><td><code>ro.oneui.vendor.fingerprint</code> (<span lang="ko">persist 무의존</span><span lang="en">persist-free</span>)</td></tr>
+            <tr><th scope="row">Verified Boot · SELinux</th><td>Green · Locked · Enforcing</td><td>Green · Locked · Enforcing</td></tr>
+            <tr><th scope="row">Play Integrity · Protect · DRM</th><td>3/3 STRONG · <span lang="ko">인증됨</span><span lang="en">Certified</span> · Widevine L1</td><td>3/3 STRONG · <span lang="ko">인증됨</span><span lang="en">Certified</span> · Widevine L1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <details id="pi-ai-diag">
+      <summary class="flex"><span lang="ko">포팅·AI 전달용 5단계 사전 진단 커맨드 &amp; 판별표</span><span lang="en">5-step pre-flight ADB diagnostics for AI bring-up</span> <svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <div class="drawer">
+        <p><span lang="ko">다른 잠금 기기 포팅 롬에 이식했는데 <code>BASIC ONLY</code>가 나온다면, 아래 5단계 명령 출력을 복사해 AI에게 그대로 전달하면 어느 계층에서 막혔는지 바로 판별할 수 있습니다.</span><span lang="en">If another locked port still returns <code>BASIC ONLY</code>, run the 5 checks below and paste the output to your AI to pinpoint the failing layer immediately.</span></p>
+        <div class="flex copy-row"><span role="status" aria-live="polite"></span><button class="solid flex" data-copy="ai-diag-code"><svg aria-hidden="true"><use href="#i-copy"/></svg> <span lang="ko">명령 복사</span><span lang="en">Copy commands</span></button></div>
+        <pre><code id="ai-diag-code"># [1] Bootloader Lock &amp; Verified Boot (MUST be: green / 1 / locked)
+adb shell "getprop | grep -E '^\[ro\.boot\.(verifiedbootstate|flash\.locked|vbmeta\.(device_state|avb_version))\]'"
+
+# [2] Hardware Attestation IDs (ALL 5 MUST match original factory device, NOT ported OEM!)
+adb shell "getprop | grep -i attestation"
+
+# [3] Build Security &amp; All-Partition SPL (user / release-keys / 0 / 1, all SPLs &lt; 1 yr)
+adb shell "getprop | grep -E '^\[ro\.(build\.(type|tags|version\.security_patch)|debuggable|secure|vendor\.build\.security_patch|product\.first_api_level)\]'"
+
+# [4] Vendor Fingerprint Source &amp; SELinux Readability (non-empty + 0 avc denials)
+adb shell "getprop | grep -E '^\[ro\.(oneui\.vendor\.fingerprint|vendor\.build\.fingerprint|product\.vendor\.(manufacturer|model))\]'"
+adb shell "logcat -d | grep -iE 'avc:.*(oneui|vendor\.build\.fingerprint|default_prop)' | tail -n 20"
+
+# [5] ART Boot Image &amp; Runtime Execution Check (verify with DEBUG_BRINGUP=true)
+adb shell "ls -la /system/framework/arm64/boot-framework* /data/misc/apexdata/com.android.art/dalvik-cache/ 2&gt;&amp;1"
+adb shell "logcat -d -s VendorIdBridge:*"</code></pre>
+        <table style="margin-top:14px">
+          <thead><tr><th><span lang="ko">진단 이상 징후</span><span lang="en">Observed signal</span></th><th><span lang="ko">원인 계층</span><span lang="en">Failing layer</span></th><th><span lang="ko">대응 방향</span><span lang="en">Action</span></th></tr></thead>
+          <tbody>
+            <tr><td><code>verifiedbootstate=orange</code> / <code>flash.locked=0</code></td><td><span lang="ko">부트로더 / AVB</span><span lang="en">Bootloader / AVB</span></td><td><span lang="ko">잠금 <code>Green</code> 전제 미충족 → 본 방식 적용 불가</span><span lang="en">Locked <code>Green</code> unmet; method cannot apply</span></td></tr>
+            <tr><td><code>*_for_attestation</code><span lang="ko">에 포팅 OEM 값 노출</span><span lang="en"> shows ported OEM</span></td><td><code>/system/bin/init</code></td><td><span lang="ko">OEM <code>init</code> 덮어쓰기 차단 패치 선행</span><span lang="en">Patch OEM <code>init</code> to preserve all 5 factory props</span></td></tr>
+            <tr><td><code>userdebug</code> / <code>test-keys</code> / <code>ro.debuggable=1</code></td><td><span lang="ko">빌드 성격</span><span lang="en">Build type</span></td><td><span lang="ko"><code>user</code> · <code>release-keys</code> · <code>ro.debuggable=0</code> 정렬</span><span lang="en">Align to <code>user</code> / <code>release-keys</code> / <code>ro.debuggable=0</code></span></td></tr>
+            <tr><td><span lang="ko">OS 또는 벤더 SPL 1년 경과</span><span lang="en">OS or vendor SPL &gt; 1 yr</span></td><td><span lang="ko">펌웨어 SPL</span><span lang="en">Firmware SPL</span></td><td><span lang="ko"><code>DEVICE</code>는 가능해도 A13+ <code>STRONG</code>은 정책상 불가</span><span lang="en">A13+ <code>STRONG</code> is policy-blocked</span></td></tr>
+            <tr><td><code>ro.vendor.build.fingerprint</code> <span lang="ko">공백·구버전 / AVC 거부</span><span lang="en">empty·stale / AVC denied</span></td><td><span lang="ko">지문 / SELinux</span><span lang="en">FP / SELinux</span></td><td><span lang="ko"><code>ro.oneui.vendor.fingerprint</code> 명시 + GMS 읽기 허용</span><span lang="en">Set <code>ro.oneui.vendor.fingerprint</code> and allow GMS read</span></td></tr>
+            <tr><td><code>VendorIdBridge</code> <span lang="ko">로그 0줄 (<code>DEBUG_BRINGUP=true</code>)</span><span lang="en">0 log lines</span></td><td><span lang="ko">ART / 캐시</span><span lang="en">ART / Cache</span></td><td><span lang="ko"><code>boot-framework.*</code>·<code>odrefresh</code> 갱신 및 4B 정렬 점검</span><span lang="en">Refresh <code>boot-framework.*</code> / <code>odrefresh</code> &amp; 4B alignment</span></td></tr>
+            <tr><td><span lang="ko">PI 3/3인데 Play 스토어만 미인증</span><span lang="en">PI 3/3 but Play Store uncertified</span></td><td><span lang="ko">캐시 / 프로세스</span><span lang="en">Cache / Scope</span></td><td><span lang="ko">메인 <code>com.google.android.gms</code> 포함 확인 후 Play 서비스·스토어 데이터 삭제</span><span lang="en">Ensure main <code>gms</code> is included, then clear Play Services &amp; Store data</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <details id="pi-diagnostic">
+      <summary class="flex"><span lang="ko">비루팅 ADB 확인표</span><span lang="en">Non-root ADB checklist</span> · TB322FC <svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <div class="drawer">
+        <p><span lang="ko">본인 TB322FC의 일련번호를 정확히 알고 이미 승인한 개인 PC에서만 PowerShell로 실행하세요. 모르면 건너뛰세요. 검사 시각과 PID, 태그를 대조하세요. getprop으로 앱 내부 Build 값은 확인할 수 없습니다.</span><span lang="en">Use PowerShell only on an already authorized personal PC with your own TB322FC. Skip if unsure of its serial. Compare times, process IDs and tags. getprop cannot verify in-app Build values.</span></p>
+        <p><span lang="ko">기존 DRM 화면에서 보안 수준, System ID, 재생 오류만 기록하세요. 계정, 일련번호, 주소, DRM 고유 ID, 토큰, 인증서, 키, 전체 로그는 공유하지 마세요.</span><span lang="en">From an existing DRM screen, record only the security level, System ID and playback errors. Keep accounts, serials, addresses, unique DRM IDs, tokens, certificates, keys and full logs private.</span></p>
+        <div class="flex copy-row"><span role="status" aria-live="polite"></span><button class="solid flex" data-copy="adb-code"><svg aria-hidden="true"><use href="#i-copy"/></svg> <span lang="ko">복사</span><span lang="en">Copy</span></button></div>
+        <pre><code id="adb-code">$serial = Read-Host '본인 TB322FC의 일련번호'
+if ([string]::IsNullOrWhiteSpace($serial)) { throw '일련번호가 비어 있습니다' }
+$keys = @(
+  'ro.oneui.port.version','ro.boot.slot_suffix','ro.boot.flash.locked',
+  'ro.boot.vbmeta.device_state','ro.boot.verifiedbootstate','ro.boot.veritymode',
+  'ro.boot.veritymode.managed','ro.boot.vbmeta.digest','ro.boot.bootreason',
+  'ro.product.model','ro.product.vendor.model','ro.product.vendor.manufacturer',
+  'ro.build.fingerprint','ro.system.build.fingerprint','ro.oneui.vendor.fingerprint',
+  'ro.vendor.build.fingerprint','ro.odm.build.fingerprint','ro.bootimage.build.fingerprint',
+  'ro.build.version.security_patch','ro.vendor.build.security_patch','ro.product.first_api_level'
+)
+foreach ($key in $keys) {
+  $value = adb -s $serial shell getprop $key
+  if ($LASTEXITCODE -ne 0) { throw '조회 실패. 대상 연결을 확인하세요' }
+  "$key=$value"
+}
+foreach ($pkg in 'com.google.android.gms','com.android.vending') {
+  $pkg
+  adb -s $serial shell dumpsys package $pkg | Select-String 'versionName=|versionCode=|lastUpdateTime='
+}
+adb -s $serial shell ps -A | Select-String 'com\.google\.android\.gms'
+adb -s $serial logcat -d -v threadtime -t 1500 | Select-String 'OneUiKeyAttestation|dm-verity|avb_slot_verify|SM-X840|TB322FC|IntegrityService|KeyStoreException'</code></pre>
+      </div>
+    </details>
+  </section>
+</div>
+</main>
+<footer>
+    One UI 9.0 Lenovo Tablet Porting Project<br>
+    Open Source Credits:
+    <a href="https://github.com/miner7222/LTBox" target="_blank" rel="noopener">LTBox (GPL-3.0)</a> ·
+    <a href="https://github.com/linux-msm/qdl" target="_blank" rel="noopener">Qualcomm QDL (BSD-3-Clause)</a> ·
+    <a href="https://github.com/miner7222/DynoBox" target="_blank" rel="noopener">DynoBox (Apache-2.0)</a> ·
+    <a href="https://github.com/corrupt3904/lapiSwitch" target="_blank" rel="noopener">lapiSwitch (GPL-3.0)</a> ·
+    <a href="https://github.com/lenovo-sm8650/android_device_lenovo_TB520FU-twrp" target="_blank" rel="noopener">TWRP TB520FU (lenovo-sm8650, GPL-3.0)</a> ·
+    <a href="https://github.com/polygraphene/android_device_lenovo_TB322FC/releases/tag/2026-04-04-2-23979413496" target="_blank" rel="noopener">TWRP TB322FC (polygraphene, GPL-3.0)</a> ·
+    <a href="https://github.com/lenovo-sm8650/android_hardware_lenovo" target="_blank" rel="noopener">android_hardware_lenovo (Apache-2.0)</a> ·
+    <a href="https://github.com/lenovo-sm8650/android_device_lenovo_TB520FU" target="_blank" rel="noopener">android_device_lenovo_TB520FU (Apache-2.0)</a> ·
+    <a href="https://github.com/salvogiangri/KnoxPatch" target="_blank" rel="noopener">KnoxPatch (GPL-3.0)</a>
+  </footer>
+<script>
+const UI = {
+  ko: {
+    pageTitleChangelog: 'One UI 9.0 Lenovo 포팅 패치내역 (v1.0 ~ v1.16)',
+    lblVer: '버전',
+    lblDev: '기기',
+    allVer: '전체 보기',
+    allDev: '전체 기기',
+    expandAll: '모두 펼치기',
+    collapseAll: '모두 접기',
+    latest: '최신',
+    secBadge: {
+      common: ['공통', '양 기기 공통 변경점'],
+      y700: ['Lenovo Legion Y700 4Gen 전용', 'TB322FC'],
+      yoga: ['YogaPad Pro 12.7 전용', 'TB520FU'],
+      tool: ['PC 도구', 'OneUI_Prep_Tool'],
+    },
+    infoTitle: '이용 안내 & 유의사항',
+    infoItems: [
+      '<strong>설치 방법:</strong> 풀펌웨어 동봉 <code>사용방법_필독.txt</code>를 먼저 꼭 읽어주세요. 작업 전 중요 데이터 백업은 필수이며, 모든 설치·사용은 본인 책임 하에 진행합니다.',
+      '<strong>지원 범위 (v1.16 기준):</strong> 갤럭시 스토어, Good Lock, <strong>DeX(유선·무선·단독)</strong>, 세컨드 스크린, <strong>Smart View(무선 디스플레이)</strong>, <strong>보안 폴더</strong>, <strong>직장 프로필</strong>, <strong>삼성 헬스</strong>, <strong>삼성 TV 플러스</strong>, <strong>비루팅 Play Integrity 3/3 STRONG &amp; Play 프로텍트 기기 인증</strong>이 정상 작동합니다. 단, 하드웨어 TEE/VaultKeeper/SAK 필수 Knox 서비스(삼성 패스·월렛·자동 차단·보안 Wi-Fi·갤러리 비공개 앨범), 퍼스널 데이터 인텔리전스, 온디바이스 오프라인 AI, 갤럭시 아바타 카메라는 제외됩니다.',
+      '<strong>PC 세컨드 스크린 터치 팁:</strong> 윈도우 <code>Win+K</code> 연결 화면에서 <em>\'이 디바이스에서 마우스, 키보드, 터치 및 펜 입력 허용\'</em> 체크박스를 켜 주세요.'
+    ]
+  },
+  en: {
+    pageTitleChangelog: 'One UI 9.0 Lenovo Port Changelog (v1.0 ~ v1.16)',
+    lblVer: 'Ver',
+    lblDev: 'Device',
+    allVer: 'All',
+    allDev: 'All Devices',
+    expandAll: 'Expand All',
+    collapseAll: 'Collapse All',
+    latest: 'Latest',
+    secBadge: {
+      common: ['Common', 'Changes for Both Devices'],
+      y700: ['Lenovo Legion Y700 4Gen Only', 'TB322FC'],
+      yoga: ['YogaPad Pro 12.7 Only', 'TB520FU'],
+      tool: ['PC Tool', 'OneUI_Prep_Tool'],
+    },
+    infoTitle: 'Usage Notes & Disclaimer',
+    infoItems: [
+      '<strong>Installation:</strong> Please read the bundled installation guide (<code>사용방법_필독.txt</code>) before flashing. Always back up important data first; install and use at your own risk.',
+      '<strong>Feature Coverage (v1.16):</strong> Core One UI features—Galaxy Store, Good Lock, <strong>DeX (Wired, Wireless &amp; Standalone)</strong>, Second Screen, <strong>Smart View (Wireless Display)</strong>, <strong>Secure Folder</strong>, <strong>Work Profile</strong>, <strong>Samsung Health</strong>, <strong>Samsung TV Plus</strong>, and <strong>non-root Play Integrity 3/3 STRONG &amp; Play Protect Certification</strong>—work normally. Hardware TEE/VaultKeeper/SAK-dependent services (Samsung Pass, Wallet, Auto Blocker, Secure Wi-Fi, Gallery Private Album), Personal Data Intelligence, on-device Offline AI, and Galaxy Avatar Camera are excluded.',
+      '<strong>Windows Second Screen Touch Tip:</strong> On your PC (<code>Win+K</code> cast menu), enable <em>"Allow mouse, keyboard, touch, and pen input from this device"</em>.'
+    ]
+  }
+};
+
+const RELEASES = [
+  {
+    "ver": "v1.16",
+    "latest": true,
+    "date": "2026-12-31",
+    "title": {
+      "ko": "Release v1.16",
+      "en": "Release v1.16"
+    },
+    "summary": {
+      "ko": "원클릭 온라인 Delta OTA & 주기적 알림 · 로컬 OTA DeadSystemException 수정 · 서클 투 서치 스크롤 번역 복구 · 삼성 공유 캘린더 1044 해결 · Qualcomm QPerformance 앱 실행 부스트 복구",
+      "en": "One-Click Online Delta OTA & Periodic Alerts · Fixed Local OTA DeadSystemException · Fixed Circle to Search Scroll & Translate · Fixed Samsung Shared Calendar 1044 · Guarded Qualcomm QPerformance Launch Boost"
+    },
+    "sections": [
+      {
+        "scope": "common",
+        "items": {
+          "ko": [
+            "<strong>로컬 OTA <code>applyPayload</code> <code>DeadSystemException</code> 근본 수정 (<code>SecSettings</code>):</strong> Enforcing 환경에서 다운로드·최근 항목·삼성 내 파일·외장 microSD·USB OTG 등 모든 <code>content://</code> URI로 OTA 파일을 선택할 때 <code>MediaProvider</code> FD(<code>media_rw_data_file</code>)가 차단되던 문제를 FUSE 경로 재매핑 및 안전한 캐시 스테이징으로 근본 해결했습니다(SELinux 완화 없음).",
+            "<strong>GitHub Releases 원클릭 온라인 Delta OTA &amp; 주기적 업데이트 알림 &amp; One UI 9 UI 재설계 (<code>SecSettings</code>):</strong> 설정 화면에서 최신 버전 확인 → 이어받기·SHA-256 검증 자동 다운로드 → 원클릭 설치까지 완료할 수 있습니다(기존 수동 로컬 OTA 100% 유지 · 매일/3일/7일/끄기 Doze 친화 <code>JobScheduler</code> 알림 · 60초 쿨다운/<code>ETag 304</code>/<code>Retry-After</code> 보호 · Prep Tool 신버전 조건부 안내 · 8.8\"·12.7\" 정중앙 카드 및 풀스크린 상세 화면).",
+            "<strong>삼성 캘린더 공유 캘린더 오류(<code>1044 ERROR_NO_EXIST_THUMBNAIL_FOLDER</code>) 해결:</strong> 부팅 시 <code>/data/sec</code>(<code>0711</code>) 및 <code>Samsung Experience Service</code> 동적 UID 소유 <code>/data/sec/sems</code>(<code>0700</code>)를 자동 프로비저닝해 공유 캘린더 생성·초대 링크 공유를 정상화했습니다(Permissive <code>0개</code> · 추가 neverallow <code>0건</code> 유지).",
+            "<strong>Qualcomm <code>QPerformance</code>/<code>UxPerformance</code> 앱 실행 부스트 복구 (안전 가드 적용):</strong> 삼성 퀄컴 순정 One UI 9(<code>SM-X710</code>·<code>SM-F976N</code>) 및 레노버 순정 비교 감사를 바탕으로 레노버 순정 QTI 브리지 10종 + <code>bootclasspath.pb</code>를 복원하고, 무제한(<code>0 ms</code>) 락·임계값 <code>800</code> 위험 3경로(<code>ssrm.jar</code>)를 정밀 가드해 삼성 <code>ActivityManagerPerformance</code>의 2초 유한 앱 실행 부스트(<code>sched_per_task_boost</code>)만 안전하게 활성화했습니다(<code>TB322FC</code> 실측 콜드 실행 중앙값 <code>-19.8%</code> · 평균 <code>-28.9%</code> · 설정 <code>-42.1%</code>, 락 누수/대기 전력 증가/클라이언트 AVC <code>0건</code>).",
+            "<strong>서클 투 서치 '스크롤 및 번역' 복구 (<code>framework.jar</code>):</strong> <code>OneUiSamsungIdentity</code> 적용 범위를 <code>com.google.android.gms.unstable</code> 단독으로 축소해 <strong>Play Integrity <code>3/3 STRONG</code> + Play 프로텍트 <code>기기가 인증됨</code></strong>은 그대로 유지하면서 GMS Heterodyne가 삼성 <code>SM-X840</code>/<code>SM-X940</code> 기준 플래그를 수신해 실시간 스크롤 번역(<code>live_translate_button</code>)이 정상 작동하도록 개선했습니다(기존 버전에서 OTA 업그레이드 후 바로 안 보이면 Google 앱 강제 종료 후 재실행 또는 1회 재부팅 시 즉시 반영)."
+          ],
+          "en": [
+            "<strong>Fixed Local OTA <code>applyPayload</code> <code>DeadSystemException</code> (<code>SecSettings</code>):</strong> Resolved Enforcing SELinux denials on Downloads, Recent, Samsung My Files, microSD, and USB OTG <code>content://</code> URIs (<code>media_rw_data_file</code> FD) via safe FUSE path remapping and staging with zero SELinux relaxation.",
+            "<strong>Added GitHub Releases One-Click Online Delta OTA, Periodic Alerts &amp; Redesigned One UI 9 UX (<code>SecSettings</code>):</strong> Check, resume-download with SHA-256 verification, and install Delta OTAs directly in Settings (100% local OTA preserved; Daily/3-day/Weekly/Off Doze-friendly <code>JobScheduler</code> alerts; 60s cooldown, <code>ETag 304</code> &amp; <code>Retry-After</code> protection; conditional Prep Tool banner; centered card dialog &amp; full-screen update view verified on 8.8\" and 12.7\").",
+            "<strong>Fixed Samsung Calendar Shared Calendar Error (<code>1044 ERROR_NO_EXIST_THUMBNAIL_FOLDER</code>):</strong> Auto-provisions <code>/data/sec</code> (<code>0711</code>) and dynamic-UID <code>/data/sec/sems</code> (<code>0700</code>) for <code>Samsung Experience Service</code> on boot under 0-Permissive Enforcing (<code>+0</code> strict neverallows).",
+            "<strong>Restored Guarded Qualcomm <code>QPerformance</code>/<code>UxPerformance</code> App Launch Boost:</strong> Added the matching 10-file Lenovo QTI bridge + <code>bootclasspath.pb</code> entries verified against Samsung Qualcomm One UI 9 (<code>SM-X710</code>, <code>SM-F976N</code>), with surgical <code>ssrm.jar</code> guards blocking unbounded <code>0 ms</code> / threshold-<code>800</code> paths so only Samsung <code>ActivityManagerPerformance</code>'s finite 2000 ms <code>sched_per_task_boost</code> runs (<code>TB322FC</code> measured cold launch <code>-19.8%</code> median / <code>-28.9%</code> mean / Settings <code>-42.1%</code>, <code>0</code> leaked locks, <code>0</code> idle drain, <code>0</code> client QTI AVCs).",
+            "<strong>Fixed Circle to Search 'Scroll and Translate' (<code>framework.jar</code>):</strong> Narrowed <code>OneUiSamsungIdentity</code> to <code>com.google.android.gms.unstable</code> only so GMS Heterodyne receives Samsung <code>SM-X840</code>/<code>SM-X940</code> feature flags (restoring <code>live_translate_button</code>) while preserving <strong>Play Integrity <code>3/3 STRONG</code></strong> and <strong>Play Protect certification</strong> (after an OTA upgrade, force-stop the Google app or reboot once if the button does not appear immediately)."
+          ]
+        }
+      }
+    ],
+    "note": {
+      "ko": "<strong>v1.15 → v1.16 · 순정/KSU 공용 단일 Delta OTA (GitHub Releases 원클릭 지원)</strong><div class=\"sizes\"><span>TB322FC 51.87 MiB</span><span>TB520FU 52.45 MiB</span></div>/product · /vendor · /odm · services.jar · SystemUI · TouchWizHome_2017 · SmartManager_v5 · knoxsdk.jar · LenovoPenKB 및 TB520FU의 2026-08 롤백 트랙을 유지합니다.",
+      "en": "<strong>v1.15 → v1.16 · Single unified Stock/KSU Delta OTA (GitHub Releases One-Click)</strong><div class=\"sizes\"><span>TB322FC 51.87 MiB</span><span>TB520FU 52.45 MiB</span></div>Preserved components include /product · /vendor · /odm · services.jar · SystemUI · TouchWizHome_2017 · SmartManager_v5 · knoxsdk.jar · LenovoPenKB. TB520FU stays on the 2026-08 rollback track."
+    }
+  },
+  {
+    "ver": "v1.15",
+    "latest": false,
+    "date": "2026-12-31",
+    "title": {
+      "ko": "Release v1.15",
+      "en": "Release v1.15"
+    },
+    "summary": {
+      "ko": "초기화 64 GB 고정·블루투스·게임 부스터 0%·NTFS Enforcing 수정 · 화면 끄기 백라이트 동시 감광 · Dolby DAP 2.4.0 복구 · 블투 키보드 오른쪽 Alt 한/영 전환",
+      "en": "Fixed WIPE 64 GB Lock, Bluetooth, Game Booster 0% & Enforcing NTFS · Smooth LCD Backlight Co-Dimming · Dolby DAP 2.4.0 Unlock · BT Keyboard Right-Alt Han/Eng"
+    },
+    "sections": [
+      {
+        "scope": "common",
+        "items": {
+          "ko": [
+            "<strong>초기화(WIPE) 첫 부팅 내장 저장소 64 GB 고정 해결:</strong> <code>v1.14</code> Enforcing 전환 후 <code>vold</code>의 <code>/system/bin/resize.f2fs</code> 심볼릭 링크 읽기가 차단되어 초기화 설치 시 256/512 GB 모델이 64 GB로 고정되던 문제를 해결했습니다(<code>vold → resize_exec lnk_file</code>).",
+            "<strong>Enforcing 블루투스 크래시 수정 &amp; 삼성 순정 SELinux 정책 전수 보강:</strong> <code>/data/log/bt</code> 접근 거부로 발생하던 블루투스 크래시를 해결하고, 삼성 순정 <code>vendor_sepolicy.cil</code> 대조 전수 감사를 통해 스토리지·외장 메모리·<code>/data/log</code>·오디오/카메라·Android 17 <code>*_36</code> 도메인 규칙을 일괄 보강했습니다(Permissive 도메인 <code>0개</code> · 추가 neverallow <code>0건</code> 유지).",
+            "<strong>삼성 게임 부스터 FPS·CPU·GPU·RAM <code>0</code> 표기 해결:</strong> Enforcing 전환 후 <code>GameTools_Dream</code>(<code>platform_app</code>)의 GPU(<code>vendor_sysfs_kgsl</code>)·CPU(<code>/proc/stat</code>) 읽기가 차단되며 빈 GPU 리스트 평균 <code>NaN</code> 예외로 4대 지표 전체가 <code>0</code>으로 동결되던 문제를 해결했습니다. 아울러 <code>/sys/kernel/gpu</code>(<code>sysfs_gpu</code>), <code>perfmond</code>·<code>perfsdkserver</code> 전용 소켓 라벨 및 <code>GOS</code> 센서 프로퍼티 권한을 완비해 4대 지표 실시간 표시를 복구했습니다.",
+            "<strong>화면 끄기 백라이트 잔광 개선 (<code>services.jar</code> <code>DisplayPowerState$4</code>):</strong> 화면을 끌 때 320 ms <code>ColorFade</code> 동안 LCD 백라이트가 밝게 유지된 뒤 뚝 꺼지던 현상을 개선해, 내장 디스플레이(<code>Display 0</code>)에 한해 페이드와 동기화되어 백라이트가 부드럽게 함께 감광되도록 수정했습니다(빠른 화면 끄기 취소 시 패널 재전원 사이클 <code>0/5</code> 유지, 두 번 눌러 켜기·외장 DeX 무영향).",
+            "<strong>삼성 Dolby Atmos DAP 2.4.0 &amp; Spatializer DSP 정상화 (<code>libswdap_legacy.so</code> · <code>libswspatializer_legacy.so</code>):</strong> 기기 판정 불일치로 프로필 변경 시 음색·EQ·서라운드 처리가 우회되던 문제를 ARM64 BTI 안전 최소 패치(8바이트)로 해결해 스피커·USB 헤드셋 모두에서 실제 Dolby 2.4.0 음장 효과가 적용되도록 복구했습니다.",
+            "<strong>블루투스 키보드 오른쪽 Alt 한/영 전환 지원 (<code>ro.csc.country_code=KOREA</code>):</strong> 기본 삼성 키보드 환경에서 블루투스 키보드 연결 시 오른쪽 Alt 키로 한/영 전환이 동작하도록 국가 코드를 정합화했습니다.",
+            "<strong>외장 저장소 NTFS Enforcing 완전 지원:</strong> <code>TB322FC</code> 외장 microSD NTFS의 <code>/system/bin/fsck.ntfs</code> SELinux 라벨(<code>fsck_exec</code>)을 교정해 Enforcing 환경에서도 정상 인식·마운트되도록 수정했습니다."
+          ],
+          "en": [
+            "<strong>Fixed WIPE First-Boot 64 GB Storage Lock:</strong> Resolved an Enforcing SELinux denial blocking <code>vold</code> from reading the <code>/system/bin/resize.f2fs</code> symlink (<code>vold → resize_exec lnk_file</code>), which caused clean WIPE installs on 256/512 GB tablets to stay capped at 64 GB.",
+            "<strong>Fixed Enforcing Bluetooth Crash &amp; Exhaustive Stock Samsung SELinux Hardening:</strong> Fixed the <code>/data/log/bt</code> crash in <code>com.android.bluetooth</code> and cross-audited against stock Samsung <code>vendor_sepolicy.cil</code> to harden storage, SD/OTG, <code>/data/log</code>, audio/camera, and Android 17 <code>*_36</code> domains (<code>0</code> permissive domains, <code>+0</code> strict neverallows preserved).",
+            "<strong>Fixed Samsung Game Booster FPS, CPU, GPU &amp; RAM Stuck at <code>0</code>:</strong> Under v1.14 Enforcing, <code>GameTools_Dream</code> (<code>platform_app</code>) was denied reads on GPU (<code>vendor_sysfs_kgsl</code>) and CPU (<code>/proc/stat</code>), producing an empty GPU list whose <code>NaN</code> mean threw before publishing all four metrics. Restored KGSL/CPU reads, <code>/sys/kernel/gpu</code> (<code>sysfs_gpu</code>), dedicated <code>perfmond</code>/<code>perfsdkserver</code> socket labels, and <code>GOS</code> sensor property access so live FPS, CPU, GPU, and RAM display normally.",
+            "<strong>Smoother Screen-Off LCD Backlight Co-Dimming (<code>services.jar</code> <code>DisplayPowerState$4</code>):</strong> Eliminated the glowing black LCD backlight lingering at full brightness during Samsung's 320 ms <code>ColorFade</code> by co-dimming transient Display-0 backlight smoothly in sync with the fade (preserves <code>0/5</code> full panel power cycles on rapid wake cancellation; zero impact on knock-on or external DeX).",
+            "<strong>Unlocked Samsung Dolby Atmos DAP 2.4.0 &amp; Spatializer DSP (<code>libswdap_legacy.so</code> &amp; <code>libswspatializer_legacy.so</code>):</strong> Fixed the device check mismatch that bypassed EQ/surround/dialogue processing on profile changes via a BTI-safe 8-byte ARM64 patch, restoring real Dolby 2.4.0 audio processing on both speakers and USB headsets.",
+            "<strong>Enabled Bluetooth Keyboard Right-Alt Han/Eng Switching (<code>ro.csc.country_code=KOREA</code>):</strong> Aligned the CSC country code so Right-Alt toggles Korean/English natively with stock Samsung Keyboard.",
+            "<strong>Fixed External Storage NTFS Under Enforcing:</strong> Corrected <code>/system/bin/fsck.ntfs</code> SELinux context to <code>fsck_exec</code> so NTFS external microSD cards mount cleanly under Enforcing on <code>TB322FC</code>."
+          ]
+        }
+      },
+      {
+        "scope": "yoga",
+        "items": {
+          "ko": [
+            "<strong>USB-C OTG NTFS 정식 지원:</strong> <code>TB520FU</code>에도 Enforcing 호환 NTFS 바이너리·라이브러리(<code>vold</code>, <code>fsck.ntfs</code>, <code>mount.ntfs</code>, <code>mkfs.ntfs</code>, <code>libfuse-lite.so</code>, <code>libntfs-3g.so</code>)를 정식 탑재해 USB-C OTG NTFS 저장장치를 지원합니다.",
+            "<strong>미디어 코덱 XML SELinux 라벨 교정 (<code>oneui_media_codecs_pineapple_vendor.xml</code>):</strong> 바인드 마운트 원본 파일의 라벨을 <code>system_file</code> → <code>vendor_configs_file</code>로 교정해 Enforcing 환경에서 하드웨어 코덱 서비스가 안전하게 읽도록 보강했습니다."
+          ],
+          "en": [
+            "<strong>Added Official USB-C OTG NTFS Support:</strong> Bundled Enforcing-compatible NTFS binaries and libraries (<code>vold</code>, <code>fsck.ntfs</code>, <code>mount.ntfs</code>, <code>mkfs.ntfs</code>, <code>libfuse-lite.so</code>, <code>libntfs-3g.so</code>) for USB-C OTG NTFS drives on <code>TB520FU</code>.",
+            "<strong>Fixed Media Codecs XML SELinux Label (<code>oneui_media_codecs_pineapple_vendor.xml</code>):</strong> Corrected the bind-mount source file label from <code>system_file</code> to <code>vendor_configs_file</code> so hardware codec services read it cleanly under Enforcing."
+          ]
+        }
+      }
+    ],
+    "note": {
+      "ko": "<strong>v1.14 → v1.15 · 순정/KSU 공용 단일 Delta OTA</strong><div class=\"sizes\"><span>TB322FC 11.63 MiB</span><span>TB520FU 12.23 MiB</span></div>/product · /vendor · /odm · framework.jar · SecSettings · SystemUI · TouchWizHome_2017 · SmartManager_v5 · knoxsdk.jar · LenovoPenKB 및 TB520FU의 2026-08 롤백 트랙을 유지합니다.",
+      "en": "<strong>v1.14 → v1.15 · Single unified Stock/KSU Delta OTA</strong><div class=\"sizes\"><span>TB322FC 11.63 MiB</span><span>TB520FU 12.23 MiB</span></div>Preserved components include /product · /vendor · /odm · framework.jar · SecSettings · SystemUI · TouchWizHome_2017 · SmartManager_v5 · knoxsdk.jar · LenovoPenKB. TB520FU stays on the 2026-08 rollback track."
+    }
+  },
+  {
+    "ver": "v1.14",
+    "latest": false,
+    "tool": "Prep Tool v1.3.8",
+    "date": "2026-12-30",
+    "title": {
+      "ko": "Release v1.14",
+      "en": "Release v1.14"
+    },
+    "summary": {
+      "ko": "SELinux Enforcing 전면 적용 · 16 GB 모델 RAM Plus 표기 오류 수정 · 홈 화면 복귀 아이콘 겹침 수정 · Prep Tool v1.3.8 (TB322FC 롤백 0 초기화)",
+      "en": "Full 0-Permissive SELinux Enforcing · 16 GB RAM Plus Display Fix · Home Closing Animation Fix · Prep Tool v1.3.8 (TB322FC Rollback-0 Reset)"
+    },
+    "sections": [
+      {
+        "scope": "common",
+        "items": {
+          "ko": [
+            "<strong>진짜 0-Permissive SELinux Enforcing 전면 적용:</strong> 기기 온디바이스 <code>secilc</code> 컴파일 정책으로 전환하고 Android 17의 <code>platform_app_all</code>·<code>priv_app_all</code> 규칙을 반영했습니다. Permissive 도메인 <code>0개</code>, 엄격 검사 추가 neverallow <code>0건</code>, 라벨 없는 파일 <code>0개</code>를 달성했습니다.",
+            "<strong>설정 <code>SE for Android 상태</code> Enforcing 정상 표시:</strong> 설정 → 소프트웨어 정보의 <code>SE for Android 상태</code>가 <code>Enforcing</code>(<code>SEPF_SM-X840_17_0001</code> / <code>SEPF_SM-X940_17_0001</code>)으로 정확히 표시됩니다.",
+            "<strong>Enforcing 환경 KernelSU OTA 보호 가드:</strong> Enforcing 상태에서 OTA 중에만 임시 훅을 자동 설치해 안전 병합·모듈 복원을 수행하고 완료 후 즉시 자가 삭제합니다.",
+            "<strong>16 GB 램 모델 RAM Plus 표기 오류 수정 (<code>SmartManager_v5</code> + <code>oneui-sehbt</code>):</strong> 기존 12 GB·16 GB 모델 모두 RAM Plus 기능 자체는 정상 작동했으나, 16 GB 물리 램 모델에서 설정 화면이 <code>12 + ? GB</code>로 잘못 표기되던 표시 오류를 <code>/proc/meminfo</code> 실측 기반으로 교정해 <code>16 + ? GB (18/20/22/24 GB)</code>로 정확히 표시되도록 수정했습니다 (12 GB 모델 및 진성 <code>0 GB</code> OFF 유지).",
+            "<strong>하단 고정 앱 홈 복귀 애니메이션 아이콘 겹침 해결 (<code>TouchWizHome_2017</code> <code>DockMatch</code>):</strong> 앱에서 홈으로 나갈 때 원래 자리가 비지 않고 고정 아이콘이 2개로 겹쳐 보이던 현상을 숨김 상태 확인 가드로 해결해 순정과 동일하게 자연스럽게 수렴합니다."
+          ],
+          "en": [
+            "<strong>True 0-Permissive SELinux Enforcing:</strong> Switched to on-device <code>secilc</code> compiled policy with Android 17 <code>platform_app_all</code>/<code>priv_app_all</code> rules — <code>0</code> permissive domains, <code>+0</code> strict neverallows, and <code>0</code> unlabeled files.",
+            "<strong>Settings <code>SE for Android status</code> = Enforcing:</strong> Settings → Software info now accurately displays <code>Enforcing</code> (<code>SEPF_SM-X840_17_0001</code> / <code>SEPF_SM-X940_17_0001</code>).",
+            "<strong>Self-Cleaning Enforcing KernelSU OTA Guard:</strong> Automatically installs temporary hooks only during OTA under Enforcing and deletes them immediately after module restore.",
+            "<strong>Fixed 16 GB Model RAM Plus Display Bug (<code>SmartManager_v5</code> + <code>oneui-sehbt</code>):</strong> RAM Plus already worked on both 12 GB and 16 GB models, but 16 GB units misdisplayed physical RAM as <code>12 + ? GB</code>; fixed via live <code>/proc/meminfo</code> detection so 16 GB models accurately show <code>16 + ? GB (18/20/22/24 GB)</code> (12 GB display and real <code>0 GB</code> OFF preserved).",
+            "<strong>Fixed Pinned Hotseat Icon Duplicate During App → Home Animation (<code>TouchWizHome_2017</code> <code>DockMatch</code>):</strong> Added a hidden-icon state guard so the original bottom-docked slot stays hidden while the closing app animates back into place."
+          ]
+        }
+      },
+      {
+        "scope": "tool",
+        "labelSuffix": "v1.3.8",
+        "items": {
+          "ko": [
+            "<strong><code>TB322FC</code> (Y700 4세대) 잠금 유지 RPMB 롤백 인덱스 0 초기화 정식 지원:</strong> <code>TB520FU</code>와 동일하게 추후 상위 보안패치(SPL) 롬 전환 시 롤백 인덱스 차이로 인한 부트루프나 OTA 설치 실패를 예방하기 위해, <code>polygraphene</code> TWRP + <code>lapiSwitch</code> (<code>0x0CD0</code>) 트랜잭션 방식으로 잠금 유지·<code>NO-WIPE</code> 호환 롤백 0 초기화 및 원본 GPT·리커버리 자동 복구를 지원합니다.",
+            "<strong><code>v1.3.6 → v1.3.8</code> 단계별 Zen 위자드 &amp; 다크 글래스 UX:</strong> 홈 4카드 단순화, 연결 기기별 펌웨어·백업 라벨 자동 전환, 다크 글래스 7종 액센트 테마, 한/영 전환 및 Windows 11 150% DPI 콤보 팝업 잘림을 개선했습니다.",
+            "<strong>진단·롤백 방어 &amp; 백업 안정화:</strong> 비루팅 <code>TB520FU</code> <code>Fastboot</code> 읽기 전용 롤백 확인, EDL 0바이트 사전 차단 가드, Full Mode 백업 LAN TCP 최우선(USB 2.0 허브 단절 방지) 및 30일 자동 순환 세션 로그를 추가했습니다.",
+            "<strong>EDL 쓰기 전 중요 파티션 자동 <code>.7z</code> 백업:</strong> Prep Tool은 중요 파티션(<code>persist</code>·<code>devinfo</code>·<code>proinfo</code>·<code>spunvm</code> 등 18종)을 절대 수정하지 않지만, 혹시 모를 위험에 대비해 EDL 플래싱 직전 읽기 전용으로 백업 후 약 1 MB 수준으로 압축해 영구 저장합니다(이미 백업된 기기는 자동 생략).",
+            "<strong>전면 코드 감사 P0/P1 28건 수정:</strong> 복원/설치 확인 중 기기 변경 차단, 홈 런처/앱 데이터 스테이징 원자적 복원, 저장소 전용 백업 격리, 7-Zip 파이프 데드락 방지 등 (<code>355/355</code> 자동 테스트 통과)."
+          ],
+          "en": [
+            "<strong>Official <code>TB322FC</code> (Y700 4Gen) Locked RPMB Rollback Index 0 Reset:</strong> Just like <code>TB520FU</code>, prevents future bootloops or OTA failures caused by rollback-index mismatches when moving from higher-SPL ROMs — resets RPMB rollback index to 0 via transactional <code>polygraphene</code> TWRP + <code>lapiSwitch</code> (<code>0x0CD0</code>) with bootloader lock preserved, <code>NO-WIPE</code> compatibility, and automatic original GPT/recovery restore.",
+            "<strong><code>v1.3.6 → v1.3.8</code> Step-by-Step Zen Wizard &amp; Dark Glass UX:</strong> 4-card home hub, automatic per-device firmware/label switching, 7 dark glass accent themes, KO/EN toggle, and Windows 11 150% DPI combo popup fix.",
+            "<strong>Diagnostics, Rollback Guards &amp; Backup Reliability:</strong> Non-root <code>TB520FU</code> read-only Fastboot rollback probe, EDL 0-byte preflight guard, LAN TCP-first Full backups (preventing USB 2.0 hub disconnects), and 30-day rotating session logs.",
+            "<strong>Automatic Pre-Flash Critical Partition <code>.7z</code> Backup:</strong> Prep Tool never modifies critical partitions (18 partitions including <code>persist</code>, <code>devinfo</code>, <code>proinfo</code>, and <code>spunvm</code>), but as an extra safety net it automatically backs them up read-only before EDL flashing and saves a ~1 MB compressed <code>.7z</code> archive (automatically skipped if that tablet is already backed up).",
+            "<strong>28 Audit-Driven P0/P1 Hardening Fixes:</strong> Modal target-drift blocking, atomic staged launcher/app-data restore, storage-only restore isolation, and 7-Zip pipe drain (<code>355/355</code> automated tests PASS)."
+          ]
+        }
+      }
+    ],
+    "note": {
+      "ko": "<strong>v1.13 → v1.14 · 순정/KSU 공용 단일 Delta OTA</strong><div class=\"sizes\"><span>TB322FC 27.94 MiB</span><span>TB520FU 27.95 MiB</span></div>/product · /vendor · /odm · framework.jar · services.jar · SecSettings · SystemUI · knoxsdk.jar · LenovoPenKB 및 TB520FU의 2026-08 롤백 트랙을 유지합니다.",
+      "en": "<strong>v1.13 → v1.14 · Single unified Stock/KSU Delta OTA</strong><div class=\"sizes\"><span>TB322FC 27.94 MiB</span><span>TB520FU 27.95 MiB</span></div>Preserved components include /product · /vendor · /odm · framework.jar · services.jar · SecSettings · SystemUI · knoxsdk.jar · LenovoPenKB. TB520FU stays on the 2026-08 rollback track."
+    }
+  },
+  {
+    ver: 'v1.13', latest: false, tool: 'Prep Tool v1.3.6', date: '2026-12-28',
+    title: { ko: 'Release v1.13', en: 'Release v1.13' },
+    summary: {
+      ko: '네이티브 무선 DeX 정식 지원(3모드 공존) · 스마트뷰/무선 DeX 재연결 복구 · 빈 데스크톱 1/2+ 잔존 완전 제거 · TB322FC WFD SM8750P 14.68 Mbps 복구 · 시스템 사운드 볼륨 재조정',
+      en: 'Native Wireless DeX (3-Mode Coexistence) · Smart View/Wireless DeX Reconnect Fix · Ghost Empty Desktop 1/2+ Cleanup · TB322FC WFD SM8750P 14.68 Mbps Fix · System Sound Re-Tuning'
+    },
+    sections: [
+      {
+        scope: 'common',
+        items: {
+          ko: [
+            '<strong>스마트뷰 · 무선 DeX 화면 꺼짐/끊김 후 재연결 불가 문제 영구 해결 (<code>services.jar</code> <code>WfdRecovery</code>):</strong> 연결 끊김·화면 꺼짐 이후 P2P 그룹이 고착되어 재연결이 실패하던 문제를 안전한 상태 검증 기반 <code>WfdRecovery</code>로 근본 해결해 반복 재연결이 안정적으로 동작합니다 (<code>62/62</code> JVM 테스트 PASS).',
+            '<strong>네이티브 무선 DeX 정식 지원 &amp; 3모드 공존 (<code>SecSettings.apk</code> + <code>TouchWizHome_2017.apk</code>):</strong> <strong>설정 → 기기 간 연결 → 삼성 DeX</strong>에 순정 파란색 <strong><code>무선으로 연결하기</code></strong> 버튼과 <strong><code>빠른 설정창 버튼</code></strong> 선택(무선 연결 / 단독 데스크톱 전환)을 정식 노출하고, 퀵패널 <code>DeX</code> 타일이 무선 디스플레이 선택 다이얼로그를 정상 호출하도록 최소 1줄 게이트를 적용했습니다. <strong>유선 DP DeX · 무선 DeX · 순정 단독 DeX 3모드</strong>가 충돌 없이 공존하며 순정 런처 UI는 100% 보존됩니다.',
+            '<strong>무선/유선 DeX · 스마트뷰 · 단독 DeX 종료 후 빈 <code>데스크톱 1/2+</code> 잔존 누수 완전 제거 (<code>SystemUI.apk</code> <code>classes4.dex</code>):</strong> 외부 디스플레이 연결 시 태블릿 본체(<code>Display #0</code>)에 원치 않는 데스크톱이 자동 생성되던 분기를 우회하고, 외부·단독 DeX 종료 시 이미 닫힌 <code>closingTasks</code> 잔여 항목을 무시해 살아있는 앱이 0개면 빈 데스크톱 카드를 단일 트랜잭션으로 자동 삭제합니다 (앱이 열려 있는 작업 공간은 보존, <code>591/591</code> JVM 테스트 PASS).',
+            '<strong>시스템 사운드 볼륨 실사용 재조정 (<code>situation_audio_policy_volumes_sec.xml</code>):</strong> <code>v1.12</code> 순정 태블릿 곡선이 실사용에서 다소 작게 체감되던 부분을 실기 청음 기준으로 보정했습니다 (<code>TB322FC</code> <strong><code>+6.5 dB</code></strong> · <code>TB520FU</code> <strong><code>+2.5 dB</code></strong>, <code>s0=0</code>·비시스템/USB 헤드셋 무변조).'
+          ],
+          en: [
+            '<strong>Fixed Smart View &amp; Wireless DeX P2P Reconnection Stall (<code>services.jar</code> <code>WfdRecovery</code>):</strong> Added safe-state <code>WfdRecovery</code> to <code>WifiDisplayController</code> so stale persistent P2P groups are cleared only on verified formation failure, enabling reliable repeated reconnects after screen-off or disconnect (<code>62/62</code> JVM tests PASS).',
+            '<strong>Enabled Native Wireless DeX &amp; 3-Mode Coexistence (<code>SecSettings.apk</code> + <code>TouchWizHome_2017.apk</code>):</strong> Exposed the native <strong>"Connect wirelessly"</strong> button and Quick Panel DeX mode selector in Settings → Connected devices → Samsung DeX via minimal 1-line DP gates. Wired DP DeX, Wireless DeX, and Standalone DeX coexist cleanly with stock launcher UI preserved.',
+            '<strong>Eliminated Ghost Empty <code>Desktop 1/2+</code> Recents Leaks (<code>SystemUI.apk</code> <code>classes4.dex</code>):</strong> Bypassed unwanted internal <code>Display #0</code> desk creation on external display connect, excluded stale <code>closingTasks</code> from <code>hasDeskTasks</code>, and added single-transaction empty desk removal on Standalone DeX exit while preserving desks with open apps (<code>591/591</code> JVM tests PASS).',
+            '<strong>Re-Tuned System Sound Speaker Volume (<code>situation_audio_policy_volumes_sec.xml</code>):</strong> Adjusted <code>AUDIO_STREAM_SYSTEM</code> speaker curves based on live listening (<code>TB322FC</code> <strong><code>+6.5 dB</code></strong>, <code>TB520FU</code> <strong><code>+2.5 dB</code></strong>; <code>s0=0</code> and non-system/USB curves untouched).'
+          ]
+        }
+      },
+      {
+        scope: 'y700',
+        items: {
+          ko: [
+            '<strong><code>SM8750P</code> 무선 디스플레이 화이트리스트 누락 복구 (<code>/system/lib64/libremotedisplay_wfd.so</code> 6바이트):</strong> <code>ro.soc.model=SM8750P</code> 접미사 때문에 삼성 WFD HEVC/4K 화이트리스트(<code>"sm8750"</code>)에서 탈락해 5GHz 1080p 최대 비트레이트가 <code>10.49 Mbps</code>로 제한되던 버그를 수정해 <strong><code>14.68 Mbps</code> (+40%)</strong> 및 지원 TV HEVC/WQHD/4K 경로를 정상 복원했습니다 (Unicorn ARM64 <code>23/23</code> PASS, <code>TB520FU</code> <code>sm8650</code> 무영향).'
+          ],
+          en: [
+            '<strong>Restored <code>SM8750P</code> WFD HEVC/4K/14.68 Mbps Allowlist (<code>/system/lib64/libremotedisplay_wfd.so</code>, 6 bytes):</strong> Fixed <code>SM8750P</code> missing from Samsung\x27s <code>"sm8750"</code> exact-match chip sets, raising 5GHz 1080p max bitrate from <code>10.49 Mbps</code> to <strong><code>14.68 Mbps</code> (+40%)</strong> and restoring HEVC/WQHD/4K support on compatible TVs (Unicorn ARM64 <code>23/23</code> PASS).'
+          ]
+        }
+      },
+      {
+        scope: 'tool',
+        labelSuffix: 'v1.3.6',
+        items: {
+          ko: [
+            '<strong><code>OneUI_Prep_Tool v1.3.6</code> UI/UX 전면 리메이크:</strong> 다크 글래스모픽 디자인(실행 시 7종 랜덤 액센트)과 초보자 시나리오 허브(처음 설치 WIPE / 업데이트 NO-WIPE / 직접 EDL / 개별 도구)를 도입했습니다.',
+            '<strong>스마트 백업·복원 개선:</strong> One UI 홈/퀵패널 자동 판별, <code>/sdcard</code> 대용량 폴더 스캔 제외 다이얼로그 및 <code>Android</code> 폴더 자동 보호, 설정 영구 저장을 추가했습니다 (<code>191/191</code> 자동 테스트 PASS).'
+          ],
+          en: [
+            '<strong><code>OneUI_Prep_Tool v1.3.6</code> Full UI/UX Remake:</strong> Introduced the dark glassmorphic design (7 rotating accents) and beginner-friendly scenario hub (First Install WIPE / Update NO-WIPE / Direct EDL / Tools).',
+            '<strong>Smarter Backup &amp; Restore:</strong> Added automatic One UI Home/Quick Panel detection, <code>/sdcard</code> large-folder exclusion dialog with <code>Android</code> folder protection, and persistent settings (<code>191/191</code> automated tests PASS).'
+          ]
+        }
+      }
+    ],
+    note: {
+      ko: '<strong>※ v1.13 로컬 OTA &amp; PC 연결 팁:</strong><ul><li><strong>💡 PC에서는 <code>scrcpy</code> (GUI는 <code>escrcpy</code>) 강력 추천:</strong> 단독 모니터나 TV처럼 어쩔 수 없이 무선 DeX·스마트뷰를 써야 하는 환경이 아니라면, <strong>PC에서는 <code>scrcpy</code> (GUI 환경은 <code>escrcpy</code>) 사용을 강력히 추천합니다.</strong> Windows 11 Miracast 무선 디스플레이는 프로토콜 한계로 <code>1920×1080 @ 30fps</code>에 제한되는 반면, <code>scrcpy</code>/<code>escrcpy</code>는 네이티브 고해상도·고비트레이트·고주사율·초저지연으로 화질과 반응 속도가 압도적으로 쾌적합니다.</li><li><strong>단일 Delta OTA (<code>TB322FC</code> <code>96.94 MiB</code> / <code>TB520FU</code> <code>89.15 MiB</code>):</strong> <code>v1.12</code> 사용자는 순정/KSU 공용 Delta OTA 1회로 데이터 유지 업그레이드할 수 있습니다 (첫 부팅 1회성 <code>PackageCacher</code>/ART 캐시 정리 및 구 <code>SystemUI/oat</code> 제거 포함, <code>/product</code>·<code>/vendor</code>·<code>/odm</code>·<code>framework.jar</code>·<code>knoxsdk.jar</code>·<code>LenovoPenKB</code> 100% 무변조).</li><li><strong>Windows 11 PC 매번 허용 팝업 팁:</strong> Windows 설정 → 시스템 → 이 PC에 화면 표시 → <em>이 PC에 화면 표시를 요청</em>을 <strong>처음 한 번만</strong>으로 설정하면 매번 팝업 없이 바로 연결됩니다.</li></ul>',
+      en: '<strong>v1.13 Local OTA &amp; PC Connection Tips:</strong><ul><li><strong>💡 Strongly Recommended on PC — <code>scrcpy</code> (or <code>escrcpy</code> for GUI):</strong> Unless you specifically need Wireless DeX/Smart View on a standalone monitor or TV without a PC, we strongly recommend using <strong><code>scrcpy</code></strong> (or <strong><code>escrcpy</code></strong> if you prefer a GUI) on a PC. Windows 11 Miracast is protocol-capped at <code>1920×1080 @ 30fps</code>, whereas <code>scrcpy</code>/<code>escrcpy</code> delivers dramatically sharper native resolution, higher bitrate, smooth high frame rate, and ultra-low latency.</li><li><strong>Single Delta OTA (<code>TB322FC</code> <code>96.94 MiB</code> / <code>TB520FU</code> <code>89.15 MiB</code>):</strong> Upgrade directly from <code>v1.12</code> with the unified Stock/KernelSU Delta OTA (includes one-shot <code>PackageCacher</code>/ART cache cleanup and stale <code>SystemUI/oat</code> removal; <code>/product</code>/<code>/vendor</code>/<code>/odm</code>/<code>framework.jar</code>/<code>knoxsdk.jar</code>/<code>LenovoPenKB</code> untouched).</li><li><strong>Windows 11 Always-Prompt Tip:</strong> Set Windows Settings → System → Projecting to this PC → <em>Ask to project to this PC</em> to <strong>First time only</strong> so Windows remembers your tablet.</li></ul>'
+    }
+  },
+  {
+    ver: 'v1.12', latest: false, date: '2026-12-27',
+    title: { ko: 'Release v1.12', en: 'Release v1.12' },
+    summary: {
+      ko: '선명한 화면 선명도(1~3단계) 색온도 튐·색역 확장 수정 · 삼성 순정 태블릿 시스템 사운드 볼륨 곡선 복원 · Google Play 시스템 업데이트(Mainline) fs-checkpoint 정상화',
+      en: 'Vividness Slider Color-Temp/Gamut Fix · Official Samsung Tablet System Sound Curves · Google Play System Update (Mainline) fs-checkpoint Fix'
+    },
+    sections: [
+      {
+        scope: 'common',
+        items: {
+          ko: [
+            '<strong>디스플레이 <code>선명한 화면 → 고급 설정 → 선명도(1/2/3단계)</code> 색온도 튐·예제 색역 버그 근본 해결 (<code>services.jar</code>):</strong> 선명도 1·3단계(따뜻함)와 2단계(차가움 <code>257</code> 폴백)로 색온도가 뒤집히던 원인을 교정해 전 단계 보정된 <strong><code>DISPLAY_P3 (9, 0)</code> (<code>SDM gamut 12 / intent 1</code>)</strong>으로 고정하고 <code>ColorMatrixApplier</code> 중립 백색 색역 확장 행렬 <code>E(0/1/2)</code>를 적용해 화이트밸런스 유지 + 순수 색역만 단계 확장되도록 수정했습니다 (자연스러운 화면 <code>(0, 0, 301)</code> 복귀·커스텀 RGB·Eye Comfort 이중확장 0건 양 기기 실기 검증).',
+            '<strong>시스템 사운드 최소 볼륨 과대 출력 해결 (<code>libaudiopolicyenginedefault.so</code> 7바이트 패치 + 순정 태블릿 XML 복원):</strong> <code>/vendor</code> 무변조 원칙으로 7바이트(<code>/vendor/etc→/system/etc</code> + <code>0x2c1b0</code> HIDL 기본 <code>VolumeGroups</code> 보존)만 패치하고 삼성 순정 태블릿 <code>situation_audio_policy_volumes_sec.xml</code>(<strong><code>TB322FC</code> = <code>SM-X840</code></strong>, <strong><code>TB520FU</code> = <code>SM-X940</code></strong>)을 복원해 충전·화면 잠금/해제·터치·키보드 최소 볼륨을 순정 갤럭시 태블릿 수준으로 정상화했습니다 (<code>20/20</code> 상황 · <code>48/48</code> 벡터 로드, <code>14/14</code> 일반 볼륨 그룹 바이트 100% 보존).',
+            '<strong>Google Play 시스템 업데이트(Project Mainline) 재부팅 후 <code>2026-06-01</code> 고정 근본 해결 (<code>/system/bin/apexd</code> 8바이트 패치):</strong> 네이티브 <code>apexd</code>와 레노버 <code>vold</code> 간 밀린 <code>IVold</code> 체크포인트 트랜잭션 번호 4건(<code>77→62</code>, <code>67→53</code>, <code>68→54</code>, <code>70→56</code>)을 교정해 <code>fs-checkpoint</code> 활성화 및 롤백 안전장치를 복구했습니다. 양 기기 실기에서 <strong><code>2026-06-01S+ → 2026-11-01S+</code> (4개 트레인 · 25개 APEX 모듈)</strong> 실제 업데이트 완료 및 <code>Verified Boot Green</code>·<code>Widevine L1</code>·무크래시를 검증했습니다.'
+          ],
+          en: [
+            '<strong>Fixed Vivid Mode → Advanced Settings → Vividness (Steps 1/2/3) Color-Temp Flip &amp; Gamut Expansion (<code>services.jar</code>):</strong> Pinned Vivid SDR output to calibrated <strong><code>DISPLAY_P3 (9, 0)</code> (<code>SDM gamut 12 / intent 1</code>)</strong> across all 3 steps and composed <code>ColorMatrixApplier</code> neutral-white gamut expansion <code>E(0/1/2)</code>, removing the warm/cool flip while scaling pure gamut smoothly (Natural reset, custom RGB &amp; zero Eye Comfort double-expansion verified on both tablets).',
+            '<strong>Restored Official Samsung Tablet System Sound Attenuation Curves (<code>libaudiopolicyenginedefault.so</code> 7-byte patch + Tablet Donor XMLs):</strong> Applied a 7-byte patch (<code>/vendor/etc→/system/etc</code> + <code>0x2c1b0</code> HIDL <code>VolumeGroups</code> guard) and restored official Samsung tablet <code>situation_audio_policy_volumes_sec.xml</code> (<strong><code>TB322FC</code> = <code>SM-X840</code></strong>, <strong><code>TB520FU</code> = <code>SM-X940</code></strong>), normalizing charging, lock/unlock, touch &amp; keyboard minimum volume without modifying <code>/vendor</code> (<code>20/20</code> situations, <code>48/48</code> vectors, <code>14/14</code> ordinary VolumeGroups byte-identical).',
+            '<strong>Fixed Google Play System Update (Project Mainline) Stuck at <code>2026-06-01</code> After Reboot (<code>/system/bin/apexd</code> 8-byte patch):</strong> Aligned 4 shifted native <code>BpVold</code> checkpoint transaction IDs (<code>77→62</code>, <code>67→53</code>, <code>68→54</code>, <code>70→56</code>) with Lenovo <code>vold</code>. Live-verified on both tablets advancing <strong><code>2026-06-01S+ → 2026-11-01S+</code> (4/4 trains, 25/25 APEX modules)</strong> with <code>Verified Boot Green</code>, <code>Widevine L1</code>, and zero crashes/AVC.'
+          ]
+        }
+      }
+    ],
+    note: {
+      ko: '<strong>※ v1.12 로컬 OTA &amp; 추가 피드백 검토 결과:</strong><ul><li><strong>단일 Delta OTA (<code>10.8 MiB</code>):</strong> <code>v1.11</code> 사용자는 <code>v1.11 → v1.12</code> 단일 Delta OTA(순정/KSU 공용) 1회로 데이터 유지 업그레이드할 수 있습니다. (<code>/product</code>·<code>/vendor</code>·<code>/odm</code>·<code>framework.jar</code>·<code>SecSettings</code>·<code>SystemUI</code>·<code>TouchWizHome</code> 100% 무변조, 비루팅 Play Integrity 3/3 STRONG 및 <code>TB520FU</code> 2026-08 롤백 트랙 보존)</li><li><strong>유튜브 실시간 채팅/PIP 주사율 검토:</strong> 순정 갤럭시 Z 폴드 8 울트라 One UI 9.0과 동일한 순정 동작(라이브 채팅·PIP 중 최대 주사율 유지)으로 확인되어 PIP 멀티태스킹 부드러움을 지키기 위해 미수정 유지합니다.</li></ul>',
+      en: '<strong>v1.12 Local OTA &amp; Additional Feedback Review:</strong><ul><li><strong>Single Delta OTA (<code>10.8 MiB</code>):</strong> Upgrade directly from <code>v1.11</code> using the unified <code>v1.11 → v1.12</code> Delta OTA zip (Stock &amp; KernelSU unified; <code>/product</code>/<code>/vendor</code>/<code>/odm</code>/<code>framework.jar</code>/<code>SecSettings</code>/<code>SystemUI</code>/<code>TouchWizHome</code> 100% untouched; non-root Play Integrity 3/3 STRONG &amp; <code>TB520FU</code> Aug 2026 rollback preserved).</li><li><strong>YouTube Live Chat &amp; PIP Refresh Rate:</strong> Confirmed identical to stock Galaxy Z Fold 8 Ultra One UI 9.0 behavior (keeps max refresh rate during active live chat / PIP); intentionally preserved for smooth PIP multitasking.</li></ul>'
+    }
+  },
+  {
+    ver: 'v1.11', latest: false, tool: 'Prep Tool v1.3.5', date: '2026-12-27',
+    title: { ko: 'Release v1.11', en: 'Release v1.11' },
+    summary: {
+      ko: 'AP602U 배럴 더블탭(0x0c0601) 정식 지원 · NO-WIPE PackageCacher 1회 자동 정리 · OneUI_Prep_Tool v1.3.5 Windows QUD Sahara HELLO 복구',
+      en: 'Official AP602U Barrel Double-Tap (0x0c0601) Support · One-Shot NO-WIPE PackageCacher Guard · OneUI_Prep_Tool v1.3.5 Windows QUD Sahara HELLO Fix'
+    },
+    sections: [
+      {
+        scope: 'common',
+        items: {
+          ko: [
+            '<strong><code>AP602U</code> (<code>Lenovo Tab Pen Pro 2</code>) 배럴 정전 더블탭(<code>0x0c0601</code> / <code>pen_double</code>) 정식 지원 (<code>LenovoPenKB 1.0-r30</code>):</strong> 실물 <code>AP602U</code> 배럴 더블탭 신호(<code>MSC_SCAN 0x0c0601</code> → <code>F14=327</code>)를 정식 연동해 <code>AP602U</code> 설정 화면에 <strong>배럴 터치 → 배럴 더블탭</strong> 항목을 노출했습니다. 이제 <strong>스퀴즈 + 배럴 더블탭 + 꽁무니(테일) 3종 제스처를 모두 동시 설정·사용</strong>할 수 있으며(영구 서명키 <code>CN=OneUI9 PenKB Release</code> 적용, <code>AP600U</code>·<code>AP500U</code>·<code>AP501U</code> 기존 화면·동작 100% 유지), 필기 중 배럴 더블탭을 쓰려면 에어 리모컨을 OFF로 두세요.',
+            '<strong><code>NO-WIPE</code> 시스템 앱 업그레이드 <code>PackageCacher</code> 1회 자동 정리 가드 (<code>oneui_app_pins.sh --ota-post-fs</code>):</strong> ROM 버전이 변경될 때 부팅 초기(<code>on post-fs-data</code>, <code>PackageManagerService</code> 시작 전) <code>LenovoPenKB</code> 캐시 1건만 심볼릭 링크 안전 가드로 자동 정리해 비루팅 순정·KernelSU·<code>NO-WIPE</code>·<code>WIPE</code> 모든 환경에서 100% 정상 업그레이드를 보장합니다 (양 기기 <code>0.53 MiB</code> 네이티브 Delta OTA 실기 검증 완료).'
+          ],
+          en: [
+            '<strong>Official <code>AP602U</code> (<code>Lenovo Tab Pen Pro 2</code>) Barrel Capacitive Double-Tap (<code>0x0c0601</code> / <code>pen_double</code>) Support (<code>LenovoPenKB 1.0-r30</code>):</strong> Exposed <strong>Barrel Touch → Barrel Double-Tap</strong> on <code>AP602U</code> so all three gestures (<strong>Squeeze + Barrel Double-Tap + Tail</strong>) can be configured and used simultaneously (signed with permanent <code>CN=OneUI9 PenKB Release</code> key; zero impact on <code>AP600U</code>/<code>AP500U</code>/<code>AP501U</code>; keep Air Remote OFF when using barrel double-tap while writing).',
+            '<strong>One-Shot <code>NO-WIPE</code> <code>PackageCacher</code> Invalidation Guard (<code>oneui_app_pins.sh --ota-post-fs</code>):</strong> Clears the single stale <code>LenovoPenKB</code> cache entry once at <code>on post-fs-data</code> (before <code>PackageManagerService</code> starts) whenever <code>ro.oneui.port.version</code> bumps, guaranteeing clean upgrades across Stock, KernelSU, <code>NO-WIPE</code>, and <code>WIPE</code> installs (live-verified via <code>0.53 MiB</code> native Delta OTA on both devices).'
+          ]
+        }
+      },
+      {
+        scope: 'tool',
+        items: {
+          ko: [
+            '<strong><code>OneUI_Prep_Tool v1.3.5</code> — Windows Qualcomm USB 드라이버(<code>qcwdfser.sys</code>) <code>Sahara HELLO 응답 실패</code> 근본 해결:</strong> 일부 Windows PC에서 QUD 드라이버가 EDL(<code>9008</code>) 첫 <code>SAHARA_HELLO_REQ</code>를 누락해 플래싱이 중단되던 문제에 Qualcomm QDL PR #246 프로토콜(<code>HELLO_RSP</code> 능동 복구 → <code>CMD_READY</code>/<code>SWITCH_MODE(0)</code> 및 기존 Firehose 세션 자동 감지)을 적용했습니다. <code>TB322FC</code>(<code>SM8750</code>)·<code>TB520FU</code>(<code>SM8650</code>) 실기기 프로브 및 단위 테스트 <code>113/113 PASS</code> 검증 완료.'
+          ],
+          en: [
+            '<strong><code>OneUI_Prep_Tool v1.3.5</code> — Fixed Windows Qualcomm USB Driver (<code>qcwdfser.sys</code>) <code>Sahara HELLO</code> Timeout Failure:</strong> Implemented Qualcomm QDL PR #246 proactive Sahara recovery (speculative <code>HELLO_RSP</code>, <code>CMD_READY</code> → <code>SWITCH_MODE(0)</code>, and already-in-Firehose XML drain detection) for PCs where QUD drops the initial <code>SAHARA_HELLO_REQ</code>. Verified on live <code>TB322FC</code> (<code>SM8750</code>) &amp; <code>TB520FU</code> (<code>SM8650</code>) hardware plus <code>113/113</code> unit tests.'
+          ]
+        }
+      }
+    ],
+    note: {
+      ko: '<strong>※ v1.11 로컬 OTA &amp; 추가 피드백 감사 결과:</strong><ul><li><strong>초경량 Delta OTA (<code>0.53 MiB</code>):</strong> <code>v1.10</code> 사용자는 <code>v1.10 → v1.11</code> 단일 Delta OTA(순정/KSU 공용) 1회로 데이터 유지 업그레이드할 수 있습니다. (<code>/product</code>·<code>/vendor</code>·<code>/odm</code>·<code>framework.jar</code>·<code>services.jar</code> 100% 무변조, 비루팅 Play Integrity 3/3 STRONG 및 <code>TB520FU</code> 2026-08 롤백 트랙 보존)</li><li><strong>추가 피드백 실기 확인:</strong> 삼성노트 펜 버튼 지우개 세부 옵션(영역 지우개 크기·형광펜만/테이프만)과 <code>TB322FC</code> 양쪽 USB-C 포트(하단·측면) 유선 게임패드(Xbox C-to-C) 모두 정상 작동을 실기 확인했습니다.</li></ul>',
+      en: '<strong>v1.11 Local OTA &amp; Additional Feedback Audits:</strong><ul><li><strong>Ultra-Light Delta OTA (<code>0.53 MiB</code>):</strong> Upgrade directly from <code>v1.10</code> using the single <code>v1.10 → v1.11</code> Delta OTA zip (Stock &amp; KernelSU unified; <code>/product</code>/<code>/vendor</code>/<code>/odm</code>/<code>framework.jar</code>/<code>services.jar</code> 100% untouched; non-root Play Integrity 3/3 STRONG &amp; <code>TB520FU</code> Aug 2026 rollback preserved).</li><li><strong>Live Hardware Audits Confirmed:</strong> Samsung Notes pen-button eraser options (area size, highlighter-only, tape-only) and <code>TB322FC</code> dual USB-C ports (bottom &amp; side tested with USB-C Xbox controller) were verified working normally.</li></ul>'
+    }
+  },
+  {
+    ver: 'v1.10', latest: false, date: '2026-12-26',
+    title: { ko: 'Release v1.10', en: 'Release v1.10' },
+    summary: {
+      ko: '앱→홈·최근 앱 165/144Hz 풀 주사율 복원 · 손전등 5단계 먹통 크래시 해결 · 게임 볼륨 찢어짐 4B 해결 · 수동 밝기 저조도 정밀화 · Adaptive 3주기 &amp; 60fps 정착 · 시스템음 스테레오 · 펜↔OHO+ 공존 · Wi-Fi QR 복구 · 배터리 실스펙 교정 · USB-C DP/HDMI 오디오',
+      en: 'Full 165/144Hz App→Home &amp; Recents Fix · Flashlight Step-5 Crash Fix · Game Volume 4B Fix · Smooth Low-End Manual Brightness · Adaptive 3-Period &amp; 60fps Settle · System Stereo · Stylus Coexistence · Wi-Fi QR Fix · Battery Spec Fix · USB-C DP/HDMI Audio'
+    },
+    sections: [
+      {
+        scope: 'common',
+        items: {
+          ko: [
+            '<strong>앱→홈 / 최근 앱 제스처 165Hz·144Hz 절반 주사율 저하(82.5Hz/72Hz) 완전 해결 (<code>surfaceflinger</code> 인플레이스 0-cave <code>High</code> 전용 패치):</strong> 삼성 One UI 9.0 <code>RefreshRateSelector::getFrameRateOverrides</code>의 <code>120.0f</code> 하드코딩 상한을 <code>0x382fc0..e4</code> 인플레이스 패치로 <code>FrameRateCategory::High</code>에 한해서만 해제했습니다(340만 float32 전수 검증 <code>Low</code>/<code>Normal</code> 무회귀). <code>TB322FC</code> <code>165.0fps(6.06ms)</code> · <code>TB520FU</code> <code>144.0fps(6.94ms)</code> 풀 주사율을 달성하며 혼합 UID 절전·<code>TouchWizHome_2017.apk</code> 서명·유휴 30Hz 하강을 100% 유지합니다.',
+            '<strong>퀵패널 손전등 밝기 조절 시 화면 먹통·손전등 꺼짐 수정 (<code>cameraserver</code> 28B 패치):</strong> 삼성 <code>SystemUI</code>의 5단계 손전등 슬라이더가 레노버 HAL 최대치(<code>4</code>)를 넘는 <code>torchStrength=5</code>를 전송해 <code>ILLEGAL_ARGUMENT(-22)</code>로 <code>SystemUI</code>가 크래시되던 버그를 <code>AidlDeviceInfo3::turnOnTorchWithStrengthLevel</code> 28B 클램프(<code>min(w19, maxLevel)</code>)로 해결했습니다(<code>SystemUI.apk</code>·<code>/vendor</code> 무변조 · 레노버 순정 벤더 HAL의 고정 토치 전류 사양상 1~5단계에서 크래시 없이 일정 밝기로 유지됩니다).',
+            '<strong>게임 볼륨 슬라이더(퀵패널·OHO+) 소리 찢어짐·음 지연 완전 해결 (<code>libaudiopolicymanagerdefault.so</code> 4B 패치):</strong> 모든 저지연 게임(<code>PRIMARY|FAST</code>)에서 볼륨 드래그 시 QTI HAL이 100% 거부하는 삼성 전용 메타데이터가 동기 전송돼 <code>AudioOut_D</code>를 18 ms씩 블로킹하던 원인을 <code>0x0f8c88</code> 4B 분기로 제거했습니다. 25Hz 스윕 지연 <code>+188.6 ms → +0.15 ms</code>(<code>TB322FC</code>) / <code>0.03 ms</code>(<code>TB520FU</code>), <code>FastMixer</code> overrun <code>392 → 0</code>으로 해소되며 미세 게인·Dolby·BT 듀얼 오디오는 100% 보존됩니다.',
+            '<strong>수동 밝기 저조도(취침 전 0~4%) 급변 해소 (<code>services.jar</code> <code>DisplayDeviceConfig</code> 256점 지각 곡선):</strong> 0→1 한 칸에 <code>TB322FC</code> +1,600%(1→17), <code>TB520FU</code> +450%(2→11) 급변하던 구간을 256점 하이브리드 곡선(<code>0.08f + 0.92f²</code>)으로 개선했습니다. 실물 PWM 0~4%가 <code>[1,2,3,5,7,8,10,12,14,17,19]</code> / <code>[2,3,4,5,6,6,7,8,9,11,12]</code>로 정밀 제어되며 자동밝기 물리 휘도(오차 <code>&lt;0.02 nits</code>)와 750/650 nits 상한을 100% 유지합니다.',
+            '<strong>Adaptive 165/144Hz 기종별 3주기 SF 파이프라인 · 연속 스크롤 1000ms 유지 &amp; 60fps 영상 60Hz 정착 (<code>surfaceflinger</code> + <code>product/etc/build.prop</code> + <code>zz_oneui_display.rc</code>):</strong> <code>set_touch_timer_ms</code>를 <code>550ms → 1000ms</code>로 상향하고 <code>mTouchControlTimer</code>를 <code>250ms → 1200ms</code>로 동기화(200ms 여유)해 읽기 중 스와이프 끊김을 해소하면서도 60fps 영상 <code>60.0 Hz</code> 정착과 유휴 <code>30.0 Hz</code> 절전을 완벽히 유지합니다. 기종별 3주기 정렬(<code>TB322FC</code> 165Hz <code>9.50/8.00 ms</code> &lt; 3T 18.18 ms · <code>TB520FU</code> 144Hz <code>10.33/10.00 ms</code> &lt; 3T 20.83 ms)로 양 기기 모두 3주기 파이프라인을 달성했습니다.',
+            '<strong>설정 → 연결 → Wi-Fi 우측 상단 QR 코드 스캔 버튼 정상화 (<code>services.jar</code> <code>ActivityStarter$Request</code> 안전 폴백):</strong> 비활성화된 삼성 카메라 호출 실패(<code>resolveInfo == null</code>, 시스템 UID <code>1000</code>) 시 One UI 내장 Wi-Fi QR 스캐너(<code>WifiDppEnrolleeActivity</code>, Camera 0 + ZXing 자동 연결)로 투명 연결합니다(<code>SecSettings.apk</code> 무변조).',
+            '<strong>시스템 소리·알림음 단일 스피커 출력 수정 (<code>audioserver</code> 4B 패치):</strong> <code>DualSpeakerOutConfig::getMonoMixMode()</code>(<code>0xb7c38</code>) <code>mode 3 → mode 0</code> 수정으로 시스템음·알림음 정상 스테레오 출력 복원(접근성 모노 <code>mode 2</code>·좌우 밸런스·Dolby·BT·<code>Widevine L1</code> 무영향).',
+            '<strong>펜 4종(<code>AP602U</code> 포함) 지우개 필터 ↔ One Hand Operation+ · 접근성 · MultiControl 100% 공존 (<code>services.jar</code> 2-슬롯 투명 체이닝):</strong> 기존 <code>mInputFilter</code> 순정 보존 + 펜 전용 <code>mOneUiStylusFilter</code> 다운스트림 체이닝, 비필기 0-홉 패스트패스, <code>onUninstalled()</code> 고착 버그 해소.',
+            '<strong>설정 → 태블릿 정보 → 배터리 정보 용량 오표기 수정 (<code>OneUiBatteryProfileOverlay.apk</code> 정적 RRO):</strong> 기존 탭 S11 기준 <code>8400 mAh</code> 표기를 무프로세스 정적 RRO(<code>hasCode=false</code>, <code>priority=200</code>)로 각 기기 실스펙(<code>TB322FC</code> <code>7600 mAh</code> / <code>TB520FU</code> <code>10200 mAh</code>)으로 교정했습니다.',
+            '<strong>USB-C DP/HDMI 외부 디스플레이 오디오 출력 지원 (<code>services.jar</code> <code>OneUiQcomDpAudioObserver</code> + <code>TB322FC</code> PAL XML 바인드마운트):</strong> 폴링 없는 100% 커널 Netlink UEvent 기반으로 Qualcomm <code>soc:qcom,msm-ext-disp</code>를 감지·<code>controller=X;stream=Y</code>로 연결해 DeX 설정의 <code>연결된 디스플레이에서 소리 재생</code> ON/OFF 토글을 자동 활성화하고 외부 모니터 스피커 ↔ 내장 스테레오 스피커 실시간 전환을 지원합니다(<code>/vendor</code>·<code>SecSettings.apk</code> 무변조, SELinux AVC 0건).'
+          ],
+          en: [
+            '<strong>App→Home / Recents Gesture &gt;120Hz Half-Rate Throttle Fix (<code>surfaceflinger</code> zero-cave in-place <code>High</code>-only patch):</strong> Removed the hardcoded <code>120.0f</code> upper cap strictly for <code>FrameRateCategory::High</code> at <code>0x382fc0..e4</code> (verified across 3.4M float32 values with zero <code>Low</code>/<code>Normal</code> regression). Restores full <code>165.0 fps</code> on <code>TB322FC</code> and <code>144.0 fps</code> on <code>TB520FU</code> while preserving mixed-UID power savings, <code>TouchWizHome_2017.apk</code> signature &amp; 30Hz idle drop.',
+            '<strong>Quick Panel Flashlight Slider Step-5 SystemUI Crash Fix (<code>cameraserver</code> 28B patch):</strong> Clamped <code>torchStrength</code> to Lenovo Camera HAL\'s hardware <code>mTorchStrengthMaxLevel</code> (<code>4</code>) inside <code>AidlDeviceInfo3::turnOnTorchWithStrengthLevel</code>, eliminating the unhandled <code>ILLEGAL_ARGUMENT (-22)</code> crash across all 1–5 slider steps with <code>SystemUI.apk</code> &amp; <code>/vendor</code> untouched (physical LED brightness stays constant per Lenovo stock vendor HAL fixed-current behavior).',
+            '<strong>Game Volume-Slider Crackling &amp; Latency Fix (<code>libaudiopolicymanagerdefault.so</code> 4B patch):</strong> Eliminated dead Samsung-only metadata rejected 100% by QTI HAL that stalled <code>PRIMARY|FAST</code> game audio by ~18 ms per tick. Cuts 25Hz sweep drift from <code>+188.6 ms</code> to <code>+0.15 ms</code> (<code>TB322FC</code>) / <code>0.03 ms</code> (<code>TB520FU</code>) and FastMixer overruns <code>392 → 0</code>.',
+            '<strong>Smooth Low-End Manual Brightness Perceptual Curve (<code>services.jar</code> <code>DisplayDeviceConfig</code> 256-pt spline):</strong> Hybrid curve (<code>0.08f + 0.92f²</code>) fixes the 0–4% linear cliff (<code>TB322FC</code> 1→17 +1,600% → <code>[1,2,3,5,7,8,10,12,14,17,19]</code>; <code>TB520FU</code> 2→11 +450% → <code>[2,3,4,5,6,6,7,8,9,11,12]</code>) while keeping auto-brightness nits (<code>&lt;0.02 nits</code>) and peak 750/650 nits invariant.',
+            '<strong>Adaptive 165/144Hz Per-Device 3-Period SF Pipeline, 1000ms Swipe Continuity &amp; 60fps Video 60Hz Settle (<code>surfaceflinger</code> + <code>product/etc/build.prop</code> + <code>zz_oneui_display.rc</code>):</strong> Raised <code>set_touch_timer_ms</code> (<code>550 → 1000 ms</code>) paired with <code>mTouchControlTimer</code> (<code>250 → 1200 ms</code>, 200 ms buffer) eliminating mid-reading hitching while preserving 60fps video <code>60.0 Hz</code> settle &amp; <code>30.0 Hz</code> idle drop, and aligned per-device 3-period SF durations (<code>TB322FC</code> 165Hz <code>9.50/8.00 ms &lt; 18.18 ms</code>; <code>TB520FU</code> 144Hz <code>10.33/10.00 ms &lt; 20.83 ms</code>).',
+            '<strong>Settings → Connections → Wi-Fi Top-Right QR Scan Button Fix (<code>services.jar</code> <code>ActivityStarter$Request</code> fallback):</strong> Transparently routes unresolved system-UID Wi-Fi QR scan intents to One UI\'s built-in <code>WifiDppEnrolleeActivity</code> (Camera 0 + ZXing auto-connect) with <code>SecSettings.apk</code> untouched.',
+            '<strong>System Sound / Notification Single-Speaker Fix (<code>audioserver</code> 4B patch):</strong> <code>DualSpeakerOutConfig::getMonoMixMode()</code> (<code>0xb7c38</code>, <code>mode 3 → 0</code>) restores stereo system/notification audio (Accessibility Mono <code>mode 2</code>, balance, Dolby, BT &amp; <code>Widevine L1</code> unaffected).',
+            '<strong>Stylus Eraser Filter (<code>AP602U</code> &amp; 4 Pens) ↔ OHO+ / Accessibility / MultiControl 100% Coexistence (<code>services.jar</code> 2-slot chaining):</strong> Stock <code>mInputFilter</code> preserved + dedicated <code>mOneUiStylusFilter</code> downstream chaining, 0-hop non-stylus fast path &amp; <code>onUninstalled()</code> stuck-state fix.',
+            '<strong>Settings → About Tablet → Battery Capacity Fix (<code>OneUiBatteryProfileOverlay.apk</code> static RRO):</strong> Overrides the inherited Tab S11 <code>8400 mAh</code> profile with actual BMS hardware specs (<code>TB322FC</code> <code>7600 mAh</code> / <code>TB520FU</code> <code>10200 mAh</code>) via a zero-process static RRO (<code>hasCode=false</code>).',
+            '<strong>USB-C DP/HDMI External Display Audio Output (<code>services.jar</code> <code>OneUiQcomDpAudioObserver</code> + <code>TB322FC</code> PAL XML bind-mount):</strong> 100% kernel Netlink UEvent listener (zero polling, dynamic <code>controller=X;stream=Y</code>) + <code>/vendor</code>-untouched PAL <code>DISPLAY_PORT-RX-0</code> bind-mount enables One UI DeX\'s native <em>Play audio on connected display</em> ON/OFF toggle for instant switching between monitor speakers and tablet stereo speakers (<code>SecSettings.apk</code> untouched, 0 SELinux AVCs).'
+          ]
+        }
+      }
+    ],
+    note: {
+      ko: '<strong>※ v1.10 로컬 OTA &amp; 추가 제보 검토 결과:</strong><ul><li><strong>로컬 Delta OTA:</strong> <code>v1.9</code> 사용자는 <code>v1.9 → v1.10</code> 단일 Delta OTA(순정/KSU 공용) 1회로 데이터 유지 업그레이드할 수 있습니다. (<code>/vendor</code>·<code>/odm</code>·<code>framework.jar</code>·<code>SecSettings.apk</code> 100% 무변조, 비루팅 Play Integrity 3/3 STRONG 및 <code>TB520FU</code> 2026-08 롤백 트랙 보존)</li><li><strong><code>aptX Adaptive</code> 네이티브 통합:</strong> <code>oneui_libbluetooth_jni_v14.so</code>에 코덱 구현이 없어 19개 런타임 C++ 훅/vtable 합성/HCI 변조가 필요하므로 <code>v1.7</code> 듀얼 오디오·LDAC·LE Audio 안정성 보호를 위해 비루팅 네이티브 통합은 미채택했습니다 (벤더 ADSP/BT NVM 무손상 → 루팅 시 MIT <code>GalaxyCodecTools</code> 선택 사용 가능).</li></ul>',
+      en: '<strong>v1.10 Local OTA &amp; Additional Feedback Review:</strong><ul><li><strong>Local Delta OTA:</strong> Upgrade directly from <code>v1.9</code> using the single <code>v1.9 → v1.10</code> Delta OTA zip (Stock &amp; KernelSU unified; <code>/vendor</code>/<code>/odm</code>/<code>framework.jar</code>/<code>SecSettings.apk</code> untouched, non-root Play Integrity 3/3 STRONG &amp; <code>TB520FU</code> Aug 2026 rollback preserved).</li><li><strong><code>aptX Adaptive</code> Native Integration:</strong> Declined because <code>oneui_libbluetooth_jni_v14.so</code> lacks the codec and runtime hooking would risk <code>v1.7</code> Dual Audio/LDAC/LE Audio stability (vendor ADSP/BT NVM untouched; rooted users may optionally use MIT <code>GalaxyCodecTools</code>).</li></ul>'
+    }
+  },
+  {
+    ver: 'v1.9', latest: false, date: '2026-12-25',
+    title: { ko: 'Release v1.9', en: 'Release v1.9' },
+    summary: {
+      ko: 'TB520FU 비루팅 Play Integrity persist 의존성 영구 제거 · 편안하게 화면 보기(블루라이트 필터) 네이티브 복원 · TB520FU 실내 자동밝기 Y700 수준 정렬',
+      en: 'TB520FU Non-Root Play Integrity Persist Independence · Native Eye Comfort Shield Fix · TB520FU Indoor Auto-Brightness Alignment'
+    },
+    sections: [
+      {
+        scope: 'common',
+        items: {
+          ko: [
+            '<strong>편안하게 화면 보기 (Eye Comfort Shield / 블루라이트 필터) 네이티브 정상화:</strong> 레노버 <code>/vendor</code> 무변조 환경에서 누락된 <code>config_ColorMatrix_RGB_Values*</code> 10개 색온도(7000K→2300K) 룩업 테이블을 코드 수정 없는 정적 RRO(<code>OneUiEyeComfortOverlay.apk</code>)로 복원했습니다. <code>선명한 화면 고급 설정(RGB)</code>·<code>자연스러운 화면</code>·자동밝기·<code>Widevine L1</code>에 영향 없이 전 강도에서 정상 작동합니다.',
+            '<strong>비루팅 네이티브 Play Integrity 지문 해석 공용 보강 (<code>framework.jar</code>):</strong> <code>OneUiSamsungIdentity</code>가 <code>ro.oneui.vendor.fingerprint</code>를 우선 조회하고 비어 있을 때만 <code>ro.vendor.build.fingerprint</code>로 폴백하도록 보강했습니다(<code>TB322FC</code> 기존 정적 벤더 폴백 100% 유지).'
+          ],
+          en: [
+            '<strong>Native Eye Comfort Shield (Blue Light Filter) Fix:</strong> Restored the 10 missing <code>config_ColorMatrix_RGB_Values*</code> (7000K→2300K) RGB lookup tables via a zero-code static RRO (<code>OneUiEyeComfortOverlay.apk</code>). Works across all strength steps with zero impact on Vivid RGB, Natural screen mode, auto-brightness, or <code>Widevine L1</code>.',
+            '<strong>Hardened Shared Non-Root Play Integrity Lookup (<code>framework.jar</code>):</strong> Updated <code>OneUiSamsungIdentity</code> to check <code>ro.oneui.vendor.fingerprint</code> first and fall back to <code>ro.vendor.build.fingerprint</code> (<code>TB322FC</code> static vendor fallback 100% preserved).'
+          ]
+        }
+      },
+      {
+        scope: 'yoga',
+        items: {
+          ko: [
+            '<strong>비루팅 Play Integrity <code>persist/fingerprint.txt</code> 의존성 영구 제거:</strong> 순정 <code>18.5.10.037</code>을 미경유(PixelOS·<code>17.5.10.096</code>·내수 ZUI 출발)한 기기에서도 <code>/mnt/vendor/persist</code>·<code>/vendor</code> 무변조 상태로 <code>/system/build.prop</code>의 <code>ro.oneui.vendor.fingerprint</code> 단독으로 <strong>Play Integrity 3/3 STRONG</strong> 및 <strong>Play 프로텍트 기기 인증</strong>을 자동 통과합니다.',
+            '<strong>실내 자동밝기 Y700 수준 상향 정렬 (<code>TB520FUBrightnessV2Overlay.apk</code> + 1회성 SBS 리셋):</strong> 실내 자동밝기 곡선(<code>100/180/400 lux → 145/180/215 nits</code>)을 <code>TB322FC</code>와 균형 정렬하고 첫 부팅 1회 자동 리셋을 추가해 <code>NO-WIPE</code> 업그레이드에서도 즉시 반영됩니다(어두운 환경 <code>0/5 lux → 14/22 nits</code>·수동 밝기·650 nits 상한·<code>2026-08-05</code> 롤백 트랙 유지).'
+          ],
+          en: [
+            '<strong>Eliminated <code>persist/fingerprint.txt</code> Dependency for Non-Root Play Integrity:</strong> Added <code>ro.oneui.vendor.fingerprint</code> in <code>/system/build.prop</code> so devices migrating from PixelOS, <code>17.5.10.096</code>, or CN ZUI pass <strong>Play Integrity 3/3 STRONG</strong> &amp; <strong>Play Protect Certified</strong> automatically without touching <code>persist</code> or <code>/vendor</code>.',
+            '<strong>Aligned Indoor Auto-Brightness With Y700 (<code>TB520FUBrightnessV2Overlay.apk</code> + 1-Time Boot SBS Reset):</strong> Raised indoor auto-brightness (<code>100/180/400 lux → 145/180/215 nits</code>) with a one-time boot reset so <code>NO-WIPE</code> upgrades apply immediately while preserving dark-room <code>0/5 lux</code> (<code>14/22 nits</code>), manual curve, 650 nits cap, and the <code>2026-08-05</code> rollback track.'
+          ]
+        }
+      }
+    ],
+    note: {
+      ko: '<strong>※ v1.9 로컬 OTA &amp; 제보 확인 안내:</strong><ul><li><strong>로컬 Delta OTA:</strong> <code>v1.8</code> 사용자는 <code>v1.8 → v1.9</code> 단일 Delta OTA(<code>~15.8 MiB</code>, 순정/KSU 공용) 1회로 데이터 유지 업그레이드할 수 있습니다.</li><li><strong>Dolby Atmos 실측 결과:</strong> 양 기기 모두 <code>v1.8</code>부터 <code>DlbDap2Process</code> DSP가 오디오 믹서에서 실동작(ON↔OFF·프로필 파라미터 전환)하고 있어, <code>audioserver</code> 개조 패치는 안정성 보호를 위해 미적용했습니다.</li><li><strong><code>AP602U</code> 지우개 전환 관련 안내 (알려진 이슈):</strong> 엄지 더블탭/테일 버튼은 기본값이 지우개가 아니므로 펜 설정에서 지정해 주세요. 스퀴즈 길게 누르기 지우개는 <strong>필기 중 길게 누르기 + 삼성노트 \'S펜 버튼으로 지우기\' ON + 에어 리모컨 OFF</strong>가 필요합니다. 또한 <strong>One Hand Operation+ · 접근성 · MultiControl 등 외부 입력 필터와 충돌 시 지우개 필터가 해제·고착되는 버그</strong>가 확인되어 다음 업데이트(<code>v1.10</code>)에서 2-슬롯 투명 체이닝으로 근본 수정할 예정입니다.</li></ul>',
+      en: '<strong>v1.9 Local OTA &amp; Feedback Notes:</strong><ul><li><strong>Local Delta OTA:</strong> Upgrade directly from <code>v1.8</code> using the single <code>v1.8 → v1.9</code> Delta OTA zip (<code>~15.8 MiB</code>, Stock &amp; KernelSU unified).</li><li><strong>Dolby Atmos Verification:</strong> Both devices already run active <code>DlbDap2Process</code> DSP processing on mixers (ON↔OFF &amp; per-profile parameters verified); invasive <code>audioserver</code> patches were intentionally avoided.</li><li><strong><code>AP602U</code> Eraser (Known Issue):</strong> Double-tap/tail are not defaulted to eraser (assign in Pen Settings), and squeeze-hold requires <strong>holding while writing + Samsung Notes "Use S Pen button to erase" ON + Air Remote OFF</strong>. A known <strong>single-slot <code>InputFilter</code> conflict &amp; stuck-state bug</strong> with One Hand Operation+, Accessibility, or MultiControl has been confirmed and is scheduled for a 2-slot transparent chaining fix in <code>v1.10</code>.</li></ul>'
+    }
+  },
+  {
+    ver: 'v1.8', latest: false, tool: 'Prep Tool v1.3.4', date: '2026-12-24',
+    title: { ko: 'Release v1.8', en: 'Release v1.8' },
+    summary: {
+      ko: '비루팅 Play Integrity 3/3 STRONG & Play 프로텍트 인증 · 보안 폴더/삼성 헬스/삼성 TV 플러스 · Smart View · Wi-Fi/SOH/Dolby/안정화 통합',
+      en: 'Non-Root Play Integrity 3/3 STRONG & Play Protect Certified · Secure Folder/Samsung Health/TV Plus · Smart View · Wi-Fi/SOH/Dolby/Stability'
+    },
+    sections: [
+      {
+        scope: 'common',
+        items: {
+          ko: [
+            '<strong>비루팅 네이티브 Play Integrity 3/3 STRONG &amp; Play 프로텍트 \'기기가 인증됨\' 기본 지원:</strong> 별도 루팅·PIF·TrickyStore·외부 키박스 없이 부트로더 잠금(<code>Verified Boot Green</code>)과 기기 출고 순정 <code>StrongBox</code>만으로 <strong>BASIC / DEVICE / STRONG (3/3)</strong> 및 <strong>Play 프로텍트 기기 인증</strong>을 기본 통과합니다. GMS 2개 프로세스에만 벤더 지문을 동적 정합하며, 타 앱은 기존 One UI 모델(<code>SM-X840</code>/<code>SM-X940</code>)을 유지합니다. <button type="button" class="inline-link-btn" data-open-tab="pi">적용 원리 보기 →</button>',
+            '<strong>삼성 보안 폴더(User 150+) · 직장 프로필 · 삼성 헬스 · 삼성 TV 플러스 네이티브 지원:</strong> 루팅·KnoxPatch 모듈 없이 비루팅 순정 상태에서 정상 작동하며 갤럭시 스토어·Play 스토어 업데이트가 그대로 유지됩니다. <em>(삼성 패스·월렛·자동 차단·보안 Wi-Fi·갤러리 비공개 앨범은 하드웨어 TEE/VaultKeeper/SAK 필수 구조로 제외)</em>',
+            '<strong>Smart View (무선 디스플레이 / Miracast) 비-HDCP 호환 지원:</strong> <code>wlan.wfd.hdcp=disable</code> 적용으로 Windows 11 무선 디스플레이 등 외부 Miracast 화면 미러링이 정상 작동합니다(<code>Widevine L1</code> / <code>HDCP-2.3</code> 무영향 실측). <em>(세컨드 스크린 정상 / 무선 DeX는 구조상 제외 — <code>scrcpy</code> 데스크탑 모드 권장)</em>',
+            '<strong>삼성 Wi-Fi 상태·트래픽 통계 복원(<code>semwifi-service.jar</code>):</strong> 연결 중 <code>SemClientModeImpl</code>이 미연결 상태로 고착되어 분당 약 60회 발생하던 <code>mSemTrafficStats is null</code> 오류를 수정해 상태·트래픽 통계를 복원했습니다.',
+            '<strong>배터리 수명(SOH) 커널 연동 &amp; 예외 정리(<code>services.jar</code>):</strong> 커널 <code>/sys/class/power_supply/battery/soh</code>를 삼성 배터리 상태(<code>mSavedBatteryAsoc</code> / 속성 10·107)에 연동하고 미존재 노드 파싱 예외(<code>BattUtils</code>)를 제거했습니다(기존 80% 충전 보호·딥슬립 유지).',
+            '<strong>PIN 변경 시 <code>KmxService</code> 크래시 억제 &amp; 시스템 로그 정리:</strong> <code>FabricCryptoLib.jar</code> 가드로 PIN 설정·변경 중 백그라운드 <code>KmxService</code> 크래시를 제거하고, 미지원 F2FS 노드 조회 경고(<code>StorageManagerService</code>) 및 <code>HyPer</code> 미지원 HAL 반복 로그를 정리했습니다.'
+          ],
+          en: [
+            '<strong>Native Non-Root Play Integrity 3/3 STRONG &amp; Play Protect Certified:</strong> Passes <strong>BASIC / DEVICE / STRONG (3/3)</strong> and <strong>Play Protect Device Certification</strong> out of the box without root, PIF, TrickyStore, or external keyboxes, using each device\'s locked <code>Verified Boot Green</code> + genuine <code>StrongBox</code>. Vendor identity is dynamically aligned inside 2 GMS processes only, keeping <code>SM-X840</code>/<code>SM-X940</code> for all other apps. <button type="button" class="inline-link-btn" data-open-tab="pi">View technical notes →</button>',
+            '<strong>Native Secure Folder (User 150+), Work Profile, Samsung Health &amp; Samsung TV Plus:</strong> Works natively without root or KnoxPatch while preserving normal app store updates. <em>(Hardware TEE/VaultKeeper/SAK-dependent services—Samsung Pass, Wallet, Auto Blocker, Secure Wi-Fi, Gallery Private Album—remain excluded.)</em>',
+            '<strong>Smart View (Wireless Display / Non-HDCP Miracast):</strong> Enabled <code>wlan.wfd.hdcp=disable</code> for external Miracast casting (verified on Windows 11 Wireless Display with zero impact on <code>Widevine L1</code> / <code>HDCP-2.3</code>). <em>(Second Screen works normally; Wireless DeX is excluded—<code>scrcpy</code> desktop mode recommended.)</em>',
+            '<strong>Samsung Wi-Fi State &amp; Traffic Stats Restored (<code>semwifi-service.jar</code>):</strong> Fixed <code>SemClientModeImpl</code> staying stuck in <code>DisconnectedState</code> and eliminated ~60/min <code>mSemTrafficStats is null</code> errors.',
+            '<strong>Kernel Battery SOH Sync &amp; Parsing Cleanup (<code>services.jar</code>):</strong> Connected kernel <code>/sys/class/power_supply/battery/soh</code> to Samsung battery health properties (<code>mSavedBatteryAsoc</code> / prop 10 &amp; 107) and cleaned up <code>BattUtils</code> empty-node exceptions (80% charge protection &amp; deep sleep preserved).',
+            '<strong>KmxService PIN-Change Crash Guard &amp; Log Cleanup:</strong> Guarded <code>FabricCryptoLib.jar</code> to prevent background <code>KmxService</code> crashes when changing PIN, and silenced unsupported F2FS <code>Slog.wtf</code> and missing <code>HyPer</code> HAL log spam.'
+          ]
+        }
+      },
+      {
+        scope: 'yoga',
+        items: {
+          ko: [
+            '<strong>Dolby Atmos HIDL 정책(<code>:lazy</code>) 정렬:</strong> <code>stage_policy.conf</code>에 <code>STAGE_EFFECT_DOLBY_PROXY:lazy</code>를 반영해 오디오 재생 중 반복되던 <code>DlbEffectParamParser</code> / <code>Invalid data</code> / <code>unknown parameter 22</code> 오류를 0건으로 해소했습니다 (<code>2026-08-05</code> 롤백 트랙 · Goodix 측면 지문 · <code>odm/vendor/vendor_boot/dtbo</code> 무변조 유지).'
+          ],
+          en: [
+            '<strong>Dolby Atmos HIDL Policy (<code>:lazy</code>) Alignment:</strong> Applied <code>STAGE_EFFECT_DOLBY_PROXY:lazy</code> in <code>stage_policy.conf</code> to eliminate recurring <code>DlbEffectParamParser</code> / <code>Invalid data</code> / <code>unknown parameter 22</code> errors during playback (<code>2026-08-05</code> rollback track, Goodix fingerprint, and <code>odm/vendor/vendor_boot/dtbo</code> untouched).'
+          ]
+        }
+      }
+    ],
+    note: {
+      ko: '<strong>※ v1.8 업데이트 &amp; Play Integrity / Play 프로텍트 전환 안내:</strong><ul><li><strong>로컬 Delta OTA:</strong> <code>v1.7 → v1.8</code> 단일 Delta OTA(순정/KSU 공용)로 데이터 유지 업그레이드할 수 있습니다. (<code>v1.6</code> 이하는 풀 EDL <code>NO-WIPE</code> 1회 적용 권장)</li><li><strong>비루팅 · 클린 설치 사용자:</strong> 별도 작업 없이 기본 통과합니다. (기존 버전 OTA 직후 Play 스토어에 <em>"미인증"</em>이 캐시돼 있으면 <code>Google Play 스토어</code> 데이터 삭제로 즉시 갱신)</li><li><strong>기존 루팅 우회 모듈 사용자 필수 절차:</strong> <code>PlayIntegrityFix</code> · <code>AlwaysStrong</code> · <code>TEESimulator</code> · <code>TrickyStore</code> 등이 켜져 있으면 네이티브 StrongBox 경로와 충돌합니다. ① 해당 모듈을 <strong>반드시 비활성화 또는 삭제 후 재부팅</strong> → ② <code>Google Play 서비스</code>와 <code>Google Play 스토어</code> <strong>2개 앱 데이터 삭제</strong> → ③ Play 스토어 재실행 후 <strong>기기가 인증됨</strong> 및 Play Integrity <strong>3/3 STRONG</strong> 통과를 확인하세요.</li></ul>',
+      en: '<strong>v1.8 Update &amp; Play Integrity / Play Protect Migration Notes:</strong><ul><li><strong>Local Delta OTA:</strong> Upgrade directly from <code>v1.7</code> using the single <code>v1.7 → v1.8</code> Delta OTA zip (Stock &amp; KernelSU unified). For <code>v1.6</code> or older, use a 1-time Full EDL (<code>NO-WIPE</code>) flash.</li><li><strong>Non-Root / Clean Flash Users:</strong> Passes out of the box (if Play Store shows a cached uncertified status after OTA, clearing <code>Google Play Store</code> data refreshes it).</li><li><strong>Required for Users With Existing Root PI Modules:</strong> Active <code>PlayIntegrityFix</code>, <code>AlwaysStrong</code>, <code>TEESimulator</code>, or <code>TrickyStore</code> modules conflict with the native StrongBox path. (1) <strong>Disable or remove those modules and reboot</strong> → (2) <strong>Clear app data for both <code>Google Play services</code> and <code>Google Play Store</code></strong> → (3) Re-open Play Store to confirm <strong>Device is certified</strong> and verify <strong>3/3 STRONG</strong> in Play Integrity Checker.</li></ul>'
+    }
+  },
+{
+    ver: 'v1.7', latest: false, date: '2026-12-23',
+    title: { ko: 'Release v1.7', en: 'Release v1.7' },
+    summary: {
+      ko: '2계층 OTA 루팅 모듈 자동 보호막 · 삼성 듀얼 오디오 & BT 코덱 완전 해결 · 스타일러스 4종/120Hz VRR 락 · 북커버 프리징 예방 · ART 자동 최적화',
+      en: '2-Layer OTA Safe-Merge Guard · Samsung Dual Audio & BT codec overhaul · 4-model stylus & 120Hz VRR lock · FolioCover guard · Post-OTA ART optimization'
+    },
+    sections: [
+      {
+        scope: 'common',
+        items: {
+          ko: [
+            '<strong>2계층 OTA Safe-Merge Guard (루팅 모듈 자동 보호막):</strong> OTA 재부팅 직전(1계층)과 새 슬롯 초기 부팅(2계층)에서 활성 KernelSU 모듈만 일시 비활성화하고, Virtual A/B 병합(4초대) 완료 직후 원래 켜져 있던 모듈만 자동 복원·재부팅해 <code>AlwaysStrong</code> 등 루팅 모듈 충돌로 인한 OTA 부트루프를 원천 예방합니다.',
+            '<strong>삼성 듀얼 오디오 & 블루투스 코덱(버즈4 프로·LDAC·AAC·SBC·LE Audio) 전면 해결:</strong> 듀얼 오디오 2대 동시 재생 무음·지지직 노이즈와 <strong>듀얼 ↔ 단독 전환 후 무음·SBC 고착·유튜브 고속 스킵</strong>(<code>keep_dual_playing</code> 2→1 버그)을 근본 해결하고, 부팅 초기 AAC VBR/QTI 듀얼모드 충돌 프로퍼티를 정리했습니다.',
+            '<strong>스타일러스 4종(AP500U/AP501U/AP600U/AP602U) & 최적화 주사율 120Hz 락:</strong> <code>AP501U</code> 버튼 라우팅 보완, <code>AP600U</code> 에어 리모컨 두 번 두드리기(재생/정지)와 위/아래 밀기(이전/다음) 분리, 주사율 최적화 모드에서 펜 활성 시 <code>120Hz</code> 고정 락으로 끊김 해소, <code>AP602U</code> 테일 길게 누르기 <strong>지우개 홀드</strong> 선택 추가(기본값 에어 리모컨 전환 유지) 및 에어 리모컨 기본값 OFF 전환.',
+            '<strong>잠금화면 프리징·발열 예방(FolioCover) & 버전별 1회성 ART 자동 최적화:</strong> 홀 센서 400ms 디바운스 가드를 추가하고, 새 버전 첫 정상 부팅 시 1회만 OTA 고아 <code>.staged</code> 캐시(170~346MB) 정리 및 핵심 5개 앱(설정·펜키보드·블루투스·홈·SDHMS) <code>speed-profile</code> 네이티브 컴파일을 자동 수행합니다. (10분 실사용 + 10분 딥슬립 <code>0 mAh</code>·크래시 0건 검증)'
+          ],
+          en: [
+            '<strong>2-Layer OTA Safe-Merge Guard:</strong> Automatically pauses only active KernelSU modules before OTA reboot (Layer 1) and at new-slot early boot (Layer 2), then restores them cleanly right after Virtual A/B merge (~4s) with an automatic restore reboot to prevent root-module OTA bootloops.',
+            '<strong>Samsung Dual Audio & Bluetooth Codec Overhaul (Buds4 Pro / LDAC / AAC / SBC / LE Audio):</strong> Fixed Dual Audio silence/static noise and Dual↔Solo switch silence/SBC lock/YouTube fast-skip (<code>keep_dual_playing</code> 2→1 bug), with boot-time AAC VBR & QTI dualmode property hardening.',
+            '<strong>4-Model Stylus & Adaptive 120Hz VRR Lock:</strong> Improved <code>AP501U</code> button routing, separated <code>AP600U</code> Air Remote double-tap (Play/Pause) from slide up/down (Prev/Next), added 120Hz lock during active stylus use in Adaptive refresh mode, added <strong>Hold-to-Erase</strong> option for <code>AP602U</code> tail long-press (default remains Air Remote toggle), and switched Air Remote default to OFF.',
+            '<strong>FolioCover Freeze Prevention & One-Shot Post-OTA ART Optimization:</strong> Added 400ms Hall-sensor debounce guard and a one-time post-upgrade ART hook that reclaims 170–346 MB of orphaned <code>.staged</code> caches and compiles 5 core packages (Settings, LenovoPenKB, Bluetooth, Launcher, SDHMS) to <code>speed-profile</code>. Verified with 10-min active + 10-min deep-sleep (<code>0 mAh</code>, 0 crashes).'
+          ]
+        }
+      },
+      {
+        scope: 'y700',
+        items: {
+          ko: [
+            '<strong>듀얼 오디오 노이즈(치지직) 완전 해결:</strong> QTI AIDL 오디오 HAL(<code>libaudiohal@aidl.so</code>) SW A2DP 부분 쓰기 보정 및 QTI BT AIDL 세션 정합성 패치로 듀얼 오디오 동시 재생 시 발생하던 지지직 노이즈·무음을 해결했습니다.'
+          ],
+          en: [
+            '<strong>Dual Audio Static Noise & Silence Fix:</strong> Patched QTI AIDL Audio HAL (<code>libaudiohal@aidl.so</code>) SW A2DP partial-write handling and QTI BT AIDL session parameters to eliminate Dual Audio static noise and silence.'
+          ]
+        }
+      },
+      {
+        scope: 'yoga',
+        items: {
+          ko: [
+            '<strong>듀얼 오디오 QTI 오프로드/AIDL 세션 정합화:</strong> 전용 <code>btaudio_offload_if.so</code> 및 <code>libbluetooth_audio_session_aidl_qti.so</code> 바인드 마운트 패치로 듀얼 오디오 무음·노이즈를 완전 해결했습니다 (<code>odm/vendor/vendor_boot/dtbo</code> 무변조 유지).'
+          ],
+          en: [
+            '<strong>YogaPad Dual Audio QTI Offload/AIDL Fix:</strong> Added dedicated <code>btaudio_offload_if.so</code> and <code>libbluetooth_audio_session_aidl_qti.so</code> bind-mount fixes for clean Dual Audio playback while keeping <code>odm/vendor/vendor_boot/dtbo</code> 100% untouched.'
+          ]
+        }
+      }
+    ],
+    note: {
+      ko: '<strong>※ 루팅 사용자 OTA 재부팅 안내:</strong> 활성화된 KernelSU 모듈이 있는 기기는 OTA 재부팅 후 안전 병합이 끝나면 모듈 복원을 위해 <strong>자동으로 1회 더 재부팅(총 2회)</strong>됩니다. 비루팅 기기나 활성 모듈이 없는 기기는 기존과 동일하게 <strong>1회 재부팅</strong>으로 완료됩니다.',
+      en: '<strong>Note for Rooted Users (OTA Reboot):</strong> Devices with active KernelSU modules will automatically reboot <strong>one extra time (2 reboots total)</strong> after Virtual A/B merge completes to restore modules cleanly. Non-root devices or devices with no active modules complete in <strong>1 reboot</strong>.'
+    }
+  },
+  {
+    ver: 'v1.6', latest: false, tool: 'Prep Tool v1.3.3', date: '2026-12-21',
+    title: { ko: 'Release v1.6', en: 'Release v1.6' },
+    summary: {
+      ko: '스타일러스 4종·에어 리모컨 완성 · 요가패드 펜 부착 대기 광탈 해결 · OTA 온라인 확인/슬롯 가드 · Y704 NTFS SD & GPU 최적화',
+      en: 'Unified 4-model stylus & Air Remote · YogaPad pen standby drain fix · Online OTA check & slot guard · Y704 NTFS SD & GPU DVFS'
+    },
+    sections: [
+      {
+        scope: 'common',
+        items: {
+          ko: [
+            '<strong>레노버 스타일러스 4종(AP500U/AP501U/AP600U/AP602U) 통합 지원 & 에어 리모컨:</strong> 실물 AP602U 튜닝(연속 필기 연필 파형, 스퀴즈 에어커맨드/호버 펜전환/홀드 지우개, 테일 삼성노트/실행취소/에어 리모컨)과 AP500U·AP501U·AP600U 버튼·제스처를 통합 지원합니다. 미디어·카메라·PPT/갤러리·쇼츠 스와이프(길게누름=이전) 에어 리모컨과 삼성노트·스타노트·플렉슬 호버 버튼/홀드 지우개를 완벽 지원합니다.',
+            '<strong>로컬 OTA 안정화 & 온라인 최신 버전 확인:</strong> Virtual A/B 병합을 4초대로 안정화하고 <code>[설정 → 소프트웨어 업데이트]</code>에 <strong>최신 버전 확인</strong> 버튼(GitHub <code>ota.json</code> 연동)을 추가했습니다. 기반 버전 불일치 또는 비활성 슬롯 오염 감지 시 Delta OTA를 사전 차단하고 풀 EDL(NO-WIPE) 1회 복원을 안내합니다.',
+            '<strong>시스템 안정성 및 UI 개선:</strong> 첫 부팅 직후 자동회전 센서 멈춤 자동 복구, 돋보기 딥슬립 충전기 분리 크래시(패스트부트 재부팅) 해결, 부팅 <code>SvcAgent</code> 크래시 제거, Home Up 85% 독바 & 3버튼 고정 태스크바 하단 잘림 해결, One UI 9 순정 카메라 아이콘 자동 갱신, 공장초기화 안정화.',
+            '<strong>연결·위치·오디오 보강:</strong> Win11 휴대폰과 연결 개별 앱 가로모드 지원, Wi-Fi 태블릿 비GMS 앱 위치 폴백, Dolby Atmos 설정 초기화 오류 교정.'
+          ],
+          en: [
+            '<strong>Unified 4-Model Lenovo Stylus Support (AP500U/AP501U/AP600U/AP602U) & Air Remote:</strong> Tuned on real AP602U hardware (pencil continuous haptics, squeeze Air Command/hover pen switch/Hold-to-Erase, tail Notes/Undo/Air Remote toggle) while unifying AP500U/AP501U/AP600U buttons & gestures. Includes Air Remote (media/camera/slides/Shorts swipe, long-press previous) and Samsung Notes / StarNote / Flexcil button & Hold-to-Erase support.',
+            '<strong>Local OTA Hardening & Online Update Check:</strong> Stabilized Virtual A/B merges (~4s) and added an on-demand <strong>Check for updates</strong> button in <code>[Settings → Software update]</code> (GitHub <code>ota.json</code>). Pre-OTA guards block mismatched base versions or desynced inactive slots and recommend a 1-time Full EDL (NO-WIPE) refresh.',
+            '<strong>System Stability & UI Fixes:</strong> Auto-recovers stalled boot auto-rotate sensor, fixes Magnifier deep-sleep unplug crash, removes boot <code>SvcAgent</code> crash, fixes Good Lock Home Up 85% & 3-button fixed taskbar clipping, refreshes stock One UI 9 Camera icon, and hardens factory reset.',
+            '<strong>Connectivity, Location & Audio:</strong> Windows Phone Link landscape app support, Wi-Fi tablet non-GMS location fallback, and Dolby Atmos init fix.'
+          ]
+        }
+      },
+      {
+        scope: 'y700',
+        items: {
+          ko: [
+            '<strong>외장 microSD 카드 NTFS 네이티브 지원:</strong> 대용량 NTFS 포맷 microSD 카드를 삼성 내 파일 및 시스템에서 바로 인식합니다.',
+            '<strong>GPU DVFS 성능 최적화 & 게임 패널 개선:</strong> <code>1100/900/607 MHz</code> GPU DVFS, 게임 모드 해상도 스케일 보호, 전원 버튼·게임 패널 복귀 및 LegionSpace 표시 수정.',
+            '<strong>수동 BLE 펜 스캔 UI & 삼성 순정 에어 커맨드 활성화:</strong> Qi 코일이 없는 Y700 4세대에서도 버튼 한 번으로 레노버 펜 페어링 및 순정 에어 커맨드를 바로 사용할 수 있습니다.'
+          ],
+          en: [
+            '<strong>Native External microSD NTFS Support:</strong> Directly mounts NTFS-formatted microSD cards in Samsung My Files and system storage.',
+            '<strong>GPU DVFS & Game Panel Optimization:</strong> <code>1100/900/607 MHz</code> GPU DVFS, Game Mode resolution scale protection, power-button/panel return fix, and LegionSpace label fix.',
+            '<strong>Manual BLE Pen Scan UI & Native Air Command:</strong> 1-tap BLE stylus pairing and native Samsung Air Command enabled on Y700 4Gen.'
+          ]
+        }
+      },
+      {
+        scope: 'yoga',
+        items: {
+          ko: [
+            '<strong>[치명적 수정] 펜 부착 시 대기 배터리 광탈(Doze 차단) 원천 해결:</strong> 펜 역방향 Qi 충전(<code>wls_tx</code>)이 본체 무선충전으로 오인되어 Doze가 영구 차단되던 문제를 해결해, 펜 부착 상태에서도 정상 Doze 및 10분 딥슬립 <code>0 mAh</code>를 달성했습니다.',
+            '<strong>양 슬롯 <code>vbmeta</code> 자동 동기화 가드 & Qi 자동 페어링 보강:</strong> PRC/ROW/순정/KSU 통합 Delta OTA 안정성을 강화하고 자석 부착 시 BLE 자동 페어링·중복 입력 설정을 정리했습니다.'
+          ],
+          en: [
+            '<strong>[Critical Fix] Resolved Standby Drain While Pen Is Attached:</strong> Stopped reverse pen Qi TX (<code>wls_tx</code>) from falsely reporting tablet wireless charging, restoring normal Doze and <code>0 mAh</code> 10-min deep sleep while the pen is magnetically attached.',
+            '<strong>Automatic <code>vbmeta</code> Slot Sync Guard & Qi Auto-Pair Polish:</strong> Strengthened unified PRC/ROW/Stock/KSU Delta OTA reliability and cleaned up Qi BLE auto-pairing and duplicate stylus IDC.'
+          ]
+        }
+      },
+      {
+        scope: 'tool',
+        items: {
+          ko: [
+            '<strong>OneUI_Prep_Tool v1.3.3 — 1클릭 초고속 롤백 초기화 & 백업/USB/슬롯 전면 개선:</strong> TB520FU 잠금 상태 <code>fastboot oem clearindex</code> 8ms 초고속 롤백 0 초기화(EDL+TWRP 폴백 유지), 루팅 미승인 Shell 권한 부여 권장 알림(공식·스푸핑 구분, 오탐 0), C-to-C USB 3.0+ 속도 오탐 수정, 구버전/슬롯 오염 감지 및 1회 풀 EDL(NO-WIPE) 복원 안내를 추가했습니다.'
+          ],
+          en: [
+            '<strong>OneUI_Prep_Tool v1.3.3 — 1-Click Fast Rollback Reset & Backup/USB/Slot Upgrades:</strong> Added locked 8ms <code>fastboot oem clearindex</code> for TB520FU (EDL+TWRP fallback kept), accurate rooted-but-ungranted Shell root prompt (Official & spoofed KernelSU, zero false positives), USB-C 3.0+ benchmark speed fix, and old-version/inactive-slot mismatch detection recommending 1-time Full EDL (NO-WIPE).'
+          ]
+        }
+      }
+    ]
+  },
+  {
+    ver: 'v1.5', latest: false, tool: 'Prep Tool v1.3.1', date: '2026-12-16',
+    title: { ko: 'Release v1.5', en: 'Release v1.5' },
+    summary: {
+      ko: '로컬 OTA 무한부팅 근본 해결 · 북커버 순정 메뉴 일원화 · 고정모드 앱별 주사율 · 홈/독바 확대 · 요가패드 롤백 0 자동 초기화 · AP602U 개선',
+      en: 'Root-cause fix for Local OTA bootloop · Native Folio Cover settings · Per-app refresh rate in Fixed mode · Larger Home/Dock icons · YogaPad rollback-0 reset · AP602U improvements'
+    },
+    sections: [
+      {
+        scope: 'common',
+        items: {
+          ko: [
+            '<strong>로컬 OTA 무한 재부팅·비행기모드 먹통 3단계 근본 해결:</strong> 재부팅 전 앱 사전 최적화(Pre-reboot Dexopt), 안전 체크포인트, 삼성 복구모드 오작동 차단을 적용했습니다. 강제 전원 끄기 없이 \'지금 다시 시작\' 1회로 약 20초 만에 데이터·앱 그대로 정상 부팅됩니다.',
+            '<strong>북커버(폴리오 커버) 삼성 순정 메뉴 일원화:</strong> 펜 설정 내 중복 \'폴리오 커버\'를 제거하고 삼성 정품과 동일하게 <code>[설정 → 유용한 기능 → 액세서리]</code>의 \'화면을 자동으로 켜고 끄기\'·\'자동 잠금해제\'에 직접 연동했습니다. (OFF 시 센서 즉시 해제, 비보안 스와이프 잠금만 자동 해제)',
+            '<strong>주사율 고정모드 앱별 설정 지원 & 최적화모드 전환 개선:</strong> 고정모드(예: 120Hz)에서도 앱별 주사율(예: 60Hz)이 정확히 적용·복귀되며, 최적화모드의 홈↔앱 전환 끊김을 완화하면서도 터치 종료 직후 절전 하강(120→60→30Hz)을 유지합니다. 유휴 폴링 제거로 10분+ 딥슬립 소모 <code>0 mAh</code>·CPU <code>0.0~0.1%</code> 확인. <em>(모바일 게임 팁: 최적화모드 유지 + 앱별 재생률에서 해당 게임만 120Hz 지정 권장)</em>',
+            '<strong>기본 홈·하단 독바 아이콘 확대 & 가로모드/Home Up 1:1 동기화:</strong> 기본 아이콘 크기를 약 14~15% 키우고 가로 모드 독바 미적용 버그를 수정했습니다. Good Lock Home Up 조절 시 세로·가로 모두 독바가 잘림 없이 1:1로 따라옵니다.',
+            '<strong>블루투스 오디오 호환성 영구 유지:</strong> v1.4의 게임 오디오 무음·지지직 방지 및 AAC/LDAC 패치가 v1.5 및 향후 모든 업데이트에서 자동 유지됩니다.'
+          ],
+          en: [
+            '<strong>3-Layer Root-Cause Fix for Local OTA Bootloops & Airplane-Mode Freeze:</strong> Added Pre-reboot Dexopt (<code>otapreopt_script</code>), storage checkpointing, and neutralization of false Samsung RescueParty triggers. A single normal "Restart now" boots cleanly in ~20 seconds with all apps and data intact.',
+            '<strong>Unified Native Samsung Folio Cover Settings:</strong> Removed the duplicate "Folio Cover" toggle from Pen settings and wired the Hall sensor directly to Samsung\'s native <code>[Settings → Advanced features → Accessories]</code> ("Auto screen on and off" & "Auto unlock" for non-secure swipe lock). Disables the sensor immediately when turned off.',
+            '<strong>Per-App Refresh Rate in Fixed Mode & Smoother Adaptive Transitions:</strong> Fixed-mode refresh rate (e.g., 120Hz) now honors per-app limits (e.g., 60Hz) and restores automatically on exit. Tuned Adaptive touch timer to eliminate home↔app transition stutter while preserving fast idle drop (120→60→30Hz) and <code>0 mAh</code> 10-min deep sleep drain. <em>(Gaming tip: stay on Adaptive and pin specific games to 120Hz via Per-App Refresh Rate.)</em>',
+            '<strong>Larger Default Home & Dock Icons + Landscape/Home Up 1:1 Sync:</strong> Increased default tablet icon scale by ~14–15%, fixed the landscape hotseat skip bug, and synced Home & Dock sizes 1:1 with Good Lock Home Up in both orientations without clipping.',
+            '<strong>Future-Proof Bluetooth Audio Compatibility:</strong> Generalized the v1.4 BT audio policy so AAC/LDAC and game audio fixes automatically persist across v1.5 and all future releases.'
+          ]
+        }
+      },
+      {
+        scope: 'yoga',
+        items: {
+          ko: [
+            '<strong>OneUI_Prep_Tool v1.3.1 — 픽셀OS(11월) 등 고보안패치 롤백 인덱스 0 자동 초기화:</strong> <code>lapiSwitch</code>(GPLv3) 기술을 안전하게 통합했습니다. 부트로더 잠금 상태에서 상위 보안패치 롬이 감지되면 자동 안내·활성화되며, 버튼 한 번으로 롤백 0 초기화 → 순정 리커버리 원복 → One UI 9(8월) 연속 설치까지 진행합니다. (공식 OTA 정상 수신 · 순정 8월 복원권 유지 · NO-WIPE 호환 · 언락 기기 자동 차단)',
+            '<strong>비공식 펜 AP602U (Tab Pen Pro 2) 진동 & 엄지 더블클릭 대폭 개선:</strong> PixelOS 최신 코드와 대조해 BLE GATT 타임아웃 끊김 방지, 필기 진동 활성화, 펜촉 터치 직전 진동 꺼짐 수정 및 엄지 버튼 더블클릭 호환성을 보강했습니다. <em>(공식 전용 펜: AP600U / 후면 테일 버튼은 순정·PixelOS 모두 미지원)</em>'
+          ],
+          en: [
+            '<strong>OneUI_Prep_Tool v1.3.1 — Automatic RPMB Rollback Index 0 Reset (from PixelOS / Newer SPL):</strong> Integrated <code>lapiSwitch</code> (GPLv3) safely for locked devices. Automatically detects higher-SPL ROMs (e.g., Nov PixelOS / newer ZUI), resets RPMB rollback index to 0, restores stock recovery, and chains directly into One UI 9 (Aug SPL track) — keeping official OTA compatibility, stock Aug rollback safety, and NO-WIPE support. (Unlocked bootloaders are rejected for safety.)',
+            '<strong>Unofficial AP602U (Tab Pen Pro 2) Haptics & Double-Tap Improvements:</strong> Aligned BLE GATT timeout handling, haptic switch activation, hover-exit distance guard, and thumb double-tap with latest PixelOS <code>lenovo-sm8650</code> code. <em>(Official pen is AP600U; rear tail button is unsupported on both stock and PixelOS.)</em>'
+          ]
+        }
+      },
+      {
+        scope: 'tool',
+        labelSuffix: 'v1.3.1',
+        items: {
+          ko: [
+            '<strong>One UI 홈 화면 배열·퀵패널 구성·주요 시스템 설정 백업/복원 보강</strong> 및 오픈소스 전체 소스·GPLv3 라이선스 동봉. (롤백 초기화가 불필요한 기기 및 Y700 4Gen에서는 자동 비활성화)'
+          ],
+          en: [
+            '<strong>Enhanced One UI Home layout, Quick Panel, and system settings backup/restore</strong>, bundled with full source code and GPLv3 / third-party notices. (Rollback-0 option is automatically disabled when not needed or on Y700 4Gen.)'
+          ]
+        }
+      }
+    ],
+    note: {
+      ko: '<strong>v1.5 업데이트 & 참고:</strong><ul><li><strong>로컬 OTA (v1.4 → v1.5):</strong> Y700 4Gen 약 69MB / YogaPad Pro 12.7(PRC·ROW 통합) 약 55MB · 순정/KSU 공용. (v1.0~v1.3은 v1.4 OTA 경유 또는 풀롬 NO-WIPE)</li><li><strong>미지원 확정:</strong> 비공개 폴더/갤러리 비공개 앨범(Knox 하드웨어 의존), 삼성 듀얼 오디오(SW 출력 모듈 부재 — 일반 BT 안정성 보호).</li><li><strong>Play Integrity:</strong> 우회 모듈 미내장 원칙. 필요 시 루팅 후 <a href="https://gall.dcinside.com/mgallery/board/view/?id=andtabcus&no=26488" target="_blank" rel="noopener">주딱 가이드 글</a> 참고.</li></ul>',
+      en: '<strong>v1.5 Update & Notes:</strong><ul><li><strong>Local Delta OTA (v1.4 → v1.5):</strong> Y700 4Gen ~69 MB / YogaPad Pro 12.7 (Unified PRC+ROW) ~55 MB · Works on both Stock & KernelSU.</li><li><strong>Confirmed Unsupported:</strong> Private Album/Folder (Samsung Knox hardware dependency) and Samsung Dual Audio (no SW multi-A2DP module; excluded to protect BT audio stability).</li><li><strong>Play Integrity:</strong> Bypass modules are intentionally not pre-bundled. Rooted users may apply them manually (<a href="https://gall.dcinside.com/mgallery/board/view/?id=andtabcus&no=26488" target="_blank" rel="noopener">community guide</a>).</li></ul>'
+    }
+  },
+  {
+    ver: 'v1.4', latest: false, tool: '', date: '2026-12-15',
+    title: { ko: 'Release v1.4', en: 'Release v1.4' },
+    summary: {
+      ko: '블루투스 게임 오디오·AAC/LDAC 전면 해결 · Dolby Atmos 복구 · 외장 모니터/DeX 터치패드 정상화 · 게임 부스터 FPS · 요가패드 통합 OTA',
+      en: 'BT game audio & AAC/LDAC fix · Dolby Atmos restored · External monitor & DeX touchpad fixed · Game Booster FPS · Unified YogaPad OTA'
+    },
+    sections: [
+      {
+        scope: 'common',
+        items: {
+          ko: [
+            '<strong>블루투스 이어폰 게임 소리 먹통·지지직·무음 전면 해결 & AAC/LDAC 복구:</strong> 음악·영상 후 게임 진입 시 무음 및 홈 복귀 먹통, 게임 중 볼륨 조절 지지직거림을 해결하고 AAC·LDAC를 복구했습니다. (에어팟·버즈2/3/4 프로·샥즈 정상 출력 / 충돌 원인 삼성 SSC·UHQ 비활성화)',
+            '<strong>Dolby Atmos (돌비 애트모스) 정상 복구:</strong> Apple Music 등 지원 앱에서 Dolby Atmos 공간 음향이 정상 인식·재생됩니다.',
+            '<strong>외장 모니터(USB-C DP) 화면 잘림 해결 & 메뉴 재배치:</strong> 4K 30Hz 고정 및 FHD 1/4 축소 잘림을 해결해 <strong>4K 60Hz / QHD·FHD 120Hz</strong> 실제 출력을 지원하며, <code>[외부 디스플레이]</code> 메뉴를 <code>[디스플레이]</code>·<code>[유용한 기능]</code>으로 옮겼습니다. <em>(4K 60Hz 복귀 시 화면이 안 나오면 \'유지\' 후 케이블 1회 재연결)</em>',
+            '<strong>삼성 DeX 터치패드 커서 완전 복구:</strong> DeX 확장 모드 \'태블릿을 터치패드로 사용하기\'에서 손가락·펜 커서가 정상 동작합니다.',
+            '<strong>선명한 화면 고급 설정 색상 튐 해결:</strong> 색온도·RGB 조절 시 노란색↔하얀색 튐을 잡고 \'편안하게 화면 보기\'를 부드럽게 개선했습니다.',
+            '<strong>편의 기능 보강:</strong> 삼성 게임 부스터 <strong>실시간 FPS 표시 복구</strong> · 레노버 게임 보기(종횡비) 여백 <strong>순수 검정색</strong> 변경 · Play 스토어 \'디바이스 케어\' 업데이트 불가 항목 루팅 없이 숨김 · 화면 자동 꺼짐 <strong>\'30분\'·\'사용 안 함(무제한)\'</strong> 추가.'
+          ],
+          en: [
+            '<strong>Bluetooth Game Audio Silence/Crackling Fixed & AAC/LDAC Restored:</strong> Resolved silent/frozen BT audio when switching from media into games and crackling during volume changes. Restored AAC and LDAC codecs across AirPods, Galaxy Buds 2/3/4 Pro, and Shokz (disabled conflicting Samsung SSC/UHQ).',
+            '<strong>Dolby Atmos Restored:</strong> Spatial audio (<code>audio/eac3-joc</code>) is now properly recognized and played in Apple Music and other supported apps.',
+            '<strong>External Monitor (USB-C DP) Scaling Fix & Menu Placement:</strong> Fixed 4K 30Hz lock and 1/4-corner FHD crop to deliver real <strong>4K 60Hz / QHD & FHD 120Hz</strong> output; moved External Display settings into Display & Advanced Features. <em>(If switching back up to 4K 60Hz blanks out, tap Keep and replug USB-C once.)</em>',
+            '<strong>Samsung DeX Touchpad Cursor Restored:</strong> Fixed unresponsive touch/stylus cursor when using "Use tablet as touchpad" in extended DeX mode.',
+            '<strong>Vivid Mode Advanced Color Flicker Fixed:</strong> Resolved yellow↔white color jumping when adjusting color temperature/RGB sliders and smoothed Eye Comfort Shield.',
+            '<strong>Quality-of-Life Additions:</strong> Restored live FPS readout in Samsung Game Booster · Changed Lenovo Game View letterboxing from gray to pure black · Hid blocked Samsung Device Care entry in Play Store without root · Added <strong>30 min</strong> and <strong>Never</strong> screen timeout options.'
+          ]
+        }
+      },
+      {
+        scope: 'yoga',
+        items: {
+          ko: [
+            '<strong>PRC/ROW 단일 통합 Delta OTA 구조 도입:</strong> v1.2→v1.3 업데이트 설치 루프를 완전 해결하고, 내수(PRC)·글로벌(ROW) 구분 없이 통합 파일 1개로 안전 업데이트 및 정확한 오류 안내를 지원합니다.',
+            '<strong>펜 충전 팝업 무한 깜빡임 수정 & 펜 호환성 개선:</strong> 무선 충전 시 "충전 중 xx%" 팝업 1초 반복 깜빡임을 수정하고, 비공식 펜 <code>AP602U</code> 모델명 구분·1차 진동 피드백을 보강했습니다. <em>(공식 펜: YogaPad Pro = AP600U / Y700 4Gen = AP500U·AP501U)</em>'
+          ],
+          en: [
+            '<strong>Unified PRC/ROW Delta OTA:</strong> Eliminated the v1.2→v1.3 OTA loop; a single unified Delta OTA zip now updates both PRC and ROW devices with clear error reporting.',
+            '<strong>Fixed Stylus Charging Popup Flicker & Pen Support:</strong> Stopped the 1-second blinking "Charging xx%" popup when attached magnetically and added initial <code>AP602U</code> identification/haptic support. <em>(Official pens: YogaPad Pro = AP600U, Y700 4Gen = AP500U/AP501U.)</em>'
+          ]
+        }
+      }
+    ]
+  },
+  {
+    ver: 'v1.3', latest: false, tool: 'Prep Tool v1.2.7', date: '2026-12-14',
+    title: { ko: 'Release v1.3', en: 'Release v1.3' },
+    summary: {
+      ko: 'Zero-LSPosed 전 기능 네이티브 내장 · 갤러리 AI · 대기 배터리(Deep Doze) 대폭 최적화 · 펜/S펜/외부 모니터 통합 · 세컨드 스크린',
+      en: 'Zero-LSPosed native integration · Gallery AI restored · Major Deep Doze battery optimization · Unified Pen/S-Pen/Display settings · Second Screen'
+    },
+    sections: [
+      {
+        scope: 'common',
+        items: {
+          ko: [
+            '<strong>Zero-LSPosed 전 기능 네이티브 내장:</strong> 모든 패치·설정을 롬 자체에 내장해 비루팅 순정 사용자도 별도 모듈 없이 100% 동일하게 사용할 수 있습니다.',
+            '<strong>클린 설치(초기화) 후 USB 파일 전송·디버깅 오류 수정:</strong> 첫 부팅부터 MTP 파일 전송 및 알림이 바로 뜨며, 충전만 모드에서도 USB 디버깅을 켜면 재부팅 없이 즉시 연결됩니다.',
+            '<strong>블루투스 음향·LDAC·멀티포인트 개선:</strong> 무음·갑작스러운 볼륨 튐·LDAC 연결 및 버즈4 프로 기기 전환·2대 동시 연결 안정성을 개선했습니다.',
+            '<strong>갤러리 AI 편집 4모드 정상화:</strong> AI 지우개·생성형 편집(만들기) 등 4가지 갤러리 AI 기능이 튕김 없이 정상 작동합니다.',
+            '<strong>대기 배터리(Deep Doze)·발열 대폭 최적화:</strong> 불필요 블루투스 기록 및 멈춘 시스템 작업을 정리하고 주사율 복귀 속도를 최적화해 화면 꺼짐 대기 소모를 크게 줄였습니다.',
+            '<strong>펜·키보드·S펜·외부 모니터 통합 설정 & 세컨드 스크린 복구:</strong> <code>[유용한 기능 → S펜/펜]</code> 통합 관리, 외부 모니터 4K 30Hz 고정 탈피(60Hz+ 조절), PC 삼성 세컨드 스크린 직접 연결 복구.',
+            '<strong>홈/독바 연동 1차 & 시스템 안정화:</strong> 홈·하단 독바 아이콘 크기 연동 1차 적용, 게임 부스터 CPU·GPU·메모리 상태 표시 복구, 퍼스널 데이터 인텔리전스 강제 종료 대신 미지원 안내 표시.'
+          ],
+          en: [
+            '<strong>Zero-LSPosed Native Integration:</strong> Built all patches and features directly into the ROM so unrooted stock users get 100% identical functionality with zero extra modules.',
+            '<strong>Clean-Flash USB MTP & Debugging Fix:</strong> MTP file transfer and USB notification now work out-of-the-box on first boot, and enabling USB Debugging in Charge-only mode connects immediately without reboot.',
+            '<strong>Bluetooth Audio, LDAC & Multipoint Improvements:</strong> Improved volume spikes, LDAC stability, and Galaxy Buds 4 Pro switching / dual-device multipoint.',
+            '<strong>Gallery AI (All 4 Modes) Restored:</strong> Object Eraser, Generative Edit, and all 4 Samsung Gallery AI editing modes now run without crashing.',
+            '<strong>Deep Doze Standby Battery & Thermal Optimization:</strong> Disabled stray BT snoop logging and broken background daemons and tuned refresh drop for rapid Deep Doze entry.',
+            '<strong>Unified Pen/Keyboard/S-Pen/External Display Settings & Second Screen:</strong> Combined Lenovo hardware & Samsung S-Pen menus, unlocked 60Hz+ external display selection, and fixed Windows Samsung Second Screen direct pairing.',
+            '<strong>Initial Home/Dock Size Sync & Stability:</strong> Added first-gen Home/Dock icon matching, restored Game Booster CPU/GPU/RAM telemetry, and replaced Personal Data Intelligence crashes with a clean notice.'
+          ]
+        }
+      },
+      {
+        scope: 'y700',
+        items: {
+          ko: [
+            '<strong>유튜브 등 영상 일시정지 후 화면 멈춤 해결:</strong> 일시정지 후 재개 시 화면이 멈추던 문제를 고쳤습니다. (카메라 녹화·고화질 재생 정상 유지)',
+            '<strong>삼성 \'내 파일\' 외장 microSD 카드 표시 복구:</strong> microSD 삽입 시 삼성 내 파일 앱 목록에 즉시 표시됩니다.',
+            '<strong>레노버 게임 패널 바깥 터치로 닫기:</strong> 게임 중 열어 둔 레노버 게임 패널 바깥을 터치하면 바로 닫힙니다.'
+          ],
+          en: [
+            '<strong>Fixed YouTube/Video Freeze After Pause-Resume:</strong> Resolved frame freeze when resuming paused playback while keeping camera recording and high-res playback intact.',
+            '<strong>Restored microSD Card Visibility in Samsung My Files.</strong>',
+            '<strong>Tap-Outside to Dismiss Lenovo Game Panel:</strong> Touching outside the Lenovo Game Panel during gameplay now closes it immediately.'
+          ]
+        }
+      },
+      {
+        scope: 'yoga',
+        items: {
+          ko: [
+            '<strong>레노버 Tab Pen Pro 필기 진동·필기 소리·제스처 & 전용 키보드 매핑 기본 내장.</strong>',
+            '<strong>대기 배터리 누수 백그라운드 작업 추가 정리:</strong> 화면 꺼짐 대기 중 불필요 깨어남을 추가로 차단했습니다.',
+            '<strong>2026년 8월 보안패치 유지(순정 복원권 보존)</strong> 및 9월 이후 상위 보안패치 기기 사전 경고·차단 적용.'
+          ],
+          en: [
+            '<strong>Built-in Lenovo Tab Pen Pro Haptics, Writing Sound, Gestures & Keyboard Mapping.</strong>',
+            '<strong>Additional Idle Drain Daemon Cleanup:</strong> Eliminated extra background wakeups during standby.',
+            '<strong>Preserved Aug 2026 Security Patch Track</strong> to keep stock ROW rollback possible, with pre-flash warning/block for Sep+ SPL devices.'
+          ]
+        }
+      },
+      {
+        scope: 'tool',
+        labelSuffix: 'v1.2.7',
+        items: {
+          ko: [
+            '풀롬 압축파일 기본값을 신규 설치용 안전한 <code>초기화(WIPE) · 순정(비루팅)</code>으로 변경. (기존 One UI 9 기기는 도구 실행 시 자동 <code>데이터 유지(NO-WIPE)</code> 선택)'
+          ],
+          en: [
+            'Changed full-ROM archive defaults to safe <code>WIPE · Stock</code> for first-time installs (existing One UI 9 devices automatically select <code>NO-WIPE</code> in the tool).'
+          ]
+        }
+      }
+    ],
+    note: {
+      ko: '<strong>빅스비·구글 음성 호출 지원 범위 (v1.3 기준):</strong> 마이크 버튼 및 화면 켜진 상태 "하이 빅스비 / 오케이 구글" 양 기기 정상 작동 · 화면 꺼진 상태 음성 호출은 레노버 순정 하드웨어 절전 한계로 양 기기 미지원.',
+      en: '<strong>Bixby / Google Voice Wakeup Support:</strong> Mic button and screen-on "Hi Bixby / Hey Google" work on both tablets. Screen-off wake-word is unsupported due to Lenovo hardware power-saving design.'
+    }
+  },
+  {
+    ver: 'v1.2', latest: false, tool: '', date: '2026-12-10',
+    title: { ko: 'Release v1.2', en: 'Release v1.2' },
+    summary: {
+      ko: 'PIN 변경 영구 잠금 해결 · 삼성/레노버 게임 부스터 정상화 · 듀얼 메신저 전체 앱 해제 · 펜 120Hz · RGB 화이트밸런스 · Wi-Fi 6E',
+      en: 'PIN change lockout fix · Samsung/Lenovo Game Booster · Dual Messenger for all apps · Pen 120Hz · RGB white balance · Wi-Fi 6E'
+    },
+    sections: [
+      {
+        scope: 'common',
+        items: {
+          ko: [
+            '<strong>잠금화면 PIN/비밀번호 변경 영구 잠금 해결:</strong> PIN·비밀번호 변경 후 재부팅해도 정상 잠금 해제되도록 치명적 오류를 수정했습니다.',
+            '<strong>삼성 게임 부스터 정상화:</strong> 기기를 정상 인식하고 게임 부스터가 제 기능을 발휘하도록 수정했습니다.',
+            '<strong>모든 앱·게임 복제 지원 (듀얼 메신저 제한 해제):</strong> 메신저뿐 아니라 원하는 일반 앱과 게임도 모두 2개 복제 설치할 수 있습니다.',
+            '<strong>전용 펜 사용 시 주사율 자동 최적화:</strong> 필기 시 120Hz로 부드럽게 유지하고 6초 미사용 시 원래 주사율로 자동 복귀합니다.',
+            '<strong>선명한 화면 고급 화이트밸런스(RGB) 적용 수정</strong> (\'자연스러운 화면\'은 원본 색감 유지).',
+            '<strong>게임 소리 찢어짐·지지직 개선</strong> · <strong>PC 화면 미러링(<code>scrcpy</code>) 프레임 끊김 개선</strong> · <strong>한국 와이파이 및 6GHz(Wi-Fi 6E) 지원 개선</strong>(Y700 4Gen은 반응 속도·안정성 추가 향상).'
+          ],
+          en: [
+            '<strong>Fixed Critical Lockscreen PIN/Password Change Lockout:</strong> Changing PIN/password now unlocks cleanly even after reboot.',
+            '<strong>Samsung Game Booster Restored:</strong> Proper device recognition and Game Booster shortcut bar operation.',
+            '<strong>Dual Messenger Unlocked for All Apps & Games:</strong> Clone any app or game (persists across reboots).',
+            '<strong>Automatic 120Hz Pen Refresh Rate:</strong> Smooth 120Hz while writing with stylus, reverting automatically after 6 seconds idle.',
+            '<strong>Vivid Mode RGB White Balance Fixed</strong> (Natural mode preserves original calibration).',
+            '<strong>Audio & Connectivity Polish:</strong> Reduced game audio distortion, improved <code>scrcpy</code> frame pacing, and improved KR / 6GHz (Wi-Fi 6E) support.'
+          ]
+        }
+      },
+      {
+        scope: 'y700',
+        items: {
+          ko: [
+            '<strong>레노버 성능 모드 정상화:</strong> 레노버 게임 도우미의 성능 모드(터보/균형/절전)가 실제 최대 성능(4.32GHz 등)으로 동작하도록 수정했습니다.',
+            '<strong>레노버 성능 모니터 강제 종료 수정:</strong> 실시간 FPS·온도·CPU 오버레이 실행 시 튕김을 해결했습니다.',
+            '<strong>울트라 와이드(21:9) 화면 깨짐 해결:</strong> 상단바나 시스템 UI 찌그러짐 없이 해당 게임 화면만 깔끔하게 비율이 조절됩니다.'
+          ],
+          en: [
+            '<strong>Lenovo Performance Modes Functional:</strong> Turbo / Balance / Power-saving modes in Lenovo Game Assistant now apply real CPU/GPU performance profiles (up to 4.32 GHz).',
+            '<strong>Fixed Lenovo Performance Monitor Crash:</strong> Live FPS/Temp/CPU HUD overlay now launches cleanly.',
+            '<strong>Fixed 21:9 Ultrawide Distortion:</strong> Adjusts game aspect ratio cleanly without squashing the status bar or system UI.'
+          ]
+        }
+      },
+      {
+        scope: 'yoga',
+        items: {
+          ko: [
+            '<strong>어두운 곳 \'오동작 방지\' 팝업 반복 노출 해결</strong> (ToF 근접 센서 오동작 차단).',
+            '<strong>삼성 퀵쉐어(Quick Share) 파일 전송 실패 해결.</strong>',
+            '<strong>빅스비 음성 먹통 해결 및 마이크 버튼 음성 명령 정상화.</strong>',
+            '<strong>전용 키보드 오른쪽 Alt 한/영 전환 적용</strong> · <strong>충전 바이패스(배터리 충·방전 0) 실기기 최종 검증 완료.</strong>'
+          ],
+          en: [
+            '<strong>Fixed False Accidental-Touch Popups in Low Light</strong> (ToF sensor guard).',
+            '<strong>Fixed Samsung Quick Share Transfer Failures.</strong>',
+            '<strong>Fixed Bixby Audio Freeze & Restored Mic-Button Voice Commands.</strong>',
+            '<strong>Right-Alt Korean/English Toggle on Lenovo Keyboard</strong> & <strong>Hardware-Verified Bypass Charging (0 battery draw).</strong>'
+          ]
+        }
+      }
+    ]
+  },
+  {
+    ver: 'v1.1', latest: false, tool: 'Prep Tool v1.2.6', date: '2026-12-09',
+    title: { ko: 'Release v1.1', en: 'Release v1.1' },
+    summary: {
+      ko: 'USB 디버깅 OFF MTP 연결 해결 · 충전 바이패스 전면 개선 · ZUI 60% 충전 제한 자동 해제 · Prep Tool v1.2.6',
+      en: 'MTP without USB Debugging · Bypass charging overhaul · Auto-clear ZUI 60% charge cap · Prep Tool v1.2.6'
+    },
+    sections: [
+      {
+        scope: 'common',
+        items: {
+          ko: [
+            '<strong>PC 연결(MTP 파일 전송) 끊김 및 설정 잠김 해결:</strong> USB 디버깅을 켜지 않은 일반 상태에서도 PC 파일 전송 옵션을 자유롭게 선택할 수 있으며 끊김·재인식 문제를 해결했습니다.',
+            '<strong>충전 바이패스 전면 개선:</strong> 삼성 게임 부스터, 앱별 개별 설정, 레노버 게임 도우미 어디서 켜든 충전기 전력 직접 사용(발열 감소)이 정상 작동합니다.',
+            '<strong>기존 레노버 순정(ZUI) \'60% 충전 제한\' 자동 해제:</strong> 순정 시절 남아 있던 60% 충전 멈춤 설정을 자동 초기화합니다.'
+          ],
+          en: [
+            '<strong>Fixed PC USB MTP Disconnects & Locked Selector:</strong> File Transfer (MTP) works smoothly and reliably even with USB Debugging turned OFF.',
+            '<strong>Bypass Charging Overhaul:</strong> Direct AC power bypass works cleanly whether toggled from Samsung Game Booster, per-app settings, or Lenovo Game Assistant.',
+            '<strong>Auto-Reset Legacy ZUI 60% Charge Limit:</strong> Automatically clears leftover ZUI 60% battery protection caps.'
+          ]
+        }
+      },
+      {
+        scope: 'y700',
+        items: {
+          ko: [
+            '<strong>레노버 게임 도우미 화면 깨짐 수정:</strong> 메뉴 버튼과 글자가 한쪽으로 쏠리거나 겹치던 UI 오류를 수정했습니다.'
+          ],
+          en: [
+            '<strong>Fixed Lenovo Game Assistant UI Misalignment:</strong> Resolved skewed and overlapping buttons/text.'
+          ]
+        }
+      },
+      {
+        scope: 'yoga',
+        items: {
+          ko: [
+            '<strong>전용 펜(<code>AP600U</code>) 및 전용 키보드 한/영 키 초기 지원 추가</strong> <em>(v1.2~v1.3에서 실기기 검증 및 완성).</em>'
+          ],
+          en: [
+            '<strong>Initial <code>AP600U</code> Stylus & Keyboard Language-Key Support</strong> <em>(hardware-verified and completed in v1.2–v1.3).</em>'
+          ]
+        }
+      },
+      {
+        scope: 'tool',
+        labelSuffix: 'v1.2.6',
+        items: {
+          ko: [
+            '<strong>느린 USB 2.0 백업/복원 차단:</strong> 고속 USB 3.0 유선 또는 고속 네트워크(LAN) 전송만 허용하도록 안전장치를 추가했습니다.',
+            '<strong>설치 통신 안정성 개선</strong> 및 불필요 경고 문구(<code>already freed buffer</code>) 숨김 처리.'
+          ],
+          en: [
+            '<strong>Blocked Slow USB 2.0 Backups/Restores:</strong> Enforces fast USB 3.0 wired or high-speed LAN transfers.',
+            '<strong>Improved Flashing Stability</strong> and hid noisy harmless log messages (<code>already freed buffer</code>).'
+          ]
+        }
+      }
+    ]
+  },
+  {
+    ver: 'v1.0', latest: false, tool: 'Prep Tool v1.2.5', date: '2026-12-08',
+    title: { ko: 'Release v1.0 (첫 정식 배포)', en: 'Release v1.0 (Initial Stable Release)' },
+    summary: {
+      ko: '부트로더 잠금 Verified Boot Green · Widevine L1 · 순정/KSU 통합 로컬 OTA · 20초 고속 부팅 · 측면 지문인식 · OneUI_Prep_Tool v1.2.5',
+      en: 'Locked Bootloader Verified Boot Green · Widevine L1 · Unified Local OTA · 20s fast boot · Side Fingerprint · OneUI_Prep_Tool v1.2.5'
+    },
+    sections: [
+      {
+        scope: 'common',
+        items: {
+          ko: [
+            '<strong>부트로더 잠금(Verified Boot Green) · Widevine L1 · SELinux Enforcing 정식 달성:</strong> 삼성 CMS, 갤럭시 스토어, Good Lock 등 Knox 관련 서비스·퍼스널 데이터 인텔리전스·오프라인 AI를 제외한 대부분의 One UI 9 핵심 기능 작동.',
+            '<strong>순정(비루팅)·KernelSU 통합 단일 로컬 OTA 구조</strong> 및 <strong>OneUI_Prep_Tool v1.2.5</strong>(WHQL 9008 드라이버 + 내장 6-LUN EDL 플래셔) 첫 도입.',
+            '<strong>핵심 안정화 및 편의 기능:</strong> 첫 부팅 46초 지연 해결(20초대 고속 부팅) · 안면 인식 잠금 해제 · 순정 ZuiCamera 복구 · RAM Plus 진성 ON/OFF · 적응형 30Hz 유휴 드롭 & 앱별 주사율 · 손날 캡처/노크온/들어서 켜기 · SD카드/OTG · SMB3 파일 공유.'
+          ],
+          en: [
+            '<strong>Locked Bootloader (Verified Boot Green) · Widevine L1 · SELinux Enforcing:</strong> Most core One UI 9 features (Galaxy Store, Good Lock, DeX, etc.) working, excluding Knox services, Personal Data Intelligence, and on-device Offline AI.',
+            '<strong>Unified Stock & KernelSU Local OTA Architecture</strong> plus <strong>OneUI_Prep_Tool v1.2.5</strong> (WHQL 9008 driver + built-in 6-LUN EDL flasher).',
+            '<strong>Core Fixes & Features:</strong> Fixed 46s boot stall (~20s boot), Face Unlock, stock ZuiCamera restored, real RAM Plus ON/OFF, adaptive 30Hz idle drop & per-app refresh rate, Palm Swipe/Double-Tap/Lift-to-Wake, SD/OTG, and SMB3 file sharing.'
+          ]
+        }
+      },
+      {
+        scope: 'y700',
+        items: {
+          ko: [
+            '<code>SM-X840</code> 공식 모델 정합 · 순정 750니트 밝기/자동밝기 곡선 · 전용 하단 독바 RRO · 홀센서 북커버 연동.'
+          ],
+          en: [
+            '<code>SM-X840</code> model alignment · Stock 750-nit brightness & auto-brightness curve · Dedicated hotseat RRO · Native Hall-sensor folio cover.'
+          ]
+        }
+      },
+      {
+        scope: 'yoga',
+        items: {
+          ko: [
+            '<code>SM-X940</code> 공식 모델 정합 · <strong>상단 전원버튼 Goodix 측면 지문인식 완전 활성화</strong> · 순정 650니트 144Hz 밝기/자동밝기 곡선 · 내수(PRC)/글로벌(ROW) 듀얼 리전 지원.'
+          ],
+          en: [
+            '<code>SM-X940</code> model alignment · <strong>Side Power-Button Goodix Fingerprint Fully Enabled</strong> · Stock 650-nit 144Hz brightness curve · Dual PRC/ROW region support.'
+          ]
+        }
+      }
+    ]
+  }
+];
+
+
+const palette = [["#E47C83", "#140809"], ["#F2A7C9", "#14090F"], ["#7FCBB9", "#071210"], ["#F2E58E", "#131207"], ["#82AD78", "#081008"], ["#6EA6D8", "#070C12"], ["#A68BCB", "#0E0A14"]];
+const root = document.documentElement;
+const byId = id => document.getElementById(id);
+const all = selector => [...document.querySelectorAll(selector)];
+const tr = (ko,en) => root.lang === 'ko' ? ko : en;
+const save = (key,value) => { try { localStorage.setItem('oneui_changelog_'+key,value); } catch {} };
+const openState = { 'v1.16': true };
+const tabs = all('[role="tab"]');
+const versions = ['all',...RELEASES.map(r=>r.ver)];
+const devices = ['all','y700','yoga'];
+const params = new URLSearchParams(location.search);
+let current = params.get('tab') === 'pi' || location.hash.startsWith('#pi') ? 'pi' : 'changelog';
+let ver = versions.includes(params.get('ver')) ? params.get('ver') : 'all';
+let dev = devices.includes(params.get('dev')) ? params.get('dev') : 'all';
+if (ver !== 'all') openState[ver]=true;
+
+function syncUrl() {
+  const url = new URL(location.href);
+  for (const [key,value] of Object.entries({tab:current,lang:root.lang,ver,dev})) url.searchParams.set(key,value);
+  if (current !== 'pi') url.hash='';
+  history.replaceState(null,'',url);
+}
+function rove(items,active,attribute) {
+  items.forEach((item,i) => {
+    item.setAttribute(attribute,String(i===active));
+    item.tabIndex = i===active ? 0 : -1;
+  });
+}
+function navigation(items,activate) {
+  items.forEach((item,i) => {
+    item.onclick=()=>activate(i);
+    item.onkeydown=e=>{
+      const n=items.length;
+      const key={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];
+      if (key===undefined) return;
+      e.preventDefault();
+      activate(key);
+      items[key].focus();
+    };
+  });
+}
+const accentNames = [['코랄','Coral'],['핑크','Pink'],['민트','Mint'],['레몬','Lemon'],['그린','Green'],['스카이','Sky'],['라벤더','Lavender']];
+const dots = accentNames.map((_,i)=>{
+  const button=document.createElement('button');
+  button.setAttribute('role','radio');
+  button.style.cssText=`--dot:${palette[i][0]};--dot-ink:${palette[i][1]}`;
+  button.innerHTML='<span><svg aria-hidden="true"><use href="#i-check"/></svg></span>';
+  byId('accents').append(button);
+  return button;
+});
+function appearance() {
+  rove(dots,Number(root.dataset.accent),'aria-checked');
+  byId('accents').setAttribute('aria-label',tr('강조색','Accent'));
+  dots.forEach((dot,i)=>{
+    dot.title=tr(...accentNames[i]);
+    dot.setAttribute('aria-label',dot.title);
+  });
+  const theme=byId('theme');
+  theme.title=root.dataset.theme==='light' ? tr('다크 모드로 전환','Switch to dark') : tr('라이트 모드로 전환','Switch to light');
+  theme.setAttribute('aria-label',theme.title);
+}
+navigation(dots,i=>{
+  root.dataset.accent=String(i);
+  save('accent',i);
+  appearance();
+});
+byId('theme').onclick=()=>{
+  root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
+  save('theme',root.dataset.theme);
+  appearance();
+};
+function panels() {
+  const pi=current==='pi';
+  rove(tabs,Number(pi),'aria-selected');
+  byId('view-pi').hidden=!pi;
+  byId('view-changelog').hidden=pi;
+  document.title=pi ? tr('Play Integrity 가이드','Play Integrity Guide')+' · One UI 9.0' : UI[root.lang].pageTitleChangelog;
+}
+function switchTab(name) {
+  current=name;
+  panels();
+  syncUrl();
+  window.scrollTo(0,0);
+}
+navigation(tabs,i=>switchTab(i?'pi':'changelog'));
+function followHash() {
+  if (!location.hash.startsWith('#pi')) return;
+  current='pi';
+  panels();
+  const target=byId(location.hash.slice(1));
+  if (!target || !byId('view-pi').contains(target)) return;
+  const drawer=target.closest('details');
+  if (drawer) drawer.open=true;
+  target.tabIndex=-1;
+  target.focus({preventScroll:true});
+  target.scrollIntoView();
+}
+window.addEventListener('hashchange',followHash);
+byId('view-pi').addEventListener('click',e=>{
+  const link=e.target.closest('a');
+  if (link && link.hash===location.hash) { e.preventDefault(); followHash(); }
+});
+function setOpen(button,next) {
+  openState[button.dataset.ver]=next;
+  button.setAttribute('aria-expanded',String(next));
+  byId(button.getAttribute('aria-controls')).hidden=!next;
+}
+function bulkLabel() {
+  const ui=UI[root.lang];
+  const collapse=all('.disclose').every(b=>openState[b.dataset.ver]);
+  byId('bulk').dataset.action=collapse?'collapse':'expand';
+  byId('bulk').querySelector('span').textContent=collapse?ui.collapseAll:ui.expandAll;
+}
+byId('bulk').onclick=()=>{
+  const next=byId('bulk').dataset.action==='expand';
+  all('.disclose').forEach(b=>setOpen(b,next));
+  bulkLabel();
+};
+byId('cards-root').onclick=e=>{
+  if (e.target.closest('[data-open-tab]')) {
+    switchTab('pi');
+    tabs[1].focus();
+    return;
+  }
+  const b=e.target.closest('.disclose');
+  if (!b) return;
+  setOpen(b,!openState[b.dataset.ver]);
+  bulkLabel();
+};
+function cards() {
+  const lang=root.lang, t=UI[lang];
+  byId('cards-root').innerHTML=RELEASES.filter(r=>ver==='all'||ver===r.ver).map(r=>{
+    const id='body-'+r.ver.slice(1).replace('.','-');
+    const sections=r.sections.filter(s=>dev==='all'||['common','tool',dev].includes(s.scope)).map(s=>{
+      const [badge,title]=t.secBadge[s.scope];
+      const rows=s.items[lang].map(item=>`<li>${item}</li>`).join('');
+      return `<section class="block" data-scope="${s.scope}">
+        <h3 class="cap"><span class="badge">${badge}</span> ${title} ${s.labelSuffix||''}</h3>
+        <ul>${rows}</ul></section>`;
+    }).join('');
+    const expanded=!!openState[r.ver];
+    return `<article class="panel card">
+      <h2><button class="disclose" data-ver="${r.ver}" aria-expanded="${expanded}" aria-controls="${id}">
+        <span class="meta"><span class="version">${r.title[lang]}</span>
+        ${r.latest?'<span class="badge">'+t.latest+'</span>':''}
+        ${r.tool?'<span class="tool-tag">'+r.tool+'</span>':''}
+        <span class="date">${r.date}</span><svg class="chev" aria-hidden="true"><use href="#i-chevron"/></svg></span>
+        <span class="description">${r.summary[lang]}</span>
+      </button></h2>
+      <div class="body" id="${id}" ${expanded?'':'hidden'}>${sections}
+      ${r.note?'<div class="note">'+r.note[lang]+'</div>':''}</div></article>`;
+  }).join('');
+  bulkLabel();
+}
+function render() {
+  const t=UI[root.lang];
+  byId('ver').replaceChildren(...versions.map(v=>new Option(v==='all'?t.allVer:v,v)));
+  byId('dev').replaceChildren(...devices.map((d,i)=>new Option([t.allDev,'Y700 4Gen','YogaPad Pro'][i],d)));
+  byId('ver').value=ver;
+  byId('dev').value=dev;
+  byId('info-card').innerHTML=`<h2>${t.infoTitle}</h2><ul>${t.infoItems.map(s=>'<li>'+s+'</li>').join('')}</ul>`;
+  all('.langs button').forEach(b=>b.setAttribute('aria-pressed',String(b.lang===root.lang)));
+  all('[role=status]').forEach(s=>s.textContent='');
+  appearance();
+  cards();
+  panels();
+}
+byId('ver').onchange=e=>{
+  ver=e.target.value;
+  if (ver!=='all') openState[ver]=true;
+  cards();
+  syncUrl();
+};
+byId('dev').onchange=e=>{
+  dev=e.target.value;
+  cards();
+  syncUrl();
+};
+all('.langs button').forEach(button=>button.onclick=()=>{
+  root.lang=button.lang;
+  save('lang',root.lang);
+  render();
+  syncUrl();
+});
+all('[data-copy]').forEach(button=>button.onclick=async()=>{
+  const status=button.previousElementSibling;
+  const code=byId(button.dataset.copy);
+  status.textContent='';
+  try {
+    await navigator.clipboard.writeText(code.textContent);
+    status.textContent=tr('복사했습니다.','Copied.');
+  } catch {
+    const selection=window.getSelection();
+    selection.selectAllChildren(code);
+    status.textContent=tr('선택한 내용을 직접 복사하세요.','Copy the selected text manually.');
+  }
+});
+let restorePrint=[];
+window.addEventListener('beforeprint',()=>{
+  restorePrint=all('details:not([open]),.body[hidden]');
+  restorePrint.forEach(el=>el.matches('details')?el.open=true:el.hidden=false);
+});
+window.addEventListener('afterprint',()=>{
+  restorePrint.forEach(el=>el.matches('details')?el.open=false:el.hidden=true);
+});
+render();
+followHash();
+</script>
+</body>
+</html>
+

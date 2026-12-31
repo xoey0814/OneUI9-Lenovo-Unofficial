@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "ota_api": 2,
+  "feed_url": "https://raw.githubusercontent.com/xoey0814/OneUI9-Lenovo-Unofficial/main/ota.json",
+  "changelog_url": "https://xoey0814.github.io/OneUI9-Lenovo-Unofficial/",
+  "drive_url": "https://drive.google.com/drive/folders/1zyFcEOGjY809jiJNNn7dxk-vl88CNZ9m",
+  "prep_tool": {
+    "latest_version": "1.3.8",
+    "release_date": "2026-12-30",
+    "filename": "OneUI_Prep_Tool_1.3.8.exe",
+    "url": "https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.16/OneUI_Prep_Tool_1.3.8.exe",
+    "sha256": "0837d1e96c162c517b107251ae6f051ee7dbd38488bd518eea2be77bd0f03bdd",
+    "size": 54389783,
+    "drive_url": "https://drive.google.com/drive/folders/1zyFcEOGjY809jiJNNn7dxk-vl88CNZ9m",
+    "notes_ko": "TB322FC(Y700 4세대) EDL+TWRP RPMB 롤백 0 초기화 정식 통합 · TB520FU Fastboot/EDL 호환 · 안정화 28건 반영",
+    "notes_en": "TB322FC EDL+TWRP RPMB rollback-index 0 reset support, TB520FU Fastboot/EDL support, and 28 stability/safety hardening fixes"
+  },
+  "devices": {
+    "TB322FC": {
+      "latest_version": "Release v1.16",
+      "release_date": "2026-12-31",
+      "ota_filename": "TB322FC_OneUI9_v1.15_to_v1.16_Delta_OTA.zip",
+      "download_url": "https://drive.google.com/drive/folders/1zyFcEOGjY809jiJNNn7dxk-vl88CNZ9m",
+      "notes_ko": "• 로컬 OTA applyPayload DeadSystemException 근본 수정 — Enforcing 환경에서 다운로드·최근 항목·삼성 내 파일·외장 microSD·USB OTG 등 모든 content:// URI 경로에서 안전하게 심리스 업데이트가 진행되도록 경로 해석 및 FUSE 스테이징을 보완했습니다\n• GitHub Releases 원클릭 온라인 Delta OTA & 주기적 업데이트 알림 추가 — 브라우저를 거치지 않고 설정에서 새 버전 확인 → 이어받기·SHA-256 무결성 검증 자동 다운로드 → 원클릭 설치까지 완료할 수 있습니다 (기존 수동 로컬 OTA 100% 유지, 매일/3일/7일/끄기 Doze 친화 JobScheduler 알림, 60초 쿨다운·ETag 304·Retry-After 보호, One UI 9 중앙 카드 및 풀스크린 상세 화면 UI 전면 재설계)\n• 삼성 캘린더 공유 캘린더 오류(1044 ERROR_NO_EXIST_THUMBNAIL_FOLDER) 해결 — 부팅 시 /data/sec(0711) 및 Samsung Experience Service 소유 /data/sec/sems(0700) 디렉터리를 자동 프로비저닝해 공유 캘린더 생성·초대 링크 공유를 정상화했습니다 (Permissive 0개 · 추가 neverallow 0건 유지)\n• Qualcomm QPerformance/UxPerformance 앱 실행 부스트 복구 (안전 가드 적용) — 레노버 순정 QTI 성능 브리지 10종 + bootclasspath.pb + ssrm.jar 위험 3경로(무제한 0ms 락·임계값 800 변조) 안전 가드를 적용해 삼성 ActivityManagerPerformance의 2초 유한 앱 실행 부스트(sched_per_task_boost)를 복원했습니다 (실측 콜드 실행 중앙값 -19.8% · 평균 -28.9%, 설정 -42.1%, 락 누수/대기 전력 증가 0건)\n• 서클 투 서치 '스크롤 및 번역' 복구 — framework.jar의 OneUiSamsungIdentity 적용 범위를 com.google.android.gms.unstable 단독으로 축소해, Play Integrity 3/3 STRONG 및 Play 프로텍트 '기기가 인증됨'(클린 재인증 포함)은 그대로 유지하면서 GMS Heterodyne가 삼성 SM-X840 기준 플래그를 수신해 스크롤 번역이 정상 작동하도록 개선했습니다 (기존 버전에서 OTA 업그레이드 후 바로 안 보이면 Google 앱 강제 종료 후 재실행 또는 1회 재부팅 시 반영)\n• v1.15 → v1.16 단일 Delta OTA (51.87 MiB, 순정/KSU 공용) — /product·/vendor·/odm·services.jar·SystemUI·TouchWizHome·SmartManager_v5·knoxsdk.jar·LenovoPenKB 100% 무변조",
+      "notes_en": "• Fixed Enforcing Local OTA applyPayload DeadSystemException — Resolved content:// URI handling across Downloads, Media, Recent, Samsung My Files, microSD, and USB OTG via safe FUSE path remapping and staging\n• Added GitHub Releases One-Click Online Delta OTA & Periodic Notifications — Check, resume-download with SHA-256 verification, and install Delta OTAs directly from Settings (100% local OTA preserved; Doze-friendly JobScheduler Daily/3-day/Weekly/Off alerts; 60s cooldown, ETag 304 & Retry-After rate-limit protection; redesigned centered One UI 9 dialog & full-screen update view)\n• Fixed Samsung Calendar Shared Calendar Error (1044 ERROR_NO_EXIST_THUMBNAIL_FOLDER) — Auto-provisions /data/sec (0711) and Samsung Experience Service-owned /data/sec/sems (0700) on boot under 0-Permissive Enforcing (+0 strict neverallows)\n• Restored Guarded Qualcomm QPerformance/UxPerformance App Launch Boost — Added matching 10-file Lenovo QTI bridge, bootclasspath.pb entries, and surgical ssrm.jar guards on unbounded 0ms/threshold-800 paths, enabling Samsung's finite 2000 ms sched_per_task_boost (~20-42% faster cold app launches, 0 leaked locks, 0 idle drain)\n• Fixed Circle to Search 'Scroll and Translate' — Narrowed OneUiSamsungIdentity in framework.jar to com.google.android.gms.unstable only so GMS Heterodyne receives Samsung SM-X840 feature flags (restoring live_translate_button) while preserving Play Integrity 3/3 STRONG and Play Protect certification (after OTA upgrade, force-stop Google app or reboot once if the button does not appear immediately)\n• Single v1.15 → v1.16 Delta OTA (51.87 MiB, Stock/KSU unified) — /product, /vendor, /odm, services.jar, SystemUI, TouchWizHome, SmartManager_v5, knoxsdk.jar & LenovoPenKB 100% untouched",
+      "packages": [
+        {
+          "from_version": "Release v1.15",
+          "to_version": "Release v1.16",
+          "filename": "TB322FC_OneUI9_v1.15_to_v1.16_Delta_OTA.zip",
+          "url": "https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.16/TB322FC_OneUI9_v1.15_to_v1.16_Delta_OTA.zip",
+          "sha256": "71df9be6362e89bb0fe5fdd15d6f08054e09b20408dda918f6bd4357b386f862",
+          "size": 54387938,
+          "mode": "DELTA",
+          "region": "ALL"
+        }
+      ]
+    },
+    "TB520FU": {
+      "latest_version": "Release v1.16",
+      "release_date": "2026-12-31",
+      "ota_filename": "TB520FU_OneUI9_v1.15_to_v1.16_Unified_Delta_OTA.zip",
+      "download_url": "https://drive.google.com/drive/folders/1zyFcEOGjY809jiJNNn7dxk-vl88CNZ9m",
+      "notes_ko": "• 로컬 OTA applyPayload DeadSystemException 근본 수정 — Enforcing 환경에서 다운로드·최근 항목·삼성 내 파일·USB OTG 등 모든 content:// URI 경로에서 안전하게 심리스 업데이트가 진행되도록 경로 해석 및 FUSE 스테이징을 보완했습니다\n• GitHub Releases 원클릭 온라인 Delta OTA & 주기적 업데이트 알림 추가 — 브라우저를 거치지 않고 설정에서 새 버전 확인 → 이어받기·SHA-256 무결성 검증 자동 다운로드 → 원클릭 설치까지 완료할 수 있습니다 (기존 수동 로컬 OTA 100% 유지, 매일/3일/7일/끄기 Doze 친화 JobScheduler 알림, 60초 쿨다운·ETag 304·Retry-After 보호, One UI 9 중앙 카드 및 풀스크린 상세 화면 UI 전면 재설계)\n• 삼성 캘린더 공유 캘린더 오류(1044 ERROR_NO_EXIST_THUMBNAIL_FOLDER) 해결 — 부팅 시 /data/sec(0711) 및 Samsung Experience Service 소유 /data/sec/sems(0700) 디렉터리를 자동 프로비저닝해 공유 캘린더 생성·초대 링크 공유를 정상화했습니다 (Permissive 0개 · 추가 neverallow 0건 유지)\n• Qualcomm QPerformance/UxPerformance 앱 실행 부스트 복구 (안전 가드 적용) — 레노버 순정 QTI 성능 브리지 10종 + bootclasspath.pb + ssrm.jar 위험 3경로(무제한 0ms 락·임계값 800 변조) 안전 가드를 적용해 삼성 ActivityManagerPerformance의 2초 유한 앱 실행 부스트(sched_per_task_boost)를 복원했습니다 (락 누수/대기 전력 증가 0건)\n• 서클 투 서치 '스크롤 및 번역' 복구 — framework.jar의 OneUiSamsungIdentity 적용 범위를 com.google.android.gms.unstable 단독으로 축소해, Play Integrity 3/3 STRONG 및 Play 프로텍트 '기기가 인증됨'은 그대로 유지하면서 GMS Heterodyne가 삼성 SM-X940 기준 플래그를 수신해 스크롤 번역이 정상 작동하도록 개선했습니다 (기존 버전에서 OTA 업그레이드 후 바로 안 보이면 Google 앱 강제 종료 후 재실행 또는 1회 재부팅 시 반영)\n• PRC/ROW·순정/KSU 통합 v1.15 → v1.16 Delta OTA (52.45 MiB) — /product·/vendor·/odm·services.jar·SystemUI·TouchWizHome·SmartManager_v5·knoxsdk.jar 무변조, 2026-08 롤백 트랙(1785888000) 보존",
+      "notes_en": "• Fixed Enforcing Local OTA applyPayload DeadSystemException — Resolved content:// URI handling across Downloads, Media, Recent, Samsung My Files, and USB OTG via safe FUSE path remapping and staging\n• Added GitHub Releases One-Click Online Delta OTA & Periodic Notifications — Check, resume-download with SHA-256 verification, and install Delta OTAs directly from Settings (100% local OTA preserved; Doze-friendly JobScheduler Daily/3-day/Weekly/Off alerts; 60s cooldown, ETag 304 & Retry-After rate-limit protection; redesigned centered One UI 9 dialog & full-screen update view)\n• Fixed Samsung Calendar Shared Calendar Error (1044 ERROR_NO_EXIST_THUMBNAIL_FOLDER) — Auto-provisions /data/sec (0711) and Samsung Experience Service-owned /data/sec/sems (0700) on boot under 0-Permissive Enforcing (+0 strict neverallows)\n• Restored Guarded Qualcomm QPerformance/UxPerformance App Launch Boost — Added matching 10-file Lenovo QTI bridge, bootclasspath.pb entries, and surgical ssrm.jar guards on unbounded 0ms/threshold-800 paths, enabling Samsung's finite 2000 ms sched_per_task_boost (0 leaked locks, 0 idle drain)\n• Fixed Circle to Search 'Scroll and Translate' — Narrowed OneUiSamsungIdentity in framework.jar to com.google.android.gms.unstable only so GMS Heterodyne receives Samsung SM-X940 feature flags (restoring live_translate_button) while preserving Play Integrity 3/3 STRONG and Play Protect certification (after OTA upgrade, force-stop Google app or reboot once if the button does not appear immediately)\n• Unified PRC/ROW & Stock/KSU v1.15 → v1.16 Delta OTA (52.45 MiB) — /product, /vendor, /odm, services.jar, SystemUI, TouchWizHome, SmartManager_v5 & knoxsdk.jar untouched; Aug 2026 rollback track (1785888000) preserved",
+      "packages": [
+        {
+          "from_version": "Release v1.15",
+          "to_version": "Release v1.16",
+          "filename": "TB520FU_OneUI9_v1.15_to_v1.16_Unified_Delta_OTA.zip",
+          "url": "https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.16/TB520FU_OneUI9_v1.15_to_v1.16_Unified_Delta_OTA.zip",
+          "sha256": "b1d60f9b4ca6a02e345f72a680fff417d9e801cf9cd852df9e89927525389bc4",
+          "size": 55002674,
+          "mode": "DELTA",
+          "region": "ALL"
+        }
+      ]
+    }
+  }
+}
