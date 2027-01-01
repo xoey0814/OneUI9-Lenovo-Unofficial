@@ -13,7 +13,29 @@
 ## 한국어 패치내역 (버전을 클릭해 펼치기)
 
 <details open>
-<summary><strong>Release v1.17 (2027-01-01 · 최신 · Prep Tool v1.3.9)</strong> — 블루투스 SW SSC 48kHz/24-bit 해금 &amp; AAC/LDAC 오프로드·듀얼오디오 수정 · 삼성 게임부스터 성능/균형/배터리절약 ↔ 레노버 성능 HAL 양 기종 연동 · 갤럭시 아바타 카메라 &amp; 화면녹화 셀카 PIP · 전수 감사 100+ 안정화 · Prep Tool v1.3.9</summary>
+<summary><strong>Release v1.18 (2027-01-01 · 최신 · 필수 핫픽스)</strong> — 온라인 OTA 코드 9(FUSE-BPF SELinux) 영구 수정 · v1.16/v1.17 공용 로컬 델타 OTA · KernelSU-Next v3.5.0(33808) 풀펌웨어 내장 &amp; 기존 루팅 유저 선택 업그레이드 OTA</summary>
+
+#### 양 기기 공통
+- **온라인 OTA '페이로드 읽기/전송 오류 (코드 9)' 영구 해결 (`system_ext_sepolicy.cil`):**
+  - `v1.16`·`v1.17`에서 온라인 OTA 다운로드 완료 직후 `ErrorCode::kDownloadTransferError (9)`로 실패하던 원인을 실기 캡처로 규명했습니다. Android 17 FUSE-BPF 패스스루 환경에서 설정 앱 캐시(`Android/data/com.android.settings/cache/ota_downloads`)의 하부 `dm-71` 파일(`media_rw_data_file`) 읽기가 `update_engine` Enforcing 정책에 차단되던 문제였습니다.
+  - 최소 권한 `(allow update_engine media_rw_data_file (file (read getattr)))`만 추가해 `Permissive 0` · `strict neverallow +0` (`TB322FC 36==36` · `TB520FU 109==109`)을 유지하면서 양 기종 `ota_downloads/` 실경로 E2E(`0% → 100% ErrorCode::kSuccess`, `media_rw_data_file` AVC **0건**)를 완료했습니다.
+- **[v1.16 · v1.17 사용자 필독] 이번 `v1.18`에 한해 로컬 OTA로 1회 업데이트하세요:**
+  - 구버전(`v1.16`·`v1.17`) 기기는 정책 업데이트 전이므로 이번 `v1.18`만 **수동 로컬 OTA(설정 → 소프트웨어 업데이트 → 로컬 업데이트 파일 선택)**로 1회 설치해야 합니다. `v1.18` 적용 완료 후 다음 버전(`v1.19+`)부터는 원클릭 온라인 OTA가 정상 동작합니다.
+  - `v1.16 → v1.18` 통합 델타에는 `v1.17`의 모든 개선(BT SW SSC/오프로드/듀얼오디오, 삼성 게임부스터↔레노버 HAL 연동, 아바타 카메라, 화면 녹화 셀카 PIP, 전수 감사 100+)이 함께 포함됩니다.
+- **KernelSU-Next `v3.5.0 (33808)` 공식 지원 (신규 풀펌웨어 기본 내장 · 기존 루팅 유저 선택 업그레이드):**
+  - 신규 EDL 설치용 `v1.18` 풀펌웨어는 Method A AVB 서명 `KernelSU-Next v3.5.0`을 기본 내장합니다(`OneUI_Prep_Tool v1.3.9` 그대로 사용 가능).
+  - 기존 루팅 사용자는 **현재 `v3.4.2`를 그대로 유지**해도 되고, `v3.5.0`으로 업그레이드하려면 **`v1.18` 로컬 OTA 완료 후 아래 전용 KSU v3.5.0 업그레이드 OTA (~2.3 MiB, 이번 한정 GitHub 직접 다운로드)를 1회 추가 로컬 플래싱**하세요.
+  - **⚠️ `v3.5.0` 업그레이드 직후 필수 절차 (`UAPI 5 → 7` 변경):** 재부팅 직후 UAPI 변경으로 모듈이 잠시 보류됩니다. **구버전 스푸핑 매니저 삭제 → 공식 `KernelSU Next v3.5.0` 매니저 APK 설치 및 1회 실행(`/data/adb/ksud` 자동 갱신) → 1회 재부팅**하면 기존 모듈과 `Play Integrity 3/3 STRONG`이 그대로 복원됩니다. *(※ 매니저 앱 내 `Direct Install` 절대 금지 — `Verified Boot Green` 손상)*
+
+> **v1.18 · 순정/KSU 공용 로컬 Delta OTA 4종 &amp; 루팅 전용 KSU v3.5.0 업그레이드 OTA 2종 (GitHub Release v1.18 직접 다운로드)**  
+> **TB322FC (Y700 4세대):** [v1.16→v1.18 (167.19 MiB)](https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.18/TB322FC_OneUI9_v1.16_to_v1.18_Delta_OTA.zip) · [v1.17→v1.18 (0.24 MiB)](https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.18/TB322FC_OneUI9_v1.17_to_v1.18_Delta_OTA.zip) · [KSU v3.5.0 업그레이드 (2.29 MiB · 루팅전용)](https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.18/TB322FC_OneUI9_v1.18_KSU_v3.5.0_Upgrade_OTA.zip)<br>
+> **TB520FU (YogaPad Pro 12.7):** [v1.16→v1.18 (164.21 MiB)](https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.18/TB520FU_OneUI9_v1.16_to_v1.18_Unified_Delta_OTA.zip) · [v1.17→v1.18 (0.16 MiB)](https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.18/TB520FU_OneUI9_v1.17_to_v1.18_Unified_Delta_OTA.zip) · [KSU v3.5.0 업그레이드 (2.30 MiB · 루팅전용)](https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.18/TB520FU_OneUI9_v1.18_KSU_v3.5.0_Upgrade_OTA.zip)<br>
+> `/vendor` · `/odm` · `vendor_boot` · `dtbo` · `vbmeta.img` · `persist` 및 `TB322FC` `/product` 100% 무변조, `TB520FU` `2026-08` 롤백 트랙(`1785888000`) · 양 기종 `Enforcing (permissive_types==['ksu'])` · `Play Integrity 3/3 STRONG` · `Widevine L1` 실기 검증 완료.
+
+</details>
+
+<details>
+<summary><strong>Release v1.17 (2027-01-01 · Prep Tool v1.3.9)</strong> — 블루투스 SW SSC 48kHz/24-bit 해금 &amp; AAC/LDAC 오프로드·듀얼오디오 수정 · 삼성 게임부스터 성능/균형/배터리절약 ↔ 레노버 성능 HAL 양 기종 연동 · 갤럭시 아바타 카메라 &amp; 화면녹화 셀카 PIP · 전수 감사 100+ 안정화 · Prep Tool v1.3.9</summary>
 
 #### 양 기기 공통
 - **블루투스 오디오 R4 전면 개선 (`oneui_Bluetooth_v13.apk` · `oneui_libbluetooth_jni_v14.so`):**
@@ -424,12 +446,34 @@
 ## English Changelog (Click to Expand)
 
 <details>
-<summary><strong>🌐 View Full English Changelog (v1.0 ~ v1.17)</strong></summary>
+<summary><strong>🌐 View Full English Changelog (v1.0 ~ v1.18)</strong></summary>
 
 <br>
 
 <details open>
-<summary><strong>Release v1.17 (2027-01-01 · Latest · Prep Tool v1.3.9)</strong> — Bluetooth SW SSC 48kHz/24-bit &amp; Enforcing Offload/Dual Audio Fix · Samsung Game Booster Perf/Balanced/Battery Saver ↔ Lenovo HAL (Both Boards) · Galaxy Avatar Camera &amp; Screen Recorder Selfie PIP · 100+ Full-Audit Fixes · Prep Tool v1.3.9</summary>
+<summary><strong>Release v1.18 (2027-01-01 · Latest · Critical Hotfix)</strong> — Permanent Online OTA Error Code 9 (FUSE-BPF SELinux) Fix · Unified v1.16/v1.17→v1.18 Local Delta OTAs · KernelSU-Next v3.5.0 (33808) Full Firmware &amp; Optional Root Upgrade OTA</summary>
+
+#### Both devices
+- **Permanent Fix for Online OTA 'Payload Read/Transfer Error (Code 9)' (`system_ext_sepolicy.cil`):**
+  - Root-caused the `v1.16`/`v1.17` Online OTA `ErrorCode::kDownloadTransferError (9)` failure on live hardware: under Android 17 FUSE-BPF passthrough, `update_engine` was denied backing-file reads on `Android/data/com.android.settings/cache/ota_downloads` (`dm-71`, `media_rw_data_file`).
+  - Added minimal `(allow update_engine media_rw_data_file (file (read getattr)))` (`0` permissive domains, `+0` strict neverallows: `TB322FC 36==36` / `TB520FU 109==109`) and live E2E-verified real `ota_downloads/` payload handoff on both tablets (`0% → 100% ErrorCode::kSuccess`, `0` `media_rw_data_file` AVCs).
+- **[Required Once for v1.16 / v1.17] Apply `v1.18` Once via Local OTA:**
+  - Because older `v1.16`/`v1.17` policies reject the online cache path with Code 9, install `v1.18` once via **Local OTA (Settings → Software update → Choose local update file)**. Starting from `v1.19+`, one-click Online OTA will work normally.
+  - The `v1.16 → v1.18` unified Delta includes all `v1.17` improvements (BT SW SSC/Offload/Dual Audio, Samsung Game Booster↔Lenovo HAL, Galaxy Avatar Camera, Selfie PIP, and 100+ audit fixes).
+- **KernelSU-Next `v3.5.0 (33808)` Support (Bundled in Full Firmware · Optional Upgrade OTA for Existing Root Users):**
+  - Fresh EDL `v1.18` full firmware bundles Method A AVB-signed `KernelSU-Next v3.5.0` (no changes required in `OneUI_Prep_Tool v1.3.9`).
+  - Existing root users can either **stay on `v3.4.2`** or flash the optional **~2.3 MiB `v1.18 KSU v3.5.0 Upgrade OTA`** (direct GitHub Release v1.18 links below) once after updating to `v1.18`.
+  - **⚠️ Required Step After Upgrading to `v3.5.0` (`UAPI 5 → 7`):** Right after rebooting into `v3.5.0`, modules pause safely due to the KernelSU UAPI bump (`5→7`). **Uninstall the old spoofed v3.4.2 Manager → install &amp; open the official `KernelSU Next v3.5.0` Manager APK once (auto-updates `/data/adb/ksud`) → reboot once more** to reactivate all modules and `Play Integrity 3/3 STRONG`. *(NEVER use in-app `Direct Install` — it breaks `Verified Boot Green`!)*
+
+> **v1.18 · Unified Stock/KSU Local Delta OTAs ×4 &amp; Optional Root-Only KSU v3.5.0 Upgrade OTAs ×2 (Direct GitHub Release v1.18 Links)**  
+> **TB322FC (Y700 4Gen):** [v1.16→v1.18 (167.19 MiB)](https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.18/TB322FC_OneUI9_v1.16_to_v1.18_Delta_OTA.zip) · [v1.17→v1.18 (0.24 MiB)](https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.18/TB322FC_OneUI9_v1.17_to_v1.18_Delta_OTA.zip) · [KSU v3.5.0 Upgrade (2.29 MiB · Root Only)](https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.18/TB322FC_OneUI9_v1.18_KSU_v3.5.0_Upgrade_OTA.zip)<br>
+> **TB520FU (YogaPad Pro 12.7):** [v1.16→v1.18 (164.21 MiB)](https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.18/TB520FU_OneUI9_v1.16_to_v1.18_Unified_Delta_OTA.zip) · [v1.17→v1.18 (0.16 MiB)](https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.18/TB520FU_OneUI9_v1.17_to_v1.18_Unified_Delta_OTA.zip) · [KSU v3.5.0 Upgrade (2.30 MiB · Root Only)](https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.18/TB520FU_OneUI9_v1.18_KSU_v3.5.0_Upgrade_OTA.zip)<br>
+> `/vendor` · `/odm` · `vendor_boot` · `dtbo` · `vbmeta.img` · `persist` (and `TB322FC` `/product`) remain 100% untouched. `TB520FU` preserves the `2026-08` rollback track (`1785888000`); both devices are live-verified on `0-Permissive Enforcing`, `Play Integrity 3/3 STRONG`, and `Widevine L1`.
+
+</details>
+
+<details>
+<summary><strong>Release v1.17 (2027-01-01 · Prep Tool v1.3.9)</strong> — Bluetooth SW SSC 48kHz/24-bit &amp; Enforcing Offload/Dual Audio Fix · Samsung Game Booster Perf/Balanced/Battery Saver ↔ Lenovo HAL (Both Boards) · Galaxy Avatar Camera &amp; Screen Recorder Selfie PIP · 100+ Full-Audit Fixes · Prep Tool v1.3.9</summary>
 
 #### Both devices
 - **Bluetooth Audio R4 Overhaul (`oneui_Bluetooth_v13.apk` · `oneui_libbluetooth_jni_v14.so`):**

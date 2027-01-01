@@ -475,6 +475,9 @@ footer a { display:inline-block; max-width:100% }
   .tabs svg { width:1.1em; height:1.1em }
 }
 
+
+code{overflow-wrap:anywhere;word-break:break-word;}
+.card,.card-body,.card-head{min-width:0;}
 </style>
 </head>
 <body>
@@ -1091,7 +1094,7 @@ adb -s $serial logcat -d -v threadtime -t 1500 | Select-String 'OneUiKeyAttestat
 <script>
 const UI = {
   ko: {
-    pageTitleChangelog: 'One UI 9.0 Lenovo 포팅 패치내역 (v1.0 ~ v1.17)',
+    pageTitleChangelog: 'One UI 9.0 Lenovo 포팅 패치내역 (v1.0 ~ v1.18)',
     lblVer: '버전',
     lblDev: '기기',
     allVer: '전체 보기',
@@ -1113,7 +1116,7 @@ const UI = {
     ]
   },
   en: {
-    pageTitleChangelog: 'One UI 9.0 Lenovo Port Changelog (v1.0 ~ v1.17)',
+    pageTitleChangelog: 'One UI 9.0 Lenovo Port Changelog (v1.0 ~ v1.18)',
     lblVer: 'Ver',
     lblDev: 'Device',
     allVer: 'All',
@@ -1138,8 +1141,44 @@ const UI = {
 
 const RELEASES = [
   {
-    "ver": "v1.17",
+    "ver": "v1.18",
     "latest": true,
+    "date": "2027-01-01",
+    "title": {
+      "ko": "Release v1.18",
+      "en": "Release v1.18"
+    },
+    "summary": {
+      "ko": "[필수 핫픽스] 온라인 OTA 코드 9(FUSE-BPF SELinux) 영구 수정 · v1.16/v1.17 공용 로컬 델타 OTA · KernelSU-Next v3.5.0(33808) 풀펌웨어 내장 & 기존 루팅 유저용 ~2.3 MiB 선택 업그레이드 OTA",
+      "en": "[Critical Hotfix] Permanent Online OTA Error Code 9 (FUSE-BPF SELinux) Fix · Unified v1.16/v1.17→v1.18 Local Delta OTAs · KernelSU-Next v3.5.0 (33808) in Full Firmware & Optional ~2.3 MiB Upgrade OTA"
+    },
+    "sections": [
+      {
+        "scope": "common",
+        "items": {
+          "ko": [
+            "<strong>온라인 OTA '페이로드 읽기/전송 오류 (코드 9)' 영구 해결 (<code>system_ext_sepolicy.cil</code>):</strong> <code>v1.16</code>/<code>v1.17</code>에서 온라인 OTA 다운로드 완료 직후 <code>ErrorCode::kDownloadTransferError (9)</code>로 실패하던 원인을 실기 캡처로 규명했습니다. Android 17 FUSE-BPF 패스스루 환경에서 설정 앱 캐시(<code>Android/data/com.android.settings/cache/ota_downloads</code>)의 하부 <code>dm-71</code> 파일(<code>media_rw_data_file</code>) 읽기가 <code>update_engine</code> Enforcing 정책에 차단되던 문제로, 최소 권한 <code>(allow update_engine media_rw_data_file (file (read getattr)))</code>를 추가해 양 기종 <code>ota_downloads/</code> 실경로 E2E(0%→100% · AVC 0 · <code>Permissive 0</code> · <code>neverallow +0</code>)를 완료했습니다.",
+            "<strong>[v1.16 · v1.17 사용자 필수 안내] 이번 <code>v1.18</code>은 1회 로컬 OTA로 설치하세요:</strong> 구버전(<code>v1.16</code>/<code>v1.17</code>) 정책에서는 온라인 OTA 버튼이 코드 9로 실패하므로 <code>v1.18</code>에 한해 <strong>수동 로컬 OTA(설정 → 소프트웨어 업데이트 → 로컬 업데이트 파일 선택)</strong>로 1회 업데이트합니다. <code>v1.18</code> 적용 후 다음 버전(<code>v1.19+</code>)부터는 원클릭 온라인 OTA가 정상 동작합니다. (<code>v1.16→v1.18</code> 델타에는 <code>v1.17</code>의 BT SW SSC·게임부스터 HAL 연동·아바타 카메라·셀카 PIP 등 모든 개선이 통합 포함되어 있습니다.)",
+            "<strong>KernelSU-Next <code>v3.5.0 (33808)</code> 공식 지원 (신규 풀펌웨어 기본 내장 · 기존 루팅 유저 선택 업그레이드):</strong> 신규 EDL 설치용 <code>v1.18</code> 풀펌웨어는 Method A AVB 서명 <code>KernelSU-Next v3.5.0</code>을 기본 내장하며(<code>OneUI_Prep_Tool v1.3.9</code> 수정 불필요), 기존 루팅 사용자는 <strong>현재 <code>v3.4.2</code>를 그대로 유지</strong>하거나 <strong><code>v1.18</code> 로컬 업데이트 완료 후 전용 업그레이드 OTA(<code>~2.3 MiB</code>, 아래 GitHub Release v1.18 직접 링크)를 1회 추가 플래싱</strong>해 <code>v3.5.0</code>으로 업그레이드할 수 있습니다.",
+            "<strong>⚠️ 루팅 유저 <code>v3.5.0</code> 업그레이드 시 필수 절차 (<code>UAPI 5 → 7</code> 변경):</strong> <code>v3.5.0</code> 업그레이드 OTA 플래싱·재부팅 직후에는 UAPI 변경(<code>5→7</code>)으로 모듈이 잠시 비활성화됩니다. <strong>구버전 스푸핑 매니저 앱 삭제 → 공식 <code>KernelSU Next v3.5.0</code> 매니저 APK 설치 및 1회 실행(<code>/data/adb/ksud</code> 자동 갱신) → 1회 재부팅</strong>하면 기존 모든 모듈과 <code>Play Integrity 3/3 STRONG</code>이 100% 복원됩니다. <em>(※ 매니저 앱 내 <code>직접 설치(Direct Install)</code>는 <code>Verified Boot Green</code>을 손상시키므로 절대 사용하지 마세요!)</em>"
+          ],
+          "en": [
+            "<strong>Permanent Fix for Online OTA 'Payload Read/Transfer Error (Code 9)' (<code>system_ext_sepolicy.cil</code>):</strong> Root-caused the <code>v1.16</code>/<code>v1.17</code> Online OTA <code>kDownloadTransferError (9)</code> failure on live hardware. Under Android 17 FUSE-BPF passthrough, <code>update_engine</code> was denied backing-file reads on <code>Android/data/com.android.settings/cache/ota_downloads</code> (<code>dm-71</code>, <code>media_rw_data_file</code>). Added minimal <code>(allow update_engine media_rw_data_file (file (read getattr)))</code> (<code>0</code> permissive domains, <code>+0</code> strict neverallows) and live E2E-verified real <code>ota_downloads/</code> payload handoff on both tablets (0%→100%, 0 AVC).",
+            "<strong>[Required Once for v1.16 / v1.17] Install <code>v1.18</code> Once via Local OTA:</strong> Because older <code>v1.16</code>/<code>v1.17</code> policies reject the online cache path with Code 9, install <code>v1.18</code> once via <strong>Local OTA (Settings → Software update → Choose local update file)</strong>. Starting with <code>v1.19+</code>, one-click Online OTA will work seamlessly. (The <code>v1.16→v1.18</code> unified Delta includes every <code>v1.17</code> improvement: BT SW SSC/Offload/Dual Audio, Samsung Game Booster↔Lenovo HAL, Galaxy Avatar Camera, Selfie PIP, and 100+ audit fixes.)",
+            "<strong>KernelSU-Next <code>v3.5.0 (33808)</code> Support (Bundled in Full Firmware · Optional Upgrade OTA for Existing Root Users):</strong> Fresh EDL <code>v1.18</code> full firmware bundles Method A AVB-signed <code>KernelSU-Next v3.5.0</code> (zero changes needed in <code>OneUI_Prep_Tool v1.3.9</code>). Existing root users can either <strong>stay on <code>v3.4.2</code></strong> or flash the optional <strong><code>~2.3 MiB</code> <code>v1.18 KSU v3.5.0 Upgrade OTA</code></strong> (direct GitHub Release v1.18 links below) once after updating to <code>v1.18</code>.",
+            "<strong>⚠️ Required Step After Upgrading to <code>v3.5.0</code> (<code>UAPI 5 → 7</code>):</strong> Right after flashing the <code>v3.5.0</code> Upgrade OTA and rebooting, modules pause safely due to the KernelSU UAPI bump (<code>5→7</code>). <strong>Uninstall the old spoofed v3.4.2 Manager → install &amp; open the official <code>KernelSU Next v3.5.0</code> Manager APK once (auto-updates <code>/data/adb/ksud</code>) → reboot once more</strong> to restore all modules and <code>Play Integrity 3/3 STRONG</code>. <em>(NEVER use in-app <code>Direct Install</code> — it breaks <code>Verified Boot Green</code>!)</em>"
+          ]
+        }
+      }
+    ],
+    "note": {
+      "ko": "<strong>v1.18 로컬 Delta OTA 4종 (순정·KSU 공용) &amp; 이번 한정 루팅 유저용 KSU v3.5.0 업그레이드 OTA 2종 (GitHub Release v1.18 직접 다운로드)</strong><div class=\"sizes\"><a href=\"https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.18/TB322FC_OneUI9_v1.16_to_v1.18_Delta_OTA.zip\" target=\"_blank\" rel=\"noopener\">TB322FC v1.16→v1.18 (167.19 MiB)</a><a href=\"https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.18/TB322FC_OneUI9_v1.17_to_v1.18_Delta_OTA.zip\" target=\"_blank\" rel=\"noopener\">TB322FC v1.17→v1.18 (0.24 MiB)</a><a href=\"https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.18/TB322FC_OneUI9_v1.18_KSU_v3.5.0_Upgrade_OTA.zip\" target=\"_blank\" rel=\"noopener\">TB322FC KSU v3.5.0 (2.29 MiB · 루팅전용)</a><a href=\"https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.18/TB520FU_OneUI9_v1.16_to_v1.18_Unified_Delta_OTA.zip\" target=\"_blank\" rel=\"noopener\">TB520FU v1.16→v1.18 (164.21 MiB)</a><a href=\"https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.18/TB520FU_OneUI9_v1.17_to_v1.18_Unified_Delta_OTA.zip\" target=\"_blank\" rel=\"noopener\">TB520FU v1.17→v1.18 (0.16 MiB)</a><a href=\"https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.18/TB520FU_OneUI9_v1.18_KSU_v3.5.0_Upgrade_OTA.zip\" target=\"_blank\" rel=\"noopener\">TB520FU KSU v3.5.0 (2.30 MiB · 루팅전용)</a></div>/vendor · /odm · vendor_boot · dtbo · vbmeta.img · persist (및 TB322FC /product) 100% 무변조 · TB520FU 2026-08 롤백 트랙(1785888000) · 양 기종 Enforcing(permissive_types==['ksu']) · Play Integrity 3/3 STRONG · Widevine L1 실기 검증 완료.",
+      "en": "<strong>v1.18 Unified Local Delta OTAs ×4 (Stock &amp; KSU) &amp; Optional One-Time KSU v3.5.0 Upgrade OTAs ×2 (Direct GitHub Release v1.18 Links)</strong><div class=\"sizes\"><a href=\"https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.18/TB322FC_OneUI9_v1.16_to_v1.18_Delta_OTA.zip\" target=\"_blank\" rel=\"noopener\">TB322FC v1.16→v1.18 (167.19 MiB)</a><a href=\"https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.18/TB322FC_OneUI9_v1.17_to_v1.18_Delta_OTA.zip\" target=\"_blank\" rel=\"noopener\">TB322FC v1.17→v1.18 (0.24 MiB)</a><a href=\"https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.18/TB322FC_OneUI9_v1.18_KSU_v3.5.0_Upgrade_OTA.zip\" target=\"_blank\" rel=\"noopener\">TB322FC KSU v3.5.0 (2.29 MiB · Root Only)</a><a href=\"https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.18/TB520FU_OneUI9_v1.16_to_v1.18_Unified_Delta_OTA.zip\" target=\"_blank\" rel=\"noopener\">TB520FU v1.16→v1.18 (164.21 MiB)</a><a href=\"https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.18/TB520FU_OneUI9_v1.17_to_v1.18_Unified_Delta_OTA.zip\" target=\"_blank\" rel=\"noopener\">TB520FU v1.17→v1.18 (0.16 MiB)</a><a href=\"https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.18/TB520FU_OneUI9_v1.18_KSU_v3.5.0_Upgrade_OTA.zip\" target=\"_blank\" rel=\"noopener\">TB520FU KSU v3.5.0 (2.30 MiB · Root Only)</a></div>/vendor · /odm · vendor_boot · dtbo · vbmeta.img · persist (and TB322FC /product) 100% untouched; TB520FU preserves Aug 2026 rollback track (1785888000); live-verified 0-Permissive Enforcing, Play Integrity 3/3 STRONG &amp; Widevine L1."
+    }
+  },
+  {
+    "ver": "v1.17",
+    "latest": false,
     "tool": "Prep Tool v1.3.9",
     "date": "2027-01-01",
     "title": {
@@ -2087,7 +2126,7 @@ const byId = id => document.getElementById(id);
 const all = selector => [...document.querySelectorAll(selector)];
 const tr = (ko,en) => root.lang === 'ko' ? ko : en;
 const save = (key,value) => { try { localStorage.setItem('oneui_changelog_'+key,value); } catch {} };
-const openState = { 'v1.17': true };
+const openState = { 'v1.18': true };
 const tabs = all('[role="tab"]');
 const versions = ['all',...RELEASES.map(r=>r.ver)];
 const devices = ['all','y700','yoga'];
