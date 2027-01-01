@@ -440,36 +440,37 @@ footer a { display:inline-block; max-width:100% }
 }
 
 .btn-chip { display:inline-block; padding:1px 7px; border-radius:7px; background:var(--tile);
-  border:1px solid var(--line); color:var(--text); font:600 .86em/1.45 var(--font-text); vertical-align:baseline }
+  border:1px solid var(--line); color:var(--text); font:600 .85em/1.4 var(--font-text); vertical-align:baseline }
 .route-grid { margin-top:16px }
-.route-card { display:grid; grid-template-columns:30px 1fr auto; align-items:center; gap:12px;
-  padding:14px 16px; border-radius:17px; background:var(--card); border:1px solid var(--line);
+.route-card { display:grid; grid-template-columns:28px 1fr auto; align-items:center; gap:12px;
+  padding:13px 15px; border-radius:16px; background:var(--card); border:1px solid var(--line);
   border-top-color:var(--rim-top); box-shadow:0 4px 12px #10172808;
-  color:var(--text); text-decoration:none; transition:border-color 200ms var(--ease), background-color 200ms var(--ease) }
-.route-card .badge { padding:4px 0; width:30px; text-align:center }
-.route-card strong { display:block; font-size:.95rem; line-height:1.35; color:var(--text) }
-.route-card small { display:block; color:var(--muted); font-size:.82rem; font-weight:400; margin-top:2px; line-height:1.4 }
-.route-card svg { color:var(--accent); width:18px; height:18px; transform:rotate(-90deg) }
+  color:var(--text); text-decoration:none; transition:border-color 180ms var(--ease) }
+.route-card .badge { padding:3px 0; width:28px; text-align:center }
+.route-card strong { display:block; font-size:.93rem; line-height:1.35; color:var(--text) }
+.route-card small { display:block; color:var(--muted); font-size:.81rem; font-weight:400; margin-top:2px; line-height:1.38 }
+.route-card svg { color:var(--accent); width:17px; height:17px; transform:rotate(-90deg) }
 .note li strong,.note p strong,.note span strong { display:inline; font-size:inherit; margin:0 }
 .note ul { margin-top:6px }
-.note li+li { margin-top:5px }
+.note li+li { margin-top:4px }
 .warn-note { border-inline-start-color:var(--warn) }
 .danger-note { border-inline-start-color:var(--danger) }
 .ok-note { border-inline-start-color:var(--ok) }
-.verdict-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:12px }
-.verdict { padding:12px 14px; border-radius:14px; background:var(--tile); font-size:.88rem; color:var(--soft) }
-.verdict b { display:inline-block; margin-bottom:4px; font-size:.85rem }
+.verdicts { display:flex; flex-wrap:wrap; gap:6px 8px; margin-top:10px }
+.v-pill { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:10px;
+  background:var(--tile); font-size:.82rem; color:var(--soft) }
+.v-pill b { font-size:.8rem }
 .v-ok { color:var(--ok) } .v-warn { color:var(--warn) } .v-danger { color:var(--danger) } .v-info { color:var(--info) }
-.subsec { padding:18px 0 }
+.subsec { padding:16px 0 }
 .subsec+.subsec { border-top:1px solid var(--line) }
-.subsec h3 { margin-bottom:10px }
+.subsec h3 { margin-bottom:8px }
 .guide-links { margin-top:12px; gap:8px 18px; font-size:.88rem; font-weight:600 }
+.lead { color:var(--muted); margin-bottom:14px; font-size:.9rem }
 @media(hover:hover) and (pointer:fine) {
-  .route-card:hover { border-color:var(--accent-border); background:var(--tile) }
+  .route-card:hover { border-color:var(--accent-border) }
 }
 @media(max-width:680px) {
-  .verdict-grid { grid-template-columns:minmax(0,1fr) }
-  .route-card { padding:12px; gap:10px }
+  .route-card { padding:11px 12px; gap:10px }
   .tabs button { font-size:.8rem; gap:4px; padding:8px 4px }
   .tabs svg { width:1.1em; height:1.1em }
 }
@@ -558,13 +559,13 @@ footer a { display:inline-block; max-width:100% }
   <section class="hero" id="guide-start">
     <div class="hero-line">
       <div>
-        <div class="eyebrow">ONE UI 9.0 &nbsp; / &nbsp; PREP TOOL v1.3.9</div>
+        <div class="eyebrow">ONE UI 9.0 &nbsp; / &nbsp; <span data-latest-tool>PREP TOOL</span></div>
         <h1><span lang="ko">설치 · 업데이트 가이드</span><span lang="en">Install &amp; Update Guide</span></h1>
-        <p><span lang="ko">레노버 Y700 4세대(TB322FC) · 요가패드 프로 12.7(TB520FU) 처음 설치부터 원클릭 OTA·EDL 복구까지 한눈에 따라 하세요.</span><span lang="en">Step-by-step guide for Legion Y700 4Gen (TB322FC) &amp; YogaPad Pro 12.7 (TB520FU) — from first WIPE install to one-click OTA and EDL recovery.</span></p>
+        <p><span lang="ko">TB322FC · TB520FU 잠금 유지(Verified Boot Green) 공식 설치 순서와 복구 방법입니다.</span><span lang="en">Official locked-bootloader (Verified Boot Green) install, update &amp; recovery flow for TB322FC &amp; TB520FU.</span></p>
         <div class="flex guide-links">
-          <a href="https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.17/OneUI_Prep_Tool_1.3.9.exe" target="_blank" rel="noopener"><span lang="ko">Prep Tool v1.3.9 다운로드</span><span lang="en">Download Prep Tool v1.3.9</span></a>
+          <a data-latest-prep-url href="https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/latest" target="_blank" rel="noopener"><span lang="ko">최신 <span data-latest-tool>Prep Tool</span> 다운로드</span><span lang="en">Download <span data-latest-tool>Prep Tool</span></span></a>
           <a href="https://drive.google.com/drive/folders/1zyFcEOGjY809jiJNNn7dxk-vl88CNZ9m" target="_blank" rel="noopener"><span lang="ko">풀 펌웨어 (Google Drive)</span><span lang="en">Full Firmware (Google Drive)</span></a>
-          <a href="https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/tag/v1.17" target="_blank" rel="noopener"><span lang="ko">GitHub Release v1.17</span><span lang="en">GitHub Release v1.17</span></a>
+          <a data-latest-release-url href="https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/latest" target="_blank" rel="noopener"><span lang="ko">최신 릴리즈 (<span data-latest-ver>Latest</span>)</span><span lang="en">Latest Release (<span data-latest-ver>Latest</span>)</span></a>
         </div>
       </div>
       <svg viewBox="0 0 220 130" class="art" aria-hidden="true">
@@ -576,243 +577,212 @@ footer a { display:inline-block; max-width:100% }
         <path d="m129 86 5 5 10-11" stroke="var(--rim)" stroke-width="3"/>
       </svg>
     </div>
-    <div class="grid three stats">
-      <div class="stat"><b><svg aria-hidden="true"><use href="#i-tablet"/></svg> Release v1.17</b><span lang="ko">TB322FC · TB520FU 공식 기준</span><span lang="en">TB322FC · TB520FU official base</span></div>
-      <div class="stat"><b><svg aria-hidden="true"><use href="#i-update"/></svg> Prep Tool v1.3.9</b><span lang="ko">Windows PC 설치·백업·롤백 도구</span><span lang="en">Windows PC flash, backup &amp; rollback tool</span></div>
-      <div class="stat"><b><svg aria-hidden="true"><use href="#i-lock"/></svg> <span lang="ko">부트로더 잠금 필수</span><span lang="en">Locked Bootloader</span></b>Verified Boot Green · Enforcing</div>
-    </div>
     <div class="grid route-grid">
       <a class="route-card" href="#guide-wipe">
         <span class="badge">1</span>
-        <div><strong><span lang="ko">타 롬 → One UI 9 처음 설치 (WIPE · 6단계)</span><span lang="en">First Install from Stock/Other ROM (WIPE · 6 Steps)</span></strong><small><span lang="ko">순정 ZUI/ZUX·커스텀 롬에서 최초 설치 (PC 필요 · 전체 초기화)</span><span lang="en">From ZUI/ZUX or custom ROM (PC required · wipes data)</span></small></div>
+        <div><strong><span lang="ko">처음 설치 · 타 롬 → One UI 9</span><span lang="en">First Install · Other ROM → One UI 9</span></strong><small><span lang="ko">WIPE 전체 삭제 · PC 6단계</span><span lang="en">Full WIPE · 6 steps on PC</span></small></div>
         <svg aria-hidden="true"><use href="#i-chevron"/></svg>
       </a>
       <a class="route-card" href="#guide-update">
         <span class="badge">2</span>
-        <div><strong><span lang="ko">이미 One UI 9 사용 중 (데이터 유지 업데이트)</span><span lang="en">Already on One UI 9 (Keep Data Update)</span></strong><small><span lang="ko">v1.16+ 원클릭 온라인 OTA · v1.15 로컬 OTA · v1.14 이하 NO-WIPE EDL</span><span lang="en">v1.16+ Online OTA · v1.15 Local OTA · v1.14 or older NO-WIPE EDL</span></small></div>
+        <div><strong><span lang="ko">버전 업데이트 (데이터 유지)</span><span lang="en">Update One UI 9 (Keep Data)</span></strong><small><span lang="ko">온라인 OTA · 로컬 OTA · PC NO-WIPE</span><span lang="en">Online OTA · Local OTA · PC NO-WIPE</span></small></div>
         <svg aria-hidden="true"><use href="#i-chevron"/></svg>
       </a>
       <a class="route-card" href="#guide-edl">
         <span class="badge">3</span>
-        <div><strong><span lang="ko">이미 EDL(9008) 모드 / 부팅 불가 복구 (3단계)</span><span lang="en">Direct EDL (9008) / Unbootable Recovery (3 Steps)</span></strong><small><span lang="ko">부팅 불가 또는 9008 수동 진입 상태에서 PC 직접 설치·복구</span><span lang="en">Direct PC flashing or emergency recovery from 9008 mode</span></small></div>
+        <div><strong><span lang="ko">EDL(9008) 직접 설치 · 복구</span><span lang="en">Direct EDL (9008) &amp; Recovery</span></strong><small><span lang="ko">부팅 불가 / 수동 9008 · PC 3단계</span><span lang="en">Unbootable / manual 9008 · 3 steps</span></small></div>
         <svg aria-hidden="true"><use href="#i-chevron"/></svg>
       </a>
       <a class="route-card" href="#guide-tools">
         <span class="badge">4</span>
-        <div><strong><span lang="ko">단독 도구 (백업·복원·KSU) &amp; 오류 FAQ</span><span lang="en">Standalone Tools (Backup/Restore/KSU) &amp; FAQ</span></strong><small><span lang="ko">Basic/Full 백업 · KernelSU Next Manager · 9008/롤백/인증 문제 해결</span><span lang="en">Basic/Full backup · KernelSU Manager · 9008/rollback/PI FAQ</span></small></div>
+        <div><strong><span lang="ko">백업·복원 · KSU · 오류 FAQ</span><span lang="en">Backup/Restore · KSU · FAQ</span></strong><small><span lang="ko">단독 도구 · 9008 · 롤백 · Play Integrity</span><span lang="en">Tools · 9008 · Rollback · Play Integrity</span></small></div>
         <svg aria-hidden="true"><use href="#i-chevron"/></svg>
       </a>
     </div>
   </section>
 
   <nav class="toc" aria-label="Install Guide">
-    <a href="#guide-prep"><b>01</b><span lang="ko">사전 준비</span><span lang="en">Pre-flight</span></a>
-    <a href="#guide-wipe"><b>02</b><span lang="ko">처음 설치</span><span lang="en">First Install</span></a>
+    <a href="#guide-prep"><b>01</b><span lang="ko">준비</span><span lang="en">Prep</span></a>
+    <a href="#guide-wipe"><b>02</b><span lang="ko">처음 설치</span><span lang="en">Install</span></a>
     <a href="#guide-update"><b>03</b><span lang="ko">업데이트</span><span lang="en">Update</span></a>
-    <a href="#guide-edl"><b>04</b><span lang="ko">EDL 복구</span><span lang="en">EDL Recovery</span></a>
-    <a href="#guide-tools"><b>05</b><span lang="ko">단독 도구</span><span lang="en">Tools</span></a>
+    <a href="#guide-edl"><b>04</b><span lang="ko">EDL 복구</span><span lang="en">EDL</span></a>
+    <a href="#guide-tools"><b>05</b><span lang="ko">도구</span><span lang="en">Tools</span></a>
     <a href="#guide-faq"><b>06</b><span lang="ko">FAQ</span><span lang="en">FAQ</span></a>
   </nav>
 
   <section class="panel" id="guide-prep">
     <h2 class="cap"><svg aria-hidden="true"><use href="#i-check"/></svg> <span lang="ko">시작 전 필수 확인</span><span lang="en">Pre-Flight Checklist</span></h2>
-    <p style="color:var(--muted);margin-bottom:14px;font-size:.9rem"><span lang="ko">태블릿 내 온라인·로컬 OTA만 진행한다면 1~2번만 확인하고 바로 <strong>03 업데이트</strong>로 이동하세요. 작업 중 프로그램 종료·화면 전환은 피하세요.</span><span lang="en">For on-device Online/Local OTA, check items 1–2 and jump straight to <strong>03 Update</strong>. Avoid closing the tool or switching screens mid-operation.</span></p>
+    <p class="lead"><span lang="ko">태블릿 OTA만 진행하면 1~2번만 확인하고 바로 <strong>03 업데이트</strong>로 넘어가세요.</span><span lang="en">For on-device OTA, check items 1–2 and jump to <strong>03 Update</strong>.</span></p>
     <div class="grid checks">
-      <div class="tile"><svg aria-hidden="true"><use href="#i-tablet"/></svg> <div><h3><span lang="ko">1. 기종 구분 &amp; 사전 백업</span><span lang="en">1. Model Match &amp; Backup</span></h3><span lang="ko"><code>TB322FC</code>와 <code>TB520FU</code> 파일은 절대 호환되지 않습니다. <strong>WIPE</strong>는 전체 삭제되며, NO-WIPE·OTA도 중요 자료 백업과 충분한 충전을 권장합니다.</span><span lang="en"><code>TB322FC</code> and <code>TB520FU</code> packages are never interchangeable. <strong>WIPE</strong> erases all data; back up important files and charge sufficiently even for NO-WIPE/OTA.</span></div></div>
-      <div class="tile"><svg aria-hidden="true"><use href="#i-shield"/></svg> <div><h3><span lang="ko">2. Play Integrity &amp; 우회 모듈 정리</span><span lang="en">2. Play Integrity &amp; Root Modules</span></h3><span lang="ko"><code>v1.14+</code>부터 비루팅 Enforcing 기본 <code>3/3 STRONG</code>을 지원합니다. 기존 우회 모듈(PIF·TrickyStore·TEESimulator·AlwaysStrong)은 충돌하므로 업데이트·복원 전 <strong>반드시 비활성/삭제 후 재부팅</strong>하세요. <button class="inline-link-btn" data-open-tab="pi">Play Integrity 가이드 →</button></span><span lang="en"><code>v1.14+</code> passes native non-root Enforcing <code>3/3 STRONG</code>. Disable/remove legacy bypass modules (PIF, TrickyStore, TEESimulator, AlwaysStrong) and reboot first. <button class="inline-link-btn" data-open-tab="pi">Play Integrity Guide →</button></span></div></div>
-      <div class="tile"><svg aria-hidden="true"><use href="#i-stack"/></svg> <div><h3><span lang="ko">3. PC 경로 &amp; 부트로더 잠금 (EDL 시)</span><span lang="en">3. PC Path &amp; Locked Bootloader (EDL)</span></h3><span lang="ko">풀 펌웨어(<code>.7z</code>)와 <code>OneUI_Prep_Tool.exe</code>를 <code>C:\OneUI9\</code> 같은 <strong>짧은 영문 경로</strong>에 압축 해제하세요(<code>_variants</code> 구조 유지 · 압축 창 직접 실행 금지). 부트로더 언락 상태는 안전상 플래싱이 차단됩니다.</span><span lang="en">Extract the full firmware (<code>.7z</code>) and <code>OneUI_Prep_Tool.exe</code> to a <strong>short ASCII path</strong> like <code>C:\OneUI9\</code> (keep <code>_variants</code> intact; do not run inside the archiver). Unlocked bootloaders are blocked.</span></div></div>
-      <div class="tile"><svg aria-hidden="true"><use href="#i-chip"/></svg> <div><h3><span lang="ko">4. USB 연결 준비 (EDL · 백업 시)</span><span lang="en">4. USB Setup (EDL &amp; Backup)</span></h3><span lang="ko"><code>LTBox</code>·<code>scrcpy</code>·<code>Escrcpy</code> 등 ADB/USB 점유 앱을 종료하고 PC 본체에 직결하세요(허브 지양). <strong><code>TB322FC</code> EDL(9008) 진입은 반드시 ‘긴 쪽 측면 USB 포트’</strong>를 사용합니다. Full 백업은 매니저에서 <code>Shell(UID 2000)</code> 루트 허용이 필요합니다.</span><span lang="en">Close competing ADB/USB tools (<code>LTBox</code>, <code>scrcpy</code>, <code>Escrcpy</code>) and plug directly into the PC (avoid hubs). <strong><code>TB322FC</code> EDL (9008) requires the long-side USB port.</strong> Full backups require <code>Shell (UID 2000)</code> root grant.</span></div></div>
+      <div class="tile"><svg aria-hidden="true"><use href="#i-tablet"/></svg> <div><h3><span lang="ko">1. 기종 확인 &amp; 백업</span><span lang="en">1. Model &amp; Backup</span></h3><span lang="ko"><code>TB322FC</code>↔<code>TB520FU</code> 비호환. <strong>WIPE</strong>는 전체 삭제, NO-WIPE·OTA도 사전 백업·충전 권장.</span><span lang="en"><code>TB322FC</code> and <code>TB520FU</code> are incompatible. <strong>WIPE</strong> erases data; back up and charge before any flash.</span></div></div>
+      <div class="tile"><svg aria-hidden="true"><use href="#i-shield"/></svg> <div><h3><span lang="ko">2. Play Integrity 우회 모듈 제거</span><span lang="en">2. Remove PI Bypass Modules</span></h3><span lang="ko">비루팅 기본 <code>3/3 STRONG</code> 지원. 기존 PIF·TrickyStore·TEESimulator·AlwaysStrong은 <strong>삭제 후 재부팅</strong> 필수. <button class="inline-link-btn" data-open-tab="pi">상세 →</button></span><span lang="en">Native non-root <code>3/3 STRONG</code> built in. Remove PIF/TrickyStore/TEESimulator/AlwaysStrong and reboot first. <button class="inline-link-btn" data-open-tab="pi">Details →</button></span></div></div>
+      <div class="tile"><svg aria-hidden="true"><use href="#i-stack"/></svg> <div><h3><span lang="ko">3. 짧은 영문 경로 &amp; 부트로더 잠금</span><span lang="en">3. Short ASCII Path &amp; Lock</span></h3><span lang="ko"><code>C:\OneUI9\</code> 등 짧은 영문 폴더에 압축 해제(<code>_variants</code> 유지 · 압축 창 실행 금지). 언락 기기는 차단됨.</span><span lang="en">Extract to a short ASCII path like <code>C:\OneUI9\</code> (keep <code>_variants</code>; never run inside archiver). Unlocked devices are blocked.</span></div></div>
+      <div class="tile"><svg aria-hidden="true"><use href="#i-chip"/></svg> <div><h3><span lang="ko">4. USB 직결 &amp; 포트</span><span lang="en">4. Direct USB &amp; Port</span></h3><span lang="ko">LTBox·scrcpy 종료 후 PC 본체 직결. <strong>TB322FC 9008은 긴 쪽 측면 포트</strong> 필수. Full 백업은 <code>Shell(UID 2000)</code> 허용.</span><span lang="en">Close LTBox/scrcpy and plug directly into PC. <strong>TB322FC 9008 needs the long-side port.</strong> Full backup needs <code>Shell (UID 2000)</code>.</span></div></div>
     </div>
   </section>
 
   <section class="panel" id="guide-wipe">
-    <h2 class="cap"><svg aria-hidden="true"><use href="#i-home"/></svg> <span lang="ko">1. 처음 설치하기 · 타 롬 → One UI 9 (WIPE · 6단계)</span><span lang="en">1. First Install · Stock/Other ROM → One UI 9 (WIPE · 6 Steps)</span></h2>
-    <p style="color:var(--muted);margin-bottom:16px;font-size:.9rem"><span lang="ko"><code>OneUI_Prep_Tool.exe</code> 실행 → 홈에서 <span class="btn-chip">처음 설치하기</span> 선택 후 순서대로 진행합니다.</span><span lang="en">Launch <code>OneUI_Prep_Tool.exe</code> → choose <span class="btn-chip">First Install (WIPE)</span> on the Home screen and follow Steps 1–6.</span></p>
+    <h2 class="cap"><svg aria-hidden="true"><use href="#i-home"/></svg> <span lang="ko">1. 처음 설치 · 타 롬 → One UI 9 (WIPE · 6단계)</span><span lang="en">1. First Install · Other ROM → One UI 9 (WIPE · 6 Steps)</span></h2>
+    <p class="lead"><span lang="ko"><code>OneUI_Prep_Tool.exe</code> → 홈 <span class="btn-chip">처음 설치하기</span> 선택</span><span lang="en"><code>OneUI_Prep_Tool.exe</code> → Home <span class="btn-chip">First Install (WIPE)</span></span></p>
 
     <div class="case"><span class="badge">1</span><div>
-      <h3><span lang="ko">STEP 1 · 펌웨어 폴더 선택</span><span lang="en">STEP 1 · Select Firmware Folder</span></h3>
-      <p><span lang="ko">자동 감지된 모델·버전을 확인합니다. 자동 감지되지 않으면 <code>_variants\manifest_variants.json</code>이 들어 있는 풀 펌웨어 폴더를 직접 선택하세요.</span><span lang="en">Verify the auto-detected model and version, or pick the full firmware folder containing <code>_variants\manifest_variants.json</code>.</span></p>
+      <h3><span lang="ko">펌웨어 폴더 선택</span><span lang="en">Select Firmware Folder</span></h3>
+      <p><span lang="ko">자동 감지된 모델·버전을 확인하거나 <code>_variants\manifest_variants.json</code>이 있는 폴더를 선택합니다.</span><span lang="en">Confirm the auto-detected package or pick the folder containing <code>_variants\manifest_variants.json</code>.</span></p>
     </div></div>
 
     <div class="case"><span class="badge">2</span><div>
-      <h3><span lang="ko">STEP 2 · 기기 연결 및 자동 진단</span><span lang="en">STEP 2 · Connect Device &amp; Auto Diagnose</span></h3>
+      <h3><span lang="ko">기기 연결 및 자동 진단</span><span lang="en">Connect &amp; Auto Diagnose</span></h3>
       <ul>
-        <li><span lang="ko"><span class="btn-chip">기기 자동 진단</span>을 실행해 <strong>모델 일치 · 잠김(Locked) · 롤백/SPL</strong> 판정을 확인합니다. 비루팅 기기는 <span class="btn-chip">Fastboot 롤백 확인 (읽기 전용 · 약 10초)</span> 실행을 권장합니다.</span><span lang="en">Run <span class="btn-chip">Auto Diagnose</span> and check <strong>Model Match · Locked · Rollback/SPL</strong>. Non-root devices should also run <span class="btn-chip">Fastboot Rollback Check (Read-only · ~10s)</span>.</span></li>
-        <li><span lang="ko"><strong><code>TB520FU</code> 출시 지역(<code>PRC</code>/<code>ROW</code>) 자동 판별:</strong> 순정 ZUI/ZUX에서도 일반 USB 디버깅으로 기기 트리 <code>region_country</code>를 조회합니다(<code>One UI 9 v1.17</code>은 <code>ro.oneui.hw_region</code>도 교차 대조). 충돌하거나 읽지 못하면 미확정(<code>UNKNOWN</code>) 처리되어 STEP 4에서 직접 확인해야 합니다.</span><span lang="en"><strong><code>TB520FU</code> Region (<code>PRC</code>/<code>ROW</code>) Detection:</strong> Reads device-tree <code>region_country</code> via standard USB debugging even on stock ZUI/ZUX (and cross-checks <code>ro.oneui.hw_region</code> on <code>v1.17</code>). Conflicts or missing reads mark <code>UNKNOWN</code> and require manual confirmation in Step 4.</span></li>
+        <li><span lang="ko"><span class="btn-chip">기기 자동 진단</span>으로 <strong>모델·잠금·리전·롤백</strong> 확인 (비루팅은 <span class="btn-chip">Fastboot 롤백 확인</span> 권장).</span><span lang="en">Run <span class="btn-chip">Auto Diagnose</span> to check <strong>model, lock, region &amp; rollback</strong> (non-root: run <span class="btn-chip">Fastboot Rollback Check</span>).</span></li>
+        <li><span lang="ko"><code>TB520FU</code>는 기기 트리 <code>region_country</code>로 출시 지역(<code>PRC</code>/<code>ROW</code>)을 자동 판별합니다(미확정/충돌 시 4단계 수동 확인).</span><span lang="en"><code>TB520FU</code> auto-detects hardware region (<code>PRC</code>/<code>ROW</code>) from device-tree <code>region_country</code> (manual check in Step 4 if unknown).</span></li>
       </ul>
-      <div class="verdict-grid">
-        <div class="verdict"><b class="v-ok">SAFE</b><br><span lang="ko">롤백 실측값이 기준 이하이거나 SPL 비교로 안전 추정한 상태 (‘SPL 안전 추정’은 실측이 아님)</span><span lang="en">Measured rollback within limit, or SPL-estimated safe (note: SPL estimate is not a direct RPMB read)</span></div>
-        <div class="verdict"><b class="v-warn">SPL ↑</b><br><span lang="ko">기기/벤더 보안패치(SPL)가 패키지보다 높음 — 롤백 0 초기화 권장</span><span lang="en">Device/vendor SPL is newer than package — rollback-0 reset recommended</span></div>
-        <div class="verdict"><b class="v-danger">HIGH</b><br><span lang="ko">실측 롤백 인덱스가 기준 초과 — 롤백 초기화 없이는 일반 플래싱 차단</span><span lang="en">Measured rollback exceeds package floor — flashing blocked without reset</span></div>
-        <div class="verdict"><b class="v-info">UNKNOWN</b><br><span lang="ko">롤백 상태를 확인하지 못함 — 폴더·연결 확인 후 재진단 필요</span><span lang="en">Rollback unmeasured — verify firmware folder/connection and re-diagnose</span></div>
+      <div class="verdicts">
+        <span class="v-pill"><b class="v-ok">SAFE</b> <span lang="ko">정상(실측 또는 SPL 추정)</span><span lang="en">OK (measured / SPL est.)</span></span>
+        <span class="v-pill"><b class="v-warn">SPL ↑</b> <span lang="ko">초기화 권장</span><span lang="en">Reset recommended</span></span>
+        <span class="v-pill"><b class="v-danger">HIGH</b> <span lang="ko">초기화 필수(차단)</span><span lang="en">Reset required (blocked)</span></span>
+        <span class="v-pill"><b class="v-info">UNKNOWN</b> <span lang="ko">재진단 필요</span><span lang="en">Re-diagnose</span></span>
       </div>
     </div></div>
 
     <div class="case"><span class="badge">3</span><div>
-      <h3><span lang="ko">STEP 3 · 데이터 백업 (선택)</span><span lang="en">STEP 3 · Data Backup (Optional)</span></h3>
+      <h3><span lang="ko">데이터 백업 (선택)</span><span lang="en">Data Backup (Optional)</span></h3>
       <ul>
-        <li><span lang="ko">이미 백업했다면 <span class="btn-chip">백업 건너뛰기 →</span>를 누릅니다. <span class="btn-chip">내장 저장소 스캔 후 계속 →</span>에서 대용량 폴더를 제외할 수 있으며 사진을 보존하려면 <code>DCIM</code>을 유지하세요.</span><span lang="en">Click <span class="btn-chip">Skip Backup →</span> if already backed up. Use <span class="btn-chip">Scan Storage &amp; Continue →</span> to exclude large folders (keep <code>DCIM</code> for photos).</span></li>
-        <li><span lang="ko"><strong>Basic Mode (비루팅):</strong> 서드파티 앱 APK + <code>/sdcard</code> 백업(<code>Android/data</code>·<code>obb</code> 제외, <code>Android/media</code> 포함 · 루트 무요청).</span><span lang="en"><strong>Basic Mode (Non-root):</strong> Third-party APKs + <code>/sdcard</code> (excludes <code>Android/data</code> &amp; <code>obb</code>, keeps <code>Android/media</code>; never requests root).</span></li>
-        <li><span lang="ko"><strong>Full Mode (루팅 + Shell 권한):</strong> 앱 내부 데이터·권한·Wi-Fi·SSAID·모듈까지 백업(앱 데이터 보존 시 <code>/sdcard/Android</code> 제외 금지). <span class="btn-chip">LAN TCP 우선</span>은 신뢰할 수 있는 가정용 사설 Wi-Fi에서만 사용하세요(제어용 USB 유지).</span><span lang="en"><strong>Full Mode (Root + Shell):</strong> Includes app internal data, permissions, Wi-Fi, SSAID &amp; modules (keep <code>/sdcard/Android</code> for game/app data). Use <span class="btn-chip">LAN TCP Priority</span> only on trusted private home Wi-Fi while keeping USB plugged in.</span></li>
+        <li><span lang="ko">불필요하면 <span class="btn-chip">백업 건너뛰기 →</span>. 스캔 단계에서 대용량 폴더 제외 가능(사진은 <code>DCIM</code> 유지).</span><span lang="en">Click <span class="btn-chip">Skip Backup →</span> if unneeded, or exclude large folders after scan (keep <code>DCIM</code> for photos).</span></li>
+        <li><span lang="ko"><strong>Basic(비루팅):</strong> APK + <code>/sdcard</code>(<code>Android/media</code> 포함, <code>data/obb</code> 제외) · <strong>Full(루팅):</strong> 앱 데이터·설정·모듈 포함(사설 Wi-Fi에서만 <span class="btn-chip">LAN TCP 우선</span>).</span><span lang="en"><strong>Basic (Non-root):</strong> APKs + <code>/sdcard</code> (keeps <code>Android/media</code>, skips <code>data/obb</code>) · <strong>Full (Root):</strong> includes app data, settings &amp; modules (<span class="btn-chip">LAN TCP</span> on trusted home Wi-Fi only).</span></li>
       </ul>
     </div></div>
 
     <div class="case"><span class="badge">4</span><div>
-      <h3><span lang="ko">STEP 4 · 플래싱 준비</span><span lang="en">STEP 4 · Flash Preparation</span></h3>
+      <h3><span lang="ko">플래싱 준비</span><span lang="en">Flash Preparation</span></h3>
       <ul>
-        <li><span lang="ko"><span class="btn-chip">순정 (비루팅)</span> 또는 <span class="btn-chip">KernelSU Next LKM</span>을 선택합니다.</span><span lang="en">Choose <span class="btn-chip">Stock (Non-root)</span> or <span class="btn-chip">KernelSU Next LKM</span>.</span></li>
-        <li><span lang="ko"><strong><code>TB520FU</code> 출시 지역 안전 게이트:</strong> 미확정이면 기존 선택이 자동 해제됩니다. 실제 하드웨어 출시 지역(<code>PRC</code>/<code>ROW</code>)을 확인해 직접 선택하고 <span class="btn-chip">출시 지역을 직접 확인했습니다</span>에 체크해야 진행됩니다(설정 언어·현재 ROM만으로 추정 금지).</span><span lang="en"><strong><code>TB520FU</code> Hardware Region Gate:</strong> If unknown, prior selection clears automatically. Confirm your hardware region (<code>PRC</code>/<code>ROW</code>) and check <span class="btn-chip">I verified the hardware region</span> (never guess from UI language or current ROM).</span></li>
-        <li><span lang="ko"><span class="btn-chip">설정 적용 및 검증</span>을 눌러 해시·<code>abl.elf</code>·6-LUN·<code>persist</code> 보호 검증을 완료합니다.</span><span lang="en">Click <span class="btn-chip">Apply &amp; Verify</span> to validate hashes, <code>abl.elf</code>, 6-LUN layout, and <code>persist</code> protection.</span></li>
+        <li><span lang="ko"><span class="btn-chip">순정 (비루팅)</span> 또는 <span class="btn-chip">KernelSU Next LKM</span> 선택 후 <span class="btn-chip">설정 적용 및 검증</span>.</span><span lang="en">Choose <span class="btn-chip">Stock (Non-root)</span> or <span class="btn-chip">KernelSU Next LKM</span>, then click <span class="btn-chip">Apply &amp; Verify</span>.</span></li>
+        <li><span lang="ko"><strong><code>TB520FU</code> 리전 미확정 시:</strong> 실제 출시 지역(<code>PRC</code>/<code>ROW</code>) 선택 + <span class="btn-chip">출시 지역을 직접 확인했습니다</span> 체크 필수(언어·현재 ROM 추정 금지).</span><span lang="en"><strong><code>TB520FU</code> if region unknown:</strong> Select actual hardware region (<code>PRC</code>/<code>ROW</code>) and check <span class="btn-chip">I verified the hardware region</span>.</span></li>
       </ul>
     </div></div>
 
     <div class="case"><span class="badge">5</span><div>
-      <h3><span lang="ko">STEP 5 · EDL 플래싱</span><span lang="en">STEP 5 · EDL Flashing</span></h3>
+      <h3><span lang="ko">EDL 플래싱</span><span lang="en">EDL Flashing</span></h3>
       <ol>
-        <li><span lang="ko"><strong>롤백 0 초기화 (<code>HIGH</code> 필수 · <code>SPL ↑</code> 권장):</strong> <code>TB520FU</code>는 <span class="btn-chip">⚡ Fastboot 초고속 롤백 0 초기화</span>(잠금 유지·약 1초 → 재부팅 후 STEP 2 재진단)를 권장합니다. <code>TB322FC</code>(또는 Fastboot 불가 시)는 <span class="btn-chip">플래싱 전 EDL + TWRP로 롤백 인덱스를 0으로 초기화</span>를 체크하세요(공식 TWRP ~100 MiB 자동 다운로드·SHA-256 검증·로컬 재사용 지원).</span><span lang="en"><strong>Rollback-0 Reset (required for <code>HIGH</code>, recommended for <code>SPL ↑</code>):</strong> On <code>TB520FU</code>, use <span class="btn-chip">⚡ Fastboot Fast Rollback-0 Reset</span> (~1s locked → reboot &amp; re-diagnose in Step 2). On <code>TB322FC</code> (or if Fastboot is unavailable), check <span class="btn-chip">Reset rollback index to 0 via EDL + TWRP before flashing</span> (auto-downloads &amp; SHA-256 verifies official TWRP ~100 MiB, cached for reuse).</span></li>
-        <li><span lang="ko"><strong>9008 드라이버:</strong> 처음 설치하는 PC라면 <span class="btn-chip">9008 드라이버 설치</span>(관리자 승인, 내장 WHQL 서명 드라이버)를 실행하세요.</span><span lang="en"><strong>9008 Driver:</strong> On a first-time PC, click <span class="btn-chip">Install 9008 Driver</span> (admin prompt; installs bundled WHQL-signed driver).</span></li>
-        <li><span lang="ko"><strong>플래싱 시작:</strong> 대상 태블릿 1대만 연결한 상태에서 <span class="btn-chip">EDL 플래싱 시작</span> 클릭(USB 디버깅 연결 시 자동 9008 진입). 수동 진입은 <strong>전원 끄기 → USB 분리 → 볼륨(+)만 누른 채 연결</strong>(<code>TB322FC</code>는 긴 쪽 측면 포트).</span><span lang="en"><strong>Start Flashing:</strong> With only the target tablet connected, click <span class="btn-chip">Start EDL Flashing</span> (auto-enters 9008 via USB debugging). Manual entry: <strong>Power off → unplug → hold Volume (+) only &amp; plug in</strong> (long-side port on <code>TB322FC</code>).</span></li>
-        <li><span lang="ko"><strong>중요 파티션 자동 백업:</strong> 첫 쓰기 전 <code>persist</code>·<code>devinfo</code> 등 최대 18종을 자동 읽기 백업해 <code>%LOCALAPPDATA%\OneUI9_Prep_Tool\critical_backups\</code>에 보관합니다(개인 앱·저장소는 미포함).</span><span lang="en"><strong>Automatic Critical Backup:</strong> Before the first write, backs up up to 18 critical partitions (<code>persist</code>, <code>devinfo</code>, etc.) to <code>%LOCALAPPDATA%\OneUI9_Prep_Tool\critical_backups\</code> (does not include user apps/storage).</span></li>
+        <li><span lang="ko"><strong>롤백 0 초기화 (<code>HIGH</code> 필수 · <code>SPL ↑</code> 권장):</strong> <code>TB520FU</code>는 <span class="btn-chip">⚡ Fastboot 롤백 0 초기화</span>(약 1초 → 2단계 재진단), <code>TB322FC</code>는 <span class="btn-chip">EDL + TWRP 롤백 0 초기화</span> 체크(TWRP 자동 다운로드·검증).</span><span lang="en"><strong>Rollback-0 Reset (<code>HIGH</code> required / <code>SPL ↑</code> recommended):</strong> <code>TB520FU</code>: <span class="btn-chip">⚡ Fastboot Reset</span> (~1s → re-diagnose Step 2); <code>TB322FC</code>: check <span class="btn-chip">EDL + TWRP Reset</span> (auto-downloads verified TWRP).</span></li>
+        <li><span lang="ko">첫 PC는 <span class="btn-chip">9008 드라이버 설치</span>(WHQL) → 대상 1대만 연결 후 <span class="btn-chip">EDL 플래싱 시작</span>. <em>(수동 9008: 전원 OFF → 분리 → 볼륨(+)만 누른 채 연결)</em></span><span lang="en">First PC: <span class="btn-chip">Install 9008 Driver</span> (WHQL) → connect 1 target tablet → <span class="btn-chip">Start EDL Flashing</span>. <em>(Manual 9008: power off → unplug → hold Vol+ only &amp; plug in)</em></span></li>
+        <li><span lang="ko">첫 쓰기 전 중요 파티션(<code>persist</code> 등 최대 18종)을 자동 백업합니다.</span><span lang="en">Up to 18 critical partitions (including <code>persist</code>) are backed up automatically before the first write.</span></li>
       </ol>
-      <div class="note danger-note" style="margin-top:12px"><strong><span lang="ko">⚠️ 쓰기 중 절대 케이블 분리·전원 종료 금지</span><span lang="en">⚠️ Never unplug or power off while writing</span></strong><span lang="ko">재부팅 실패 등으로 중단되면 기존 승인이 해제됩니다. 동일 작업을 즉시 반복하지 말고 기기 상태와 마지막 로그를 먼저 확인하세요.</span><span lang="en">If flashing aborts on reboot failure, approval resets automatically. Inspect device state and logs before retrying.</span></div>
+      <div class="note danger-note" style="margin-top:10px"><strong><span lang="ko">⚠️ 쓰기 중 케이블 분리·전원 종료 절대 금지</span><span lang="en">⚠️ Never unplug or power off while flashing</span></strong><span lang="ko">중단 시 승인이 해제됩니다. 즉시 재시도하지 말고 기기 상태와 로그를 먼저 확인하세요.</span><span lang="en">On abort, approval resets — check device state and logs before retrying.</span></div>
     </div></div>
 
     <div class="case"><span class="badge">6</span><div>
-      <h3><span lang="ko">STEP 6 · 부팅 후 마무리</span><span lang="en">STEP 6 · Post-Boot Finish</span></h3>
-      <p><span lang="ko">초기 설정 완료 → USB 디버깅 재허용 → (루팅 선택 시) KernelSU Next Manager 설치 및 <code>Shell(UID 2000)</code> 허용 → 필요 시 <span class="btn-chip">백업 복원</span> 진행. <code>설정 → 태블릿 정보 → 소프트웨어 정보</code>에서 설치 버전(<code>v1.17</code>)과 <code>SE for Android 상태 = Enforcing</code>을 확인하세요.</span><span lang="en">Finish initial setup → re-enable USB debugging → (if rooted) install KernelSU Next Manager and grant <code>Shell (UID 2000)</code> → run <span class="btn-chip">Restore Backup</span> if needed. Confirm version (<code>v1.17</code>) and <code>SE for Android status = Enforcing</code> in Settings → Software information.</span></p>
+      <h3><span lang="ko">부팅 후 마무리</span><span lang="en">Post-Boot Finish</span></h3>
+      <p><span lang="ko">초기 설정 → USB 디버깅 재허용 → (루팅 시) KSU Manager 설치·<code>Shell(UID 2000)</code> 허용 → 필요 시 <span class="btn-chip">백업 복원</span>. 설정 → 소프트웨어 정보에서 버전과 <code>SE for Android = Enforcing</code>을 확인하세요.</span><span lang="en">Complete setup → re-enable USB debugging → (if rooted) install KSU Manager &amp; grant <code>Shell (UID 2000)</code> → <span class="btn-chip">Restore Backup</span> if needed. Verify version &amp; <code>SE for Android = Enforcing</code> in Settings.</span></p>
     </div></div>
   </section>
 
   <section class="panel" id="guide-update">
-    <h2 class="cap"><svg aria-hidden="true"><use href="#i-update"/></svg> <span lang="ko">2. 이미 One UI 9 사용 중 · 업데이트 (데이터 유지)</span><span lang="en">2. Already on One UI 9 · Update (Keep Data)</span></h2>
+    <h2 class="cap"><svg aria-hidden="true"><use href="#i-update"/></svg> <span lang="ko">2. 버전 업데이트 (데이터 유지)</span><span lang="en">2. Update One UI 9 (Keep Data)</span></h2>
 
     <div class="subsec">
-      <h3 class="cap"><span class="badge">2-1</span> <span lang="ko">원클릭 온라인 Delta OTA (v1.16 이상 · PC 불필요 · 권장)</span><span lang="en">One-Click Online Delta OTA (v1.16+ · No PC · Recommended)</span></h3>
-      <ol>
-        <li><span lang="ko">태블릿에서 <code>설정 → 소프트웨어 업데이트</code> → <span class="btn-chip">최신 버전 확인</span> (또는 상단 새 버전 알림 탭).</span><span lang="en">On the tablet: <code>Settings → Software update</code> → <span class="btn-chip">Check for updates</span> (or tap the update notification).</span></li>
-        <li><span lang="ko">새 버전 카드에서 <span class="btn-chip">업데이트</span> 1회 클릭 → GitHub Releases에서 자동 다운로드(이어받기·SHA-256 검증) → UpdateEngine 심리스 설치 → 임시 파일 자동 정리. <em>(연속 조회 방지 60초 쿨다운 · ETag 304 적용)</em></span><span lang="en">Tap <span class="btn-chip">Update</span> once → automatic download from GitHub Releases (resume + SHA-256 check) → seamless UpdateEngine install → temp file auto-cleanup. <em>(60s manual cooldown &amp; ETag 304 enabled)</em></span></li>
-        <li><span lang="ko"><strong>주기적 자동 알림:</strong> 우측 상단 메뉴(<code>⋮</code>) → <span class="btn-chip">자동 업데이트 확인</span>에서 <code>매일 / 3일마다(기본) / 7일마다 / 끄기</code> 및 <code>Wi-Fi 전용</code>을 설정할 수 있습니다.</span><span lang="en"><strong>Periodic notifications:</strong> Top-right menu (<code>⋮</code>) → <span class="btn-chip">Check automatically</span> (<code>Daily / Every 3 days (default) / Weekly / Off</code> + <code>Wi-Fi only</code>).</span></li>
-      </ol>
+      <h3 class="cap"><span class="badge">2-1</span> <span lang="ko">원클릭 온라인 Delta OTA (v1.16+ · PC 불필요 · 권장)</span><span lang="en">One-Click Online Delta OTA (v1.16+ · No PC · Recommended)</span></h3>
+      <p style="color:var(--soft)"><span lang="ko"><code>설정 → 소프트웨어 업데이트</code> → <span class="btn-chip">최신 버전 확인</span> → <span class="btn-chip">업데이트</span> 1회 클릭으로 자동 다운로드(이어받기·SHA-256 검증)·심리스 설치됩니다. 우측 메뉴(<code>⋮</code>) → <span class="btn-chip">자동 업데이트 확인</span>에서 주기(매일/3일/7일/끄기)와 <code>Wi-Fi 전용</code>을 바꿀 수 있습니다.</span><span lang="en"><code>Settings → Software update</code> → <span class="btn-chip">Check for updates</span> → tap <span class="btn-chip">Update</span> once (auto download, resume, SHA-256 &amp; seamless install). Configure periodic checks (Daily/3d/7d/Off &amp; Wi-Fi only) under menu (<code>⋮</code>).</span></p>
     </div>
 
     <div class="subsec">
-      <h3 class="cap"><span class="badge">2-2</span> <span lang="ko">수동 로컬 Delta OTA (.zip) (v1.15 → v1.16 및 수동 설치)</span><span lang="en">Manual Local Delta OTA (.zip) (v1.15 → v1.16 &amp; Manual)</span></h3>
-      <p style="color:var(--soft)"><span lang="ko">모델과 현재 버전에 맞는 Delta OTA <code>.zip</code>을 압축 풀지 않고 기기에 저장 → <code>설정 → 소프트웨어 업데이트 → 메뉴(⋮)</code> → <span class="btn-chip">로컬 업데이트(.zip) 선택</span> → 파일 선택 후 설치. <em>(기반 버전·비활성 슬롯 불일치로 거부되면 2-3 NO-WIPE EDL을 이용하세요.)</em></span><span lang="en">Save the matching Delta OTA <code>.zip</code> (unextracted) to the tablet → <code>Settings → Software update → Menu (⋮)</code> → <span class="btn-chip">Select local update (.zip)</span> → confirm &amp; install. <em>(If rejected for base-version or inactive-slot mismatch, use 2-3 NO-WIPE EDL.)</em></span></p>
+      <h3 class="cap"><span class="badge">2-2</span> <span lang="ko">수동 로컬 Delta OTA (.zip)</span><span lang="en">Manual Local Delta OTA (.zip)</span></h3>
+      <p style="color:var(--soft)"><span lang="ko">기종·시작 버전에 맞는 <code>.zip</code>을 압축 풀지 않고 저장 → <code>소프트웨어 업데이트 → 메뉴(⋮)</code> → <span class="btn-chip">로컬 업데이트(.zip) 선택</span>. 기반 버전·슬롯 불일치 거부 시 <strong>2-3</strong>을 이용하세요.</span><span lang="en">Save the matching <code>.zip</code> unextracted → <code>Software update → Menu (⋮)</code> → <span class="btn-chip">Select local update (.zip)</span>. If rejected for version/slot mismatch, use <strong>2-3</strong>.</span></p>
     </div>
 
-    <div class="note ok-note" style="margin:12px 0">
+    <div class="note ok-note" style="margin:10px 0">
       <strong><span lang="ko">★ OTA 재부팅 안내 (온라인 · 로컬 공통)</span><span lang="en">★ OTA Reboot Guide (Online &amp; Local)</span></strong>
       <ul>
-        <li><span lang="ko"><strong>비루팅 또는 활성 KSU 모듈 없음:</strong> <strong>1회 재부팅</strong>으로 완료됩니다.</span><span lang="en"><strong>Non-root or no active KSU modules:</strong> Finishes in <strong>1 reboot</strong>.</span></li>
-        <li><span lang="ko"><strong>활성 KSU 모듈 사용 중:</strong> 안전 병합 후 모듈 복원을 위해 자동으로 1회 더 재부팅(<strong>총 2회</strong>)됩니다. 2회 완료까지 기다리세요.</span><span lang="en"><strong>Active KSU modules:</strong> Automatically reboots once more after safe VAB merge to restore modules (<strong>2 reboots total</strong> — wait for both to finish).</span></li>
+        <li><span lang="ko"><strong>비루팅 / 활성 KSU 모듈 없음:</strong> <strong>1회 재부팅</strong>으로 완료됩니다.</span><span lang="en"><strong>Non-root / no active KSU modules:</strong> Completes in <strong>1 reboot</strong>.</span></li>
+        <li><span lang="ko"><strong>활성 KSU 모듈 사용 중:</strong> 안전 병합 후 자동 복원을 위해 <strong>총 2회 재부팅</strong>됩니다(완료까지 대기).</span><span lang="en"><strong>Active KSU modules:</strong> Auto-reboots once more to restore modules (<strong>2 reboots total</strong> — wait for both).</span></li>
       </ul>
     </div>
 
     <div class="subsec">
-      <h3 class="cap"><span class="badge">2-3</span> <span lang="ko">PC NO-WIPE 풀 EDL 업데이트 (v1.14 이하 · 슬롯 불일치 · 풀 재설치)</span><span lang="en">PC NO-WIPE Full EDL Update (v1.14 or Older · Slot Mismatch)</span></h3>
-      <p style="color:var(--soft)"><span lang="ko">앱·사진을 유지한 채 A/B 양쪽 슬롯을 깔끔하게 재동기화합니다(이 경로에는 백업 단계가 없으므로 중요 자료는 먼저 <strong>단독 도구</strong>에서 백업하세요).</span><span lang="en">Resyncs both A/B slots cleanly while preserving apps and photos (no built-in backup step — back up important data via <strong>Standalone Tools</strong> first).</span></p>
-      <ol style="margin-top:8px">
-        <li><span lang="ko">홈 → <span class="btn-chip">One UI 9 버전 업데이트</span> (5단계) → 최신 풀 펌웨어 폴더 선택 → <span class="btn-chip">기기 자동 진단</span></span><span lang="en">Home → <span class="btn-chip">Update One UI 9 (NO-WIPE)</span> (5 steps) → select full firmware folder → <span class="btn-chip">Auto Diagnose</span></span></li>
-        <li><span lang="ko">플래싱 준비에서 반드시 <span class="btn-chip">데이터 유지 · NO-WIPE</span> 확인 + 루팅/<code>TB520FU</code> 리전 확인 → <span class="btn-chip">설정 적용 및 검증</span></span><span lang="en">Verify <span class="btn-chip">Keep Data · NO-WIPE</span> + root / <code>TB520FU</code> region → <span class="btn-chip">Apply &amp; Verify</span></span></li>
-        <li><span lang="ko">EDL 플래싱 진행(필요 시 롤백 초기화 포함) → 부팅 후 버전 및 기존 데이터 확인</span><span lang="en">Run EDL flashing (with rollback reset if needed) → verify version and preserved data after boot</span></li>
-      </ol>
+      <h3 class="cap"><span class="badge">2-3</span> <span lang="ko">PC NO-WIPE 풀 EDL (v1.14 이하 · 슬롯 불일치 · 풀 재설치)</span><span lang="en">PC NO-WIPE Full EDL (v1.14 or Older · Slot Mismatch)</span></h3>
+      <p style="color:var(--soft)"><span lang="ko">홈 → <span class="btn-chip">One UI 9 버전 업데이트</span> (5단계): 최신 풀 펌웨어 선택 → <span class="btn-chip">기기 자동 진단</span> → <span class="btn-chip">데이터 유지 · NO-WIPE</span> 및 루팅/리전 확인 → <span class="btn-chip">설정 적용 및 검증</span> → EDL 플래싱. <em>(별도 백업 단계 없음 — 필요 시 <strong>05 도구</strong>에서 선행 백업)</em></span><span lang="en">Home → <span class="btn-chip">Update One UI 9</span> (5 steps): pick full firmware → <span class="btn-chip">Auto Diagnose</span> → verify <span class="btn-chip">Keep Data · NO-WIPE</span>, root &amp; region → <span class="btn-chip">Apply &amp; Verify</span> → EDL flash. <em>(Back up via <strong>05 Tools</strong> first if needed.)</em></span></p>
     </div>
   </section>
 
   <section class="panel" id="guide-edl">
-    <h2 class="cap"><svg aria-hidden="true"><use href="#i-chip"/></svg> <span lang="ko">3. 이미 EDL(9008) 모드 / 부팅 불가 시 직접 설치 (PC · 3단계)</span><span lang="en">3. Direct EDL (9008) / Unbootable Recovery (PC · 3 Steps)</span></h2>
-    <p style="color:var(--muted);margin-bottom:14px;font-size:.9rem"><span lang="ko">홈 → <span class="btn-chip">EDL 모드로 직접 설치</span> — 9008 모드에서는 자동 진단과 사용자 백업이 불가능하므로 아래 설정을 직접 확인해야 합니다.</span><span lang="en">Home → <span class="btn-chip">Direct EDL Install</span> — Auto-diagnostics and user backups are unavailable in 9008 mode; verify every option carefully.</span></p>
+    <h2 class="cap"><svg aria-hidden="true"><use href="#i-chip"/></svg> <span lang="ko">3. EDL(9008) 직접 설치 · 복구 (PC · 3단계)</span><span lang="en">3. Direct EDL (9008) &amp; Recovery (PC · 3 Steps)</span></h2>
+    <p class="lead"><span lang="ko">홈 → <span class="btn-chip">EDL 모드로 직접 설치</span> (9008에서는 자동 진단·사용자 백업 불가)</span><span lang="en">Home → <span class="btn-chip">Direct EDL Install</span> (no auto-diagnostics or user backup in 9008)</span></p>
     <ol>
-      <li><span lang="ko"><strong>펌웨어 선택 &amp; 수동 9008 진입:</strong> 전원 끄기 → USB 분리 → <strong>볼륨(+)만 누른 채 연결</strong>(<code>TB322FC</code> 긴 쪽 포트) → <span class="btn-chip">포트 새로고침</span>으로 COM 포트 확인.</span><span lang="en"><strong>Select Firmware &amp; Enter 9008:</strong> Power off → unplug → <strong>hold Volume (+) only &amp; connect</strong> (long-side port on <code>TB322FC</code>) → click <span class="btn-chip">Refresh Ports</span>.</span></li>
-      <li><span lang="ko"><strong>설치 방식 · 루팅 · <code>TB520FU</code> 리전 직접 선택:</strong> 타 롬 첫 설치는 <code>WIPE</code>, 기존 One UI 9 복구는 <code>NO-WIPE</code> 선택. <code>TB520FU</code>는 9008에서 리전을 자동 감지할 수 없으므로 실제 출시 지역(<code>PRC</code>/<code>ROW</code>)을 직접 선택하고 <span class="btn-chip">출시 지역을 직접 확인했습니다</span>에 체크한 뒤 <span class="btn-chip">설정 적용 및 검증</span> 실행(모르면 중단).</span><span lang="en"><strong>Select Mode, Root &amp; <code>TB520FU</code> Region:</strong> Pick <code>WIPE</code> (first install) or <code>NO-WIPE</code> (One UI 9 recovery). On <code>TB520FU</code>, 9008 cannot auto-detect region — manually select <code>PRC</code>/<code>ROW</code>, check <span class="btn-chip">I verified the hardware region</span>, and click <span class="btn-chip">Apply &amp; Verify</span> (stop if unsure).</span></li>
-      <li><span lang="ko"><strong>EDL 플래싱:</strong> 롤백 초과로 부팅 불가였다면 <span class="btn-chip">고급 옵션 ▼</span> → <span class="btn-chip">수동 롤백 설정</span>에서 EDL+TWRP 초기화를 체크한 뒤 <span class="btn-chip">EDL 플래싱 시작</span>.</span><span lang="en"><strong>Start Flashing:</strong> If unbootable due to rollback mismatch, open <span class="btn-chip">Advanced ▼</span> → <span class="btn-chip">Manual Rollback</span> to enable EDL+TWRP reset, then click <span class="btn-chip">Start EDL Flashing</span>.</span></li>
+      <li><span lang="ko"><strong>수동 9008 진입:</strong> 전원 OFF → USB 분리 → <strong>볼륨(+)만 누른 채 연결</strong>(<code>TB322FC</code> 긴 쪽 포트) → <span class="btn-chip">포트 새로고침</span>.</span><span lang="en"><strong>Enter 9008:</strong> Power off → unplug → <strong>hold Vol+ only &amp; plug in</strong> (<code>TB322FC</code> long-side port) → <span class="btn-chip">Refresh Ports</span>.</span></li>
+      <li><span lang="ko"><strong>직접 설정 &amp; 검증:</strong> <code>WIPE</code>(첫 설치) / <code>NO-WIPE</code>(One UI 9 복구) 및 루팅 선택. <strong><code>TB520FU</code>는 리전(<code>PRC</code>/<code>ROW</code>) 직접 선택 + 확인 체크 필수</strong> → <span class="btn-chip">설정 적용 및 검증</span>.</span><span lang="en"><strong>Configure &amp; Verify:</strong> Pick <code>WIPE</code> or <code>NO-WIPE</code> + root. <strong><code>TB520FU</code> requires manual <code>PRC</code>/<code>ROW</code> + confirmation check</strong> → <span class="btn-chip">Apply &amp; Verify</span>.</span></li>
+      <li><span lang="ko"><strong>플래싱:</strong> 롤백 초과로 부팅 불가였다면 <span class="btn-chip">고급 옵션 ▼</span> → <span class="btn-chip">수동 롤백 설정</span>에서 EDL+TWRP 체크 후 <span class="btn-chip">EDL 플래싱 시작</span>.</span><span lang="en"><strong>Flash:</strong> If unbootable due to rollback, enable EDL+TWRP under <span class="btn-chip">Advanced ▼</span> → <span class="btn-chip">Manual Rollback</span>, then click <span class="btn-chip">Start EDL Flashing</span>.</span></li>
     </ol>
-    <details style="margin-top:14px" id="guide-edl-safety">
-      <summary class="flex"><span lang="ko">직접 복구 사전검사 · 중단 기록 긴급 복구 상세 규칙 (접힘)</span><span lang="en">Direct-EDL Preflight &amp; Interrupted Recovery Rules (Collapsed)</span> <svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+    <details style="margin-top:12px" id="guide-edl-safety">
+      <summary class="flex"><span lang="ko">사전검사 0건 질문 · 롤백 초기화 중단 시 긴급 복구 규칙</span><span lang="en">Preflight Zero-Read &amp; Interrupted Recovery Rules</span> <svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
       <div class="drawer">
         <ul>
-          <li><span lang="ko"><strong>사전검사 0건 질문:</strong> 기존 이미지가 비었거나 손상돼 A/B 슬롯 비교가 불가능할 때 기본 선택 <span class="btn-chip">아니요</span>는 쓰기 전에 안전 중단합니다. <span class="btn-chip">예</span>는 미확인 위험을 감수하는 복구용 선택이며 부팅을 보장하지 않습니다(확인된 롤백 초과·통신 오류·기종 불일치는 예외 불허).</span><span lang="en"><strong>Zero-Measurement Prompt:</strong> When no intact A/B slot can be read, default <span class="btn-chip">No</span> aborts safely before writing; <span class="btn-chip">Yes</span> is an emergency override that cannot guarantee boot (confirmed rollback excess, transport errors, and model mismatches are never bypassed).</span></li>
-          <li><span lang="ko"><strong>롤백 초기화 중단 시:</strong> 임시 변경 후 중지를 요청하면 원본 복구가 먼저 진행되므로 완료 전 USB를 뽑지 마세요. 재연결 실패 시 같은 기기인지 확인한 뒤 <span class="btn-chip">중단된 작업 복구</span>로 일시·단계·GUID 끝 6자리를 대조해 원본 <code>misc</code>·리커버리·LUN 4 GPT를 복구하세요(중단 기록·원본 파일 삭제 금지).</span><span lang="en"><strong>Interrupted Rollback Reset:</strong> Do not unplug until automatic restore completes. If reconnection fails, use <span class="btn-chip">Recover Interrupted Task</span> on the same PC/device (matching timestamp, stage, and last 6 GUID digits) to restore original <code>misc</code>, recovery, and LUN 4 GPT — never delete recovery records.</span></li>
-          <li><span lang="ko"><strong>설정 교체 중단 시:</strong> <code>.oneui-prep-switch</code> 폴더를 지우지 말고 원본 펌웨어 폴더에서 설정을 다시 적용해 복구하세요.</span><span lang="en"><strong>Interrupted Config Switch:</strong> Never delete <code>.oneui-prep-switch</code>; re-apply configuration in the firmware folder to recover cleanly.</span></li>
+          <li><span lang="ko"><strong>사전검사 0건 질문:</strong> 슬롯 비교 불가 시 기본 <span class="btn-chip">아니요</span>는 안전 중단, <span class="btn-chip">예</span>는 미확인 위험 감수(확인된 롤백 초과·기종 불일치는 예외 불허).</span><span lang="en"><strong>Zero-Read Prompt:</strong> Default <span class="btn-chip">No</span> aborts safely; <span class="btn-chip">Yes</span> accepts unverified risk (confirmed rollback/model mismatches never bypass).</span></li>
+          <li><span lang="ko"><strong>롤백 초기화 중단 시:</strong> 원본 복구 완료 전 USB 분리 금지. 실패 시 같은 PC·기기 9008 연결 후 <span class="btn-chip">중단된 작업 복구</span>(일시·단계·GUID 끝 6자리 대조)로 원본 <code>misc</code>·리커버리·LUN 4 GPT 복구(기록 삭제 금지).</span><span lang="en"><strong>Interrupted Rollback:</strong> Keep USB connected until restore finishes; if disconnected, use <span class="btn-chip">Recover Interrupted Task</span> on the same PC/device (never delete records).</span></li>
+          <li><span lang="ko"><strong>설정 교체 중단 시:</strong> <code>.oneui-prep-switch</code> 삭제 금지 — 펌웨어 폴더에서 설정을 다시 적용하면 자동 복구됩니다.</span><span lang="en"><strong>Interrupted Config Switch:</strong> Never delete <code>.oneui-prep-switch</code>; re-apply configuration to recover.</span></li>
         </ul>
       </div>
     </details>
   </section>
 
   <section class="panel" id="guide-tools">
-    <h2 class="cap"><svg aria-hidden="true"><use href="#i-grid"/></svg> <span lang="ko">4. 단독 도구 · 백업/복원 · KernelSU Next Manager · 로그</span><span lang="en">4. Standalone Tools · Backup/Restore · KernelSU Manager · Logs</span></h2>
+    <h2 class="cap"><svg aria-hidden="true"><use href="#i-grid"/></svg> <span lang="ko">4. 단독 도구 · 백업/복원 · KSU Manager · 로그</span><span lang="en">4. Standalone Tools · Backup/Restore · KSU · Logs</span></h2>
     <div class="grid">
       <div class="tile">
         <h3><span lang="ko">백업 / 복원</span><span lang="en">Backup / Restore</span></h3>
-        <p><span lang="ko">홈 → <span class="btn-chip">백업 / 복원</span> → <span class="btn-chip">기기 자동 진단</span>. Full 복원은 매니페스트·아카이브를 사전 대조하며, <strong>모듈 복원은 기본 OFF</strong>입니다. 설치 실패 앱의 내부 데이터는 덮어쓰지 않습니다.</span><span lang="en">Home → <span class="btn-chip">Backup / Restore</span> → <span class="btn-chip">Auto Diagnose</span>. Full restore verifies manifest &amp; archives first; <strong>module restore defaults to OFF</strong> and failed-install apps are never overwritten.</span></p>
-        <p style="margin-top:8px"><span lang="ko"><em>주의:</em> 중요 파티션 자동 백업 <code>.7z</code>는 복원 목록에 넣지 마세요. 푸시 알림만 문제면 고급 옵션의 <span class="btn-chip">FCM 푸시만 단독 복구</span>를 사용하세요.</span><span lang="en"><em>Note:</em> Never feed critical-partition <code>.7z</code> archives into user restore. For push-only issues, use <span class="btn-chip">FCM Push-Only Repair</span> under Advanced options.</span></p>
+        <p><span lang="ko">홈 → <span class="btn-chip">백업 / 복원</span> → <span class="btn-chip">기기 자동 진단</span>. Full 복원은 매니페스트 사전 검증 및 <strong>모듈 복원 기본 OFF</strong>. 중요 파티션 <code>.7z</code> 혼입 금지 · 푸시만 이상하면 <span class="btn-chip">FCM 푸시만 단독 복구</span> 사용.</span><span lang="en">Home → <span class="btn-chip">Backup / Restore</span> → <span class="btn-chip">Auto Diagnose</span>. Full restore verifies manifest first (<strong>modules OFF by default</strong>). Never load critical-partition <code>.7z</code>; use <span class="btn-chip">FCM Push-Only Repair</span> for push issues.</span></p>
       </div>
       <div class="tile">
         <h3>KernelSU Next Manager</h3>
-        <p><span lang="ko">홈 하단 <span class="btn-chip">KernelSU Next Manager ↗</span>는 순정 커널에 루팅을 추가하는 기능이 아니라 매니저 APK 설치 도구입니다.</span><span lang="en">Home footer <span class="btn-chip">KernelSU Next Manager ↗</span> installs the Manager APK (it does not root a stock kernel).</span></p>
-        <p style="margin-top:8px"><span lang="ko"><span class="btn-chip">최신 버전 조회</span>(<code>Spoofed</code> 권장) → <span class="btn-chip">다운로드 후 기기에 바로 설치 (ADB)</span> → 부팅 후 <code>Working</code> 확인 및 Full 백업용 <code>Shell(UID 2000)</code> 허용.</span><span lang="en">Click <span class="btn-chip">Check Latest</span> (<code>Spoofed</code> recommended) → <span class="btn-chip">Download &amp; Install via ADB</span> → confirm <code>Working</code> and grant <code>Shell (UID 2000)</code> for Full backups.</span></p>
+        <p><span lang="ko">매니저 APK 전용 설치 도구(순정 커널 루팅 아님). <span class="btn-chip">최신 버전 조회</span>(<code>Spoofed</code> 권장) → <span class="btn-chip">다운로드 후 ADB 설치</span> → 부팅 후 <code>Working</code> 및 <code>Shell(UID 2000)</code> 허용.</span><span lang="en">Manager APK installer (does not root stock kernel). <span class="btn-chip">Check Latest</span> (<code>Spoofed</code>) → <span class="btn-chip">Download &amp; ADB Install</span> → confirm <code>Working</code> &amp; grant <code>Shell (UID 2000)</code>.</span></p>
       </div>
     </div>
     <div class="note warn-note" style="margin-top:12px">
-      <strong><span lang="ko">자동 로그 &amp; 중요 파티션 백업 저장 위치 (하단 <span class="btn-chip">작업 로그 ▲</span>)</span><span lang="en">Automatic Logs &amp; Critical Partition Backups (Bottom <span class="btn-chip">Session Log ▲</span>)</span></strong>
+      <strong><span lang="ko">로그 &amp; 중요 파티션 백업 경로 (하단 <span class="btn-chip">작업 로그 ▲</span>)</span><span lang="en">Logs &amp; Critical Backups (Bottom <span class="btn-chip">Session Log ▲</span>)</span></strong>
       <div class="flex copy-row" style="margin:6px 0"><span role="status" aria-live="polite"></span><button class="solid flex" data-copy="guide-paths-code"><svg aria-hidden="true"><use href="#i-copy"/></svg> <span lang="ko">경로 복사</span><span lang="en">Copy paths</span></button></div>
       <pre><code id="guide-paths-code">%LOCALAPPDATA%\OneUI9_Prep_Tool\logs\
 %LOCALAPPDATA%\OneUI9_Prep_Tool\critical_backups\</code></pre>
-      <p style="margin-top:8px"><span lang="ko"><code>critical_backups</code>의 <code>.7z</code>와 <code>.manifest.json</code>은 기기 고유 정보이므로 함께 안전하게 보관하고 <strong>절대 타인과 공유하지 마세요.</strong></span><span lang="en">Files in <code>critical_backups</code> (<code>.7z</code> + <code>.manifest.json</code>) contain unique hardware data — keep them safe and <strong>never share them publicly.</strong></span></p>
+      <p style="margin-top:6px"><span lang="ko"><code>critical_backups</code>(<code>.7z</code> + <code>.manifest.json</code>)는 기기 고유 정보이므로 <strong>절대 타인 공유 금지</strong>.</span><span lang="en"><code>critical_backups</code> contains unique device data — <strong>never share publicly</strong>.</span></p>
     </div>
   </section>
 
   <section class="panel" id="guide-faq">
-    <h2 class="cap"><svg aria-hidden="true"><use href="#i-info"/></svg> <span lang="ko">5. 자주 묻는 질문 / 문제 해결 (FAQ)</span><span lang="en">5. Troubleshooting &amp; FAQ</span></h2>
+    <h2 class="cap"><svg aria-hidden="true"><use href="#i-info"/></svg> <span lang="ko">5. 자주 묻는 질문 (FAQ)</span><span lang="en">5. Troubleshooting &amp; FAQ</span></h2>
     <details id="guide-q1">
-      <summary class="flex"><span lang="ko">Q1. TB520FU C-to-C 자동 전환 후 9008이 안 잡혀요 (0바이트 시간 초과)</span><span lang="en">Q1. TB520FU C-to-C fails to detect 9008 (0-byte timeout)</span> <svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <summary class="flex"><span lang="ko">Q1. TB520FU C-to-C 전환 후 9008 미인식 (0바이트 시간 초과)</span><span lang="en">Q1. TB520FU C-to-C fails to detect 9008 (0-byte timeout)</span> <svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
       <div class="drawer">
         <ol>
-          <li><span lang="ko">USB 분리 → <strong>전원 + 볼륨(-)</strong> 길게 눌러 강제 재부팅</span><span lang="en">Unplug USB → hold <strong>Power + Volume (-)</strong> to force reboot</span></li>
-          <li><span lang="ko">재부팅 직후 <strong>전원 + 볼륨(-)</strong> 길게 눌러 Fastboot 진입</span><span lang="en">Immediately hold <strong>Power + Volume (-)</strong> to enter Fastboot</span></li>
-          <li><span lang="ko">볼륨 키로 <code>Power Off</code> 선택 → 전원 버튼으로 완전히 끄기</span><span lang="en">Select <code>Power Off</code> with Volume keys → press Power to shut down completely</span></li>
-          <li><span lang="ko">가급적 <strong>PC USB-A 포트</strong>에 <strong>볼륨(+)만 누른 채</strong> USB 연결</span><span lang="en">Hold <strong>Volume (+) only</strong> and connect to a <strong>PC USB-A port</strong></span></li>
-          <li><span lang="ko">9008 포트 확인 후 재시도 (홈으로 돌아왔다면 <strong>04 EDL 복구</strong> 직접 설치 이용)</span><span lang="en">Confirm 9008 port and retry (use <strong>04 EDL Recovery</strong> if back on Home)</span></li>
+          <li><span lang="ko">USB 분리 → <strong>전원 + 볼륨(-)</strong> 길게 눌러 강제 재부팅 → 직후 다시 <strong>전원 + 볼륨(-)</strong>으로 Fastboot 진입</span><span lang="en">Unplug → hold <strong>Power + Vol(-)</strong> to force reboot → immediately hold <strong>Power + Vol(-)</strong> for Fastboot</span></li>
+          <li><span lang="ko"><code>Power Off</code> 선택해 완전히 끄기 → <strong>PC USB-A 포트</strong>에 <strong>볼륨(+)만 누른 채</strong> 연결 → 9008 확인 후 재시도</span><span lang="en">Choose <code>Power Off</code> → hold <strong>Vol(+) only</strong> and connect to a <strong>PC USB-A port</strong> → retry</span></li>
         </ol>
       </div>
     </details>
     <details id="guide-q2">
-      <summary class="flex"><span lang="ko">Q2. USB / 9008 포트가 인식되지 않아요</span><span lang="en">Q2. USB / 9008 COM port is not recognized</span> <svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <summary class="flex"><span lang="ko">Q2. USB / 9008 포트가 잡히지 않아요</span><span lang="en">Q2. USB / 9008 COM port not detected</span> <svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
       <div class="drawer">
-        <ul>
-          <li><span lang="ko">ADB 점유 앱(<code>LTBox</code>·<code>scrcpy</code>·<code>Escrcpy</code>)을 모두 종료하고 <span class="btn-chip">ADB 재시작</span> 또는 USB 디버깅을 껐다 켜세요(Windows 오류 31은 포트 변경 또는 PC 재부팅).</span><span lang="en">Close competing ADB apps, click <span class="btn-chip">Restart ADB</span>, or toggle USB debugging (Windows Error 31: try another port or reboot PC).</span></li>
-          <li><span lang="ko">9008이 안 잡히면 도구 내 <span class="btn-chip">9008 드라이버 설치</span>로 내장 WHQL 서명 드라이버를 설치한 뒤 필요 시 PC를 재부팅하세요. <strong><code>TB322FC</code>는 반드시 긴 쪽 측면 USB 포트</strong>를 사용해야 합니다.</span><span lang="en">Use <span class="btn-chip">Install 9008 Driver</span> to install the bundled WHQL driver and reboot PC if needed. <strong><code>TB322FC</code> must use the long-side USB port.</strong></span></li>
-        </ul>
+        <p><span lang="ko">ADB 점유 앱 종료 후 <span class="btn-chip">ADB 재시작</span> 또는 USB 디버깅 재토글. 9008은 도구 내 <span class="btn-chip">9008 드라이버 설치</span>(WHQL) 후 필요 시 PC 재부팅. <strong><code>TB322FC</code>는 반드시 긴 쪽 측면 포트</strong> 사용.</span><span lang="en">Close competing ADB apps → <span class="btn-chip">Restart ADB</span> / re-toggle USB debugging. Run <span class="btn-chip">Install 9008 Driver</span> (WHQL) and reboot PC if needed. <strong><code>TB322FC</code> must use the long-side port.</strong></span></p>
       </div>
     </details>
     <details id="guide-q3">
-      <summary class="flex"><span lang="ko">Q3. ‘Your device is corrupt’가 뜨거나 롤백 초기화가 중단됐어요</span><span lang="en">Q3. ‘Your device is corrupt’ or rollback reset was interrupted</span> <svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <summary class="flex"><span lang="ko">Q3. ‘Your device is corrupt’ 또는 롤백 초기화 중단</span><span lang="en">Q3. ‘Your device is corrupt’ or interrupted rollback reset</span> <svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
       <div class="drawer">
-        <ul>
-          <li><span lang="ko">기종과 <code>TB520FU</code> 리전(<code>PRC</code>/<code>ROW</code>)이 맞는지 먼저 확인하고, 롤백 초과라면 잠금 상태에서 롤백 0 초기화(<code>TB520FU</code> Fastboot 또는 EDL+TWRP) 후 설치하세요.</span><span lang="en">Verify model and <code>TB520FU</code> region (<code>PRC</code>/<code>ROW</code>); if rollback exceeded, run locked rollback-0 reset (Fastboot on <code>TB520FU</code> or EDL+TWRP) before flashing.</span></li>
-          <li><span lang="ko">롤백 초기화 도중 중단 기록이 남았다면 임의로 재시도하지 말고, 같은 PC·기기를 9008로 연결해 <span class="btn-chip">원본 파티션 긴급 복구</span>로 원본 <code>misc</code>·리커버리·LUN 4 GPT를 복구한 뒤 다시 진단하세요.</span><span lang="en">If an interruption record exists, do not blindly retry — connect the same tablet in 9008 on the same PC and run <span class="btn-chip">Emergency Restore Original Partitions</span> first.</span></li>
-        </ul>
+        <p><span lang="ko">기종·<code>TB520FU</code> 리전 확인 후 롤백 초과면 잠금 유지 롤백 0 초기화 진행. 중단 기록이 있다면 임의 재시도 대신 같은 PC·기기 9008 연결 → <span class="btn-chip">원본 파티션 긴급 복구</span> 후 재진단하세요.</span><span lang="en">Verify model/region and run locked rollback-0 reset if exceeded. If interrupted, connect the same tablet in 9008 on the same PC → <span class="btn-chip">Emergency Restore Original Partitions</span> first.</span></p>
       </div>
     </details>
     <details id="guide-q4">
-      <summary class="flex"><span lang="ko">Q4. Play Integrity 3/3 STRONG / Play 프로텍트 인증이 안 나와요</span><span lang="en">Q4. Play Integrity 3/3 STRONG or Play Protect certification fails</span> <svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <summary class="flex"><span lang="ko">Q4. Play Integrity 3/3 STRONG / Play 프로텍트 미인증</span><span lang="en">Q4. Play Integrity 3/3 STRONG / Play Protect uncertified</span> <svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
       <div class="drawer">
-        <p><span lang="ko">기존 우회 모듈(PIF·TrickyStore·TEESimulator·AlwaysStrong)을 비활성화/삭제 후 재부팅 → <code>설정 → 애플리케이션</code>에서 <strong>Google Play 서비스</strong>와 <strong>Google Play 스토어</strong> 저장공간 데이터 삭제 → 스토어 재실행 후 인증 상태를 확인하세요. <button class="inline-link-btn" data-open-tab="pi">Play Integrity 상세 가이드 보기 →</button></span><span lang="en">Disable/remove legacy bypass modules (PIF, TrickyStore, TEESimulator, AlwaysStrong) and reboot → clear storage data for both <strong>Google Play services</strong> and <strong>Google Play Store</strong> → reopen Play Store and verify. <button class="inline-link-btn" data-open-tab="pi">View Play Integrity Guide →</button></span></p>
+        <p><span lang="ko">기존 우회 모듈(PIF·TrickyStore·TEESimulator 등) 비활성/삭제·재부팅 → <strong>Google Play 서비스</strong>·<strong>Google Play 스토어</strong> 데이터 삭제 후 스토어 재실행. <button class="inline-link-btn" data-open-tab="pi">Play Integrity 가이드 →</button></span><span lang="en">Remove legacy bypass modules &amp; reboot → clear data for <strong>Google Play services</strong> &amp; <strong>Play Store</strong> → reopen Play Store. <button class="inline-link-btn" data-open-tab="pi">Play Integrity Guide →</button></span></p>
       </div>
     </details>
     <details id="guide-q5">
-      <summary class="flex"><span lang="ko">Q5. v1.16+ 업데이트 후 서클 투 서치 ‘스크롤 및 번역’이 바로 안 보여요</span><span lang="en">Q5. Circle to Search ‘Scroll &amp; Translate’ does not appear right after updating</span> <svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <summary class="flex"><span lang="ko">Q5. 서클 투 서치 ‘스크롤 및 번역’이 안 보여요</span><span lang="en">Q5. Circle to Search ‘Scroll &amp; Translate’ missing</span> <svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
       <div class="drawer">
-        <p><span lang="ko"><code>설정 → 애플리케이션 → Google</code> 앱을 강제 종료 후 재실행하거나 기기를 1회 재부팅하면 즉시 반영됩니다.</span><span lang="en">Force-stop and relaunch the <code>Google</code> app (Settings → Apps → Google) or reboot once to refresh flags immediately.</span></p>
+        <p><span lang="ko"><code>설정 → 애플리케이션 → Google</code> 강제 종료 후 재실행 또는 기기 1회 재부팅으로 즉시 반영됩니다.</span><span lang="en">Force-stop and relaunch the <code>Google</code> app or reboot once.</span></p>
       </div>
     </details>
     <details id="guide-q6">
-      <summary class="flex"><span lang="ko">Q6. 백업이 끊기거나 오류 제보 시 무엇을 보내야 하나요?</span><span lang="en">Q6. Backup drops or what should I share in a bug report?</span> <svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <summary class="flex"><span lang="ko">Q6. 백업 끊김 &amp; 오류 제보 시 첨부 파일</span><span lang="en">Q6. Backup drops &amp; bug report files</span> <svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
       <div class="drawer">
-        <ul>
-          <li><span lang="ko">USB 허브를 빼고 PC 본체에 직결하세요. Full Mode의 <span class="btn-chip">LAN TCP 우선</span>은 신뢰할 수 있는 가정용 사설 Wi-Fi에서만 사용하세요.</span><span lang="en">Plug directly into the PC without a USB hub. Use Full Mode <span class="btn-chip">LAN TCP Priority</span> only on trusted private home Wi-Fi.</span></li>
-          <li><span lang="ko">오류 제보 시 <code>logs\session_*.log</code>(일련번호·개인 경로 마스킹)와 모델·이전 버전·진행 단계·오류 문구만 전달하세요. <strong>중요 파티션 백업(<code>.7z</code>)·매니페스트는 절대 첨부하지 마세요.</strong></span><span lang="en">Share only <code>logs\session_*.log</code> (redact serials/personal paths) plus model, previous version, step, and error text. <strong>Never attach critical-partition backups or manifests.</strong></span></li>
-        </ul>
+        <p><span lang="ko">USB 허브 제거 후 본체 직결(<span class="btn-chip">LAN TCP 우선</span>은 사설 Wi-Fi 전용). 제보 시 마스킹된 <code>logs\session_*.log</code> + 모델·이전 버전·오류 문구만 첨부(<strong>중요 파티션 백업·매니페스트 첨부 금지</strong>).</span><span lang="en">Plug directly into PC (<span class="btn-chip">LAN TCP</span> on trusted home Wi-Fi only). Share redacted <code>logs\session_*.log</code> + model/version/error only (<strong>never attach critical backups</strong>).</span></p>
       </div>
     </details>
   </section>
@@ -2187,6 +2157,23 @@ byId('theme').onclick=()=>{
   save('theme',root.dataset.theme);
   appearance();
 };
+function hydrateGuide() {
+  const latest = RELEASES[0] || {};
+  const latestVer = latest.ver || 'Latest';
+  const latestTool = (RELEASES.find(r => r.tool) || {}).tool || 'Prep Tool';
+  const repoBase = 'https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases';
+  const releaseUrl = latest.ver ? `${repoBase}/tag/${latest.ver}` : `${repoBase}/latest`;
+  let prepUrl = `${repoBase}/latest`;
+  for (const r of RELEASES) {
+    const note = (r.note && (r.note.ko || r.note.en)) || '';
+    const m = note.match(/https:\/\/github\.com\/[^"']+OneUI_Prep_Tool_[^"']+\.exe/);
+    if (m) { prepUrl = m[0]; break; }
+  }
+  all('[data-latest-ver]').forEach(el => { el.textContent = latestVer; });
+  all('[data-latest-tool]').forEach(el => { el.textContent = latestTool; });
+  all('[data-latest-release-url]').forEach(el => { el.href = releaseUrl; });
+  all('[data-latest-prep-url]').forEach(el => { el.href = prepUrl; });
+}
 function panels() {
   const idx=Math.max(0,tabNames.indexOf(current));
   rove(tabs,idx,'aria-selected');
@@ -2306,6 +2293,7 @@ function render() {
   all('.langs button').forEach(b=>b.setAttribute('aria-pressed',String(b.lang===root.lang)));
   all('[role=status]').forEach(s=>s.textContent='');
   appearance();
+  hydrateGuide();
   cards();
   panels();
 }
