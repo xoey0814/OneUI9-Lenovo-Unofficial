@@ -3,17 +3,52 @@
 > **Supported Devices:** **Lenovo Legion Y700 4Gen (`TB322FC`)** · **YogaPad Pro 12.7 (`TB520FU`)**  
 > Locked Bootloader (`Verified Boot Green`) · **Play Integrity `3/3 STRONG` & Play Protect Certified (Non-Root)** · Widevine L1 · SELinux Enforcing · Unified Local OTA (Stock & KernelSU)
 
-> 💡 **웹 버전 (기기 필터 · 한국어/English 전환 · Play Integrity 적용 원리 통합):** 👉 [패치내역 웹페이지 바로가기 (Korean)](https://xoey0814.github.io/OneUI9-Lenovo-Unofficial/) · [English](https://xoey0814.github.io/OneUI9-Lenovo-Unofficial/?lang=en) · [Play Integrity 원리](https://xoey0814.github.io/OneUI9-Lenovo-Unofficial/?tab=pi)
+> 💡 **웹 버전 (기기 필터 · 한국어/English 전환 · Play Integrity 적용 원리 통합):** 👉 [패치내역 웹페이지 바로가기 (Korean)](https://xoey0814.github.io/OneUI9-Lenovo-Unofficial/?lang=ko) · [English](https://xoey0814.github.io/OneUI9-Lenovo-Unofficial/?lang=en) · [Play Integrity 원리](https://xoey0814.github.io/OneUI9-Lenovo-Unofficial/?tab=pi&lang=ko)
 >
 > **지원 범위:** 갤럭시 스토어·Good Lock·**DeX(유선·무선·단독)**·세컨드 스크린·**Smart View(무선 디스플레이)**·**보안 폴더**·**직장 프로필**·**삼성 헬스**·**삼성 TV 플러스**·**비루팅 Play Integrity `3/3 STRONG` & Play 프로텍트 기기 인증** 정상 작동  
-> *(제외: 하드웨어 TEE/VaultKeeper/SAK 필수 Knox 서비스[삼성 패스·삼성 월렛·자동 차단·보안 Wi-Fi·갤러리 비공개 앨범], 퍼스널 데이터 인텔리전스, 온디바이스 오프라인 AI, 갤럭시 아바타 카메라)*
+> *(제외: 하드웨어 TEE/VaultKeeper/SAK 필수 Knox 서비스[삼성 패스·삼성 월렛·자동 차단·보안 Wi-Fi·갤러리 비공개 앨범], 퍼스널 데이터 인텔리전스, 온디바이스 오프라인 AI)*
 
 ---
 
 ## 한국어 패치내역 (버전을 클릭해 펼치기)
 
 <details open>
-<summary><strong>Release v1.16 (2026-12-31 · 최신)</strong> — 원클릭 온라인 Delta OTA &amp; 주기적 알림 · 로컬 OTA DeadSystemException 수정 · 서클 투 서치 스크롤 번역 복구 · 삼성 공유 캘린더 1044 해결 · Qualcomm QPerformance 앱 실행 부스트 복구</summary>
+<summary><strong>Release v1.17 (2027-01-01 · 최신 · Prep Tool v1.3.9)</strong> — 블루투스 SW SSC 48kHz/24-bit 해금 &amp; AAC/LDAC 오프로드·듀얼오디오 수정 · 삼성 게임부스터 성능/균형/배터리절약 ↔ 레노버 성능 HAL 양 기종 연동 · 갤럭시 아바타 카메라 &amp; 화면녹화 셀카 PIP · 전수 감사 100+ 안정화 · Prep Tool v1.3.9</summary>
+
+#### 양 기기 공통
+- **블루투스 오디오 R4 전면 개선 (`oneui_Bluetooth_v13.apk` · `oneui_libbluetooth_jni_v14.so`):**
+  - `v1.14` Enforcing 전환 이후 `bluetooth` 도메인의 `vendor_default_prop` 읽기가 차단되어 AAC/LDAC 하드웨어 오프로드가 무음 폴백되던 숨겨진 P0 회귀를 `bluetooth_prop`(`persist.bluetooth.samsung.a2dp_offload.cap`) 전환으로 근본 수정했습니다.
+  - 갤럭시 버즈 등 삼성 이어폰 단독 연결 시 **소프트웨어 SSC (`48kHz/24-bit`)**를 정식 지원하며, 듀얼 오디오·기기 전환 시 QTI AIDL `AudioStreamOutSink`에서 `-38` 빨리감기 오류를 유발하던 1초 재시작 락아웃을 제거했습니다(버즈4 프로 SW SSC · Shokz AAC HW 오프로드 · LDAC 96kHz/32-bit/990kbps HW 오프로드 · 듀얼 오디오 SW SBC 동시 재생 및 일시정지 후 SSC 자동 복귀 실기 검증 완료).
+- **삼성 게임부스터 성능 / 균형 / 배터리 절약 ↔ 레노버 순정 성능 HAL 양 기종 실시간 연동 (`oneui-sehbt.jar` + SELinux):**
+  - 기존에 FPS·해상도 조절만 동작하고 성능/균형/배터리 절약 프리셋이 무동작이던 문제를 해결했습니다. 삼성 공식 `gamemanager` Binder(`TX #1`/`#16`) 및 `GOS IPM`의 `Settings.Secure.allow_more_heat_value`를 750 ms 주기로 감지해 레노버 `IPerformance/default` CPU 거버너와 `QTI Perf2` GPU 클럭 상한에 즉시 연동합니다(전체 설정 및 게임별 개별 맞춤 설정 모두 지원, 게임 종료·홈 복귀·화면 꺼짐 시 `walt` + GPU 상한 해제 자동 원복, 기존 레노버 게임도우미 모드 100% 보존).
+  - **`TB322FC` (`policy 0/6`):** 성능(`performance` · `1100 MHz`) · 균형(`walt` · `900 MHz`) · 배터리 절약(`conservative` · `607 MHz`).
+  - **`TB520FU` (`policy 0/2/5/7`):** 성능(`performance` · `903 MHz`) · 균형(`walt` · `720 MHz`) · 배터리 절약(`conservative` · `500 MHz`).
+- **갤럭시 아바타 카메라 (`AREmoji`) &amp; 화면 녹화 셀프 동영상 PIP 지원:**
+  - `AREmoji.apk`에 표준 Camera2 (`PRIVATE-34`/`JPEG-256`/`YUV-35`) 폴백 및 null 가드를 추가하고 구형 OAT를 제거해 양 기종에서 크래시 없는 라이브 프리뷰·마스크 촬영을 복구했습니다.
+  - `floating_feature.xml`에서 `-pip` 제한을 제거해 `SmartCapture.apk` 무변조 상태(갤럭시 스토어 최신 업데이트 포함)로 화면 녹화 `셀프 동영상 크기` PIP 옵션을 정식 활성화했습니다.
+- **전수 감사 기반 코어·앱·시스템 대규모 안정화 &amp; 경량화:**
+  - **OTA &amp; 설정 (`SecSettings` 21건 · `oneui_app_pins.sh`):** 온라인/로컬 OTA 안정화, 원자적 KSU OTA 가드 자동 2단 재부팅 복원(양 기종 `63.3s`/`87.8s` Wi-Fi ADB 자동 복구 실증), BT APEX 마운트 검증 롤백, 부팅 시 `ro.oneui.hw_region` 자동 발행.
+  - **핵심 JAR 8종 (35건) &amp; 시스템 APK 4종 (16건) &amp; `oneui-sehbt` (19건):** `framework`/`services`/`semwifi-service`/`FabricCryptoLib`/`QPerformance`/`UxPerformance` 메모리·딥슬립·레이스 정리, `SystemUI`(DeX 재연결 고유 ID 수정 포함)/`TouchWizHome_2017`/`SmartManager_v5` 보강, `LenovoPenKB 1.0-r31` 업데이트, `oneui-sehbt` `O01~O19` + `--verify-bypass` 진단 추가.
+  - **SELinux 정합화 &amp; 잔재 정리:** 양 기종 중복 규칙 정리(`-48`/`-54`건) 및 `strict neverallow +0` (`TB322FC 36==36` · `TB520FU 109==109`), `PERMISSIVE=0` 유지; 미사용 레거시/MTK 17개 파일(`5.05 MiB`) 안전 정리.
+
+#### YogaPad Pro 12.7 전용 (`TB520FU`)
+- **`vbmeta` raw `dd` 슬롯 덮어쓰기 및 SELinux 쓰기 권한 완전 제거:** 부팅 시 `vbmeta` 블록을 직접 덮어쓰던 위험 경로를 제거하고 읽기 전용 `sys.oneui.slot_sync_status` 검증으로 전환했습니다.
+- **Qualcomm `pineapple.api34` GPU 드라이버 정식 지정 (`/product/etc/build.prop`):** `ro.gfx.driver.1=com.qualcomm.qti.gpudrivers.pineapple.api34`를 정식 반영했습니다.
+- **레노버 순정 성능 HAL 해금:** Treble 34.0 neverallow를 100% 준수하는 AIDL V1 해시 + 4정책 토폴로지 검증으로 `TB520FU`에서도 삼성 게임부스터 CPU/GPU 제어가 정식 동작합니다.
+
+#### PC 도구 (`OneUI_Prep_Tool v1.3.9`)
+- **`TB520FU` 하드웨어 리전(`PRC`/`ROW`) 정밀 판별 &amp; 안전 게이트:** 순정 ZUI/ZUX 및 One UI 9 v1.17(`ro.oneui.hw_region`)에서 기기 트리 `region_country`를 자동 대조하며, 충돌·미확정 시 기존 선택을 해제하고 출시 지역 직접 확인 체크 전까지 플래싱을 차단합니다.
+- **Windows USB 3.0 속도 감지 &amp; 백업/복원 원자적 안전성 강화:** 일반 셸로 USB 속도를 읽지 못할 때 Windows USB 허브·시리얼 대조 감지(`windows_usb.py`, Basic Mode 루트 무요청)를 지원하고, 저장소 복원 전 `/data/local/tmp` 여유 공간(`1.2× + 2 GiB`)·원격 SHA-256 스테이징 검증, 7-Zip 부분 아카이브 테스트·해시 후 원자적 교체, FCM 전용 복구 제외 필터 및 실패 마커 보존을 적용했습니다.
+- **EDL·롤백·진단·UI 전수 감사 안정화 (`564` 자동 테스트):** GPT 범위·`userdata`/`vbmeta_system` 중첩 쓰기 차단, 롤백 `SAFE`(실측 vs SPL 추정)/`SPL ↑`/`HIGH` 판정 세분화, KSU 다운로드 오리진·리다이렉트·서명 핀 검증, 로그 비밀값 마스킹, 작업 중 창 닫기 보호·`Stop` 버튼 우선 노출 및 `사용방법_필독.txt` 전면 최신화를 반영했습니다.
+
+> **v1.16 → v1.17 · 순정/KSU 공용 단일 Delta OTA &amp; Prep Tool v1.3.9 (GitHub Releases 원클릭 지원)**  
+> [TB322FC 167.18 MiB](https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.17/TB322FC_OneUI9_v1.16_to_v1.17_Delta_OTA.zip) · [TB520FU 164.16 MiB](https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.17/TB520FU_OneUI9_v1.16_to_v1.17_Unified_Delta_OTA.zip) · [Prep Tool v1.3.9 (52.02 MiB)](https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.17/OneUI_Prep_Tool_1.3.9.exe)<br>
+> `/vendor` · `/odm` · `vendor_boot` · `dtbo` · `vbmeta.img` · `persist` 및 `TB322FC` `/product` 100% 무변조, `TB520FU`의 `2026-08` 롤백 트랙(`1785888000`)과 양 기종 `Play Integrity 3/3 STRONG` + `기기가 인증됨` + `Widevine L1`을 유지합니다.
+
+</details>
+
+<details>
+<summary><strong>Release v1.16 (2026-12-31)</strong> — 원클릭 온라인 Delta OTA &amp; 주기적 알림 · 로컬 OTA DeadSystemException 수정 · 서클 투 서치 스크롤 번역 복구 · 삼성 공유 캘린더 1044 해결 · Qualcomm QPerformance 앱 실행 부스트 복구</summary>
 
 #### 양 기기 공통
 - **로컬 OTA `applyPayload` `DeadSystemException` 근본 수정 (`SecSettings`):** `v1.14+` Enforcing 환경에서 다운로드·최근 항목·삼성 내 파일·외장 microSD·USB OTG 등 `content://` URI로 OTA 파일을 선택할 때 `MediaProvider` FD(`media_rw_data_file`)가 `update_engine`에 거부되어 발생하던 `android.os.DeadSystemException`을 근본 해결했습니다(FUSE 경로 재매핑 및 안전한 캐시 스테이징, SELinux 완화 없음).
@@ -209,7 +244,7 @@
 #### 양 기기 공통
 - **비루팅 네이티브 Play Integrity `3/3 STRONG` & Google Play 프로텍트 `기기가 인증됨` 기본 지원:**
   - 별도 루팅, PIF, TrickyStore, AlwaysStrong, 유출 키박스 없이 부트로더 잠금(`Verified Boot Green`) + 각 기기 출고 순정 `StrongBox`만으로 **Play Integrity `BASIC / DEVICE / STRONG (3/3)`**과 **Play 스토어 `기기가 인증됨`**을 기본 통과합니다.
-  - `com.google.android.gms` 및 `com.google.android.gms.unstable` 2개 프로세스에만 기기 순정 벤더 지문을 동적 정합하고, 나머지 모든 앱과 시스템 UI는 기존 One UI 모델(`SM-X840` / `SM-X940`)을 그대로 유지합니다. ([적용 원리 기술 참고](https://xoey0814.github.io/OneUI9-Lenovo-Unofficial/?tab=pi))
+  - `com.google.android.gms` 및 `com.google.android.gms.unstable` 2개 프로세스에만 기기 순정 벤더 지문을 동적 정합하고, 나머지 모든 앱과 시스템 UI는 기존 One UI 모델(`SM-X840` / `SM-X940`)을 그대로 유지합니다. ([적용 원리 기술 참고](https://xoey0814.github.io/OneUI9-Lenovo-Unofficial/?tab=pi&lang=ko))
   - *※ **기존 루팅 우회 모듈 사용자 필수 안내:** `PlayIntegrityFix` · `AlwaysStrong` · `TEESimulator` · `TrickyStore` 등이 활성화돼 있으면 네이티브 경로와 충돌합니다. ① 해당 모듈을 **반드시 비활성화 또는 삭제 후 재부팅** → ② **`Google Play 서비스`와 `Google Play 스토어` 2개 앱 데이터 삭제** → ③ Play 스토어 재실행 후 `기기가 인증됨` 및 Integrity Checker `3/3 STRONG` 통과를 확인하세요. (클린 풀 EDL 설치자는 별도 작업 불필요)*
 - **삼성 보안 폴더(`User 150+`) · 직장 프로필 · 삼성 헬스 · 삼성 TV 플러스 네이티브 지원:**
   - 별도 루팅/KnoxPatch 모듈 없이 비루팅 순정 상태에서 **보안 폴더**, **직장 프로필**, **삼성 헬스**, **삼성 TV 플러스**가 정상 작동하며 스토어 앱 업데이트도 그대로 유지됩니다. *(삼성 패스·월렛·자동 차단·보안 Wi-Fi·갤러리 비공개 앨범은 하드웨어 TEE/VaultKeeper/SAK 의존으로 제외)*
@@ -389,12 +424,47 @@
 ## English Changelog (Click to Expand)
 
 <details>
-<summary><strong>🌐 View Full English Changelog (v1.0 ~ v1.16)</strong></summary>
+<summary><strong>🌐 View Full English Changelog (v1.0 ~ v1.17)</strong></summary>
 
 <br>
 
 <details open>
-<summary><strong>Release v1.16 (2026-12-31 · Latest)</strong> — One-Click Online Delta OTA &amp; Periodic Alerts · Fixed Local OTA DeadSystemException · Fixed Circle to Search Scroll &amp; Translate · Fixed Samsung Shared Calendar 1044 · Guarded Qualcomm QPerformance Launch Boost</summary>
+<summary><strong>Release v1.17 (2027-01-01 · Latest · Prep Tool v1.3.9)</strong> — Bluetooth SW SSC 48kHz/24-bit &amp; Enforcing Offload/Dual Audio Fix · Samsung Game Booster Perf/Balanced/Battery Saver ↔ Lenovo HAL (Both Boards) · Galaxy Avatar Camera &amp; Screen Recorder Selfie PIP · 100+ Full-Audit Fixes · Prep Tool v1.3.9</summary>
+
+#### Both devices
+- **Bluetooth Audio R4 Overhaul (`oneui_Bluetooth_v13.apk` · `oneui_libbluetooth_jni_v14.so`):**
+  - Fixed a hidden `v1.14+` Enforcing SELinux regression where `vendor_default_prop` denials silently disabled AAC/LDAC HW offload (switched to `bluetooth_prop`: `persist.bluetooth.samsung.a2dp_offload.cap`).
+  - Unlocked **Software SSC (`48kHz/24-bit`)** for single-peer Samsung Galaxy Buds and removed the 1-second restart lockout (`0x68cbb8`) that triggered QTI AIDL `-38` fast-forward on Dual Audio/peer transitions (live-verified: Buds4 Pro SW SSC, Shokz AAC HW offload, LDAC 96kHz/32-bit/990kbps HW offload, Dual Audio SW SBC + automatic SSC recovery on pause).
+- **Samsung Game Booster Performance / Balanced / Battery Saver ↔ Lenovo Performance HAL Integration (`oneui-sehbt.jar` + SELinux):**
+  - Fixed Samsung Game Booster performance presets having zero hardware effect while FPS/Resolution worked. Reads official Samsung `gamemanager` Binder (`TX #1`/`#16`) + `GOS IPM` `Settings.Secure.allow_more_heat_value` at 750 ms cadence to drive Lenovo `IPerformance/default` CPU governors and `QTI Perf2` GPU max-frequency caps live across both global and per-game custom overrides, automatically rolling back to `walt` + uncapped GPU on game exit/Home/screen-off while preserving Lenovo Legion mode (`provider=1`) 100%.
+  - **`TB322FC` (`policy 0/6`):** Performance (`performance` / `1100 MHz`) · Balanced (`walt` / `900 MHz`) · Battery Saver (`conservative` / `607 MHz`).
+  - **`TB520FU` (`policy 0/2/5/7`):** Performance (`performance` / `903 MHz`) · Balanced (`walt` / `720 MHz`) · Battery Saver (`conservative` / `500 MHz`).
+- **Galaxy Avatar Camera (`AREmoji`) &amp; Screen Recorder Selfie PIP:**
+  - Added standard Camera2 fallback &amp; null guards to `AREmoji.apk` (with stale OAT removed) restoring crash-free live preview and mask capture on both boards.
+  - Removed `-pip` from `floating_feature.xml` so Selfie Video PIP works natively even on Galaxy Store-updated Samsung Capture with zero APK patching.
+- **Comprehensive Full-Audit Hardening, Debloat &amp; Deep-Sleep Optimization:**
+  - **OTA &amp; Settings (`SecSettings` 21 fixes · `oneui_app_pins.sh`):** Online/local OTA polish, atomic KSU OTA guard automatic double-reboot recovery (live-verified on both tablets), verified BT APEX mount rollback, boot-published `ro.oneui.hw_region`.
+  - **Core JARs ×8 (35 fixes), System APKs ×4 (16 fixes) &amp; `oneui-sehbt` (19 fixes):** Stability/deep-sleep/race fixes across `framework`, `services`, `semwifi-service`, `FabricCryptoLib`, `QPerformance`, `UxPerformance`, `SystemUI` (including DeX reconnect unique-ID fix), `TouchWizHome_2017`, `SmartManager_v5`, `LenovoPenKB 1.0-r31`, and `--verify-bypass` hardware probe.
+  - **SELinux &amp; Cleanup:** Pruned redundant grants (`-48`/`-54`), kept `strict neverallow +0` (`36==36` / `109==109`) &amp; `PERMISSIVE=0`, and safely removed 17 zero-consumer legacy/MTK files (`5.05 MiB`).
+
+#### YogaPad Pro 12.7 only (`TB520FU`)
+- **Removed raw `vbmeta` `dd` slot sync &amp; SELinux write grant:** Replaced with read-only `sys.oneui.slot_sync_status` reporting.
+- **Configured Qualcomm `pineapple.api34` GPU driver (`/product/etc/build.prop`):** Set `ro.gfx.driver.1=com.qualcomm.qti.gpudrivers.pineapple.api34`.
+- **Unlocked Native Lenovo Performance HAL:** Validated via AIDL V1 interface hash + 4-policy CPU topology (`policy 0/2/5/7`) with zero vendor-binary file reads (100% Treble 34.0 neverallow compliant).
+
+#### PC Tool (`OneUI_Prep_Tool v1.3.9`)
+- **`TB520FU` Hardware Region (`PRC`/`ROW`) Auto-Detection &amp; Safety Gate:** Cross-checks device-tree `region_country` across stock ZUI/ZUX and One UI 9 v1.17 (`ro.oneui.hw_region`), clearing stale selection and blocking flashing until explicit hardware-region confirmation on unknown/conflicting states.
+- **Windows USB 3.0 Speed Detection &amp; Atomic Staged Backup/Restore:** Adds Windows hub/serial USB speed detection (`windows_usb.py`, zero root requests in Basic Mode), `/data/local/tmp` free-space (`1.2× + 2 GiB`) + remote SHA-256 staged storage restore verification, 7-Zip partial-archive test/hash atomic publication, FCM-only exclusion filtering, and failure-marker preservation.
+- **Full-Audit EDL, Rollback, Diagnostics &amp; UI Hardening (`564` automated tests):** Blocks GPT/`userdata`/`vbmeta_system` overlapping writes, distinguishes measured vs SPL-estimated rollback verdicts (`SAFE`/`SPL ↑`/`HIGH`), hardens KSU download origins/redirects/signature pinning, redacts secrets in logs, guards window close &amp; prioritizes `Stop` during busy operations, and updates the user guide (`사용방법_필독.txt`).
+
+> **v1.16 → v1.17 · Single unified Stock/KSU Delta OTA &amp; Prep Tool v1.3.9 (GitHub Releases One-Click Supported)**  
+> [TB322FC 167.18 MiB](https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.17/TB322FC_OneUI9_v1.16_to_v1.17_Delta_OTA.zip) · [TB520FU 164.16 MiB](https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.17/TB520FU_OneUI9_v1.16_to_v1.17_Unified_Delta_OTA.zip) · [Prep Tool v1.3.9 (52.02 MiB)](https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.17/OneUI_Prep_Tool_1.3.9.exe)<br>
+> `/vendor` · `/odm` · `vendor_boot` · `dtbo` · `vbmeta.img` · `persist` (and `TB322FC` `/product`) remain 100% untouched. `TB520FU` preserves the `2026-08` rollback track (`1785888000`); both devices preserve `Play Integrity 3/3 STRONG`, Play Protect certification, and `Widevine L1`.
+
+</details>
+
+<details>
+<summary><strong>Release v1.16 (2026-12-31)</strong> — One-Click Online Delta OTA &amp; Periodic Alerts · Fixed Local OTA DeadSystemException · Fixed Circle to Search Scroll &amp; Translate · Fixed Samsung Shared Calendar 1044 · Guarded Qualcomm QPerformance Launch Boost</summary>
 
 #### Both devices
 - **Fixed Local OTA `applyPayload` `DeadSystemException` (`SecSettings`):** Resolved Enforcing SELinux denials when selecting OTA ZIPs via Downloads, Recent, Samsung My Files, microSD, or USB OTG `content://` URIs (`MediaProvider` `media_rw_data_file` FD) using FUSE path remapping and safe staging with zero SELinux relaxation.
@@ -536,7 +606,7 @@
 <summary><strong>Release v1.8 (2026-12-23)</strong> — Native Non-Root Play Integrity 3/3 STRONG &amp; Play Protect Certified · Secure Folder / Work Profile / Samsung Health / Samsung TV Plus · Smart View · Wi-Fi / Battery SOH / Dolby / Stability</summary>
 
 - **Common:**
-  - **Native Non-Root Play Integrity `3/3 STRONG` &amp; Play Protect Certified:** Aligns hardware vendor identity dynamically inside `com.google.android.gms` and `com.google.android.gms.unstable` only (no root, PIF, TrickyStore, or external keybox required; all other apps keep `SM-X840`/`SM-X940`). See [technical notes](https://xoey0814.github.io/OneUI9-Lenovo-Unofficial/?tab=pi). *(Important for rooted users with `PlayIntegrityFix` / `AlwaysStrong` / `TEESimulator` / `TrickyStore`: disable or remove those modules and reboot, then clear app data for both `Google Play services` and `Google Play Store` and relaunch Play Store to confirm Certified & `3/3 STRONG`.)*
+  - **Native Non-Root Play Integrity `3/3 STRONG` &amp; Play Protect Certified:** Aligns hardware vendor identity dynamically inside `com.google.android.gms` and `com.google.android.gms.unstable` only (no root, PIF, TrickyStore, or external keybox required; all other apps keep `SM-X840`/`SM-X940`). See [technical notes](https://xoey0814.github.io/OneUI9-Lenovo-Unofficial/?tab=pi&lang=en). *(Important for rooted users with `PlayIntegrityFix` / `AlwaysStrong` / `TEESimulator` / `TrickyStore`: disable or remove those modules and reboot, then clear app data for both `Google Play services` and `Google Play Store` and relaunch Play Store to confirm Certified & `3/3 STRONG`.)*
   - **Native Secure Folder (`User 150+`), Work Profile, Samsung Health &amp; Samsung TV Plus:** Works natively without root/KnoxPatch while keeping store updates intact. *(Hardware TEE/VaultKeeper/SAK-dependent services—Samsung Pass, Wallet, Auto Blocker, Secure Wi-Fi, Gallery Private Album—remain excluded.)*
   - **Smart View (Wireless Display / Non-HDCP Miracast):** Added `wlan.wfd.hdcp=disable` for external Miracast displays (verified on Windows 11 Wireless Display with zero impact on `Widevine L1` / `HDCP-2.3`). *(Second Screen works normally; Wireless DeX is excluded—`scrcpy` desktop mode recommended.)*
   - **Samsung Wi-Fi State &amp; Traffic Stats (`semwifi-service.jar`):** Restored `SemClientModeImpl` `ConnectedState` and eliminated ~60/min `mSemTrafficStats is null` errors.

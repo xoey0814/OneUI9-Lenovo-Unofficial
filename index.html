@@ -820,7 +820,7 @@ adb -s $serial logcat -d -v threadtime -t 1500 | Select-String 'OneUiKeyAttestat
 <script>
 const UI = {
   ko: {
-    pageTitleChangelog: 'One UI 9.0 Lenovo 포팅 패치내역 (v1.0 ~ v1.16)',
+    pageTitleChangelog: 'One UI 9.0 Lenovo 포팅 패치내역 (v1.0 ~ v1.17)',
     lblVer: '버전',
     lblDev: '기기',
     allVer: '전체 보기',
@@ -837,12 +837,12 @@ const UI = {
     infoTitle: '이용 안내 & 유의사항',
     infoItems: [
       '<strong>설치 방법:</strong> 풀펌웨어 동봉 <code>사용방법_필독.txt</code>를 먼저 꼭 읽어주세요. 작업 전 중요 데이터 백업은 필수이며, 모든 설치·사용은 본인 책임 하에 진행합니다.',
-      '<strong>지원 범위 (v1.16 기준):</strong> 갤럭시 스토어, Good Lock, <strong>DeX(유선·무선·단독)</strong>, 세컨드 스크린, <strong>Smart View(무선 디스플레이)</strong>, <strong>보안 폴더</strong>, <strong>직장 프로필</strong>, <strong>삼성 헬스</strong>, <strong>삼성 TV 플러스</strong>, <strong>비루팅 Play Integrity 3/3 STRONG &amp; Play 프로텍트 기기 인증</strong>이 정상 작동합니다. 단, 하드웨어 TEE/VaultKeeper/SAK 필수 Knox 서비스(삼성 패스·월렛·자동 차단·보안 Wi-Fi·갤러리 비공개 앨범), 퍼스널 데이터 인텔리전스, 온디바이스 오프라인 AI, 갤럭시 아바타 카메라는 제외됩니다.',
+      '<strong>지원 범위 (v1.17 기준):</strong> 갤럭시 스토어, Good Lock, <strong>DeX(유선·무선·단독)</strong>, 세컨드 스크린, <strong>Smart View(무선 디스플레이)</strong>, <strong>보안 폴더</strong>, <strong>직장 프로필</strong>, <strong>삼성 헬스</strong>, <strong>삼성 TV 플러스</strong>, <strong>비루팅 Play Integrity 3/3 STRONG &amp; Play 프로텍트 기기 인증</strong>이 정상 작동합니다. 단, 하드웨어 TEE/VaultKeeper/SAK 필수 Knox 서비스(삼성 패스·월렛·자동 차단·보안 Wi-Fi·갤러리 비공개 앨범), 퍼스널 데이터 인텔리전스, 온디바이스 오프라인 AI는 제외됩니다.',
       '<strong>PC 세컨드 스크린 터치 팁:</strong> 윈도우 <code>Win+K</code> 연결 화면에서 <em>\'이 디바이스에서 마우스, 키보드, 터치 및 펜 입력 허용\'</em> 체크박스를 켜 주세요.'
     ]
   },
   en: {
-    pageTitleChangelog: 'One UI 9.0 Lenovo Port Changelog (v1.0 ~ v1.16)',
+    pageTitleChangelog: 'One UI 9.0 Lenovo Port Changelog (v1.0 ~ v1.17)',
     lblVer: 'Ver',
     lblDev: 'Device',
     allVer: 'All',
@@ -859,7 +859,7 @@ const UI = {
     infoTitle: 'Usage Notes & Disclaimer',
     infoItems: [
       '<strong>Installation:</strong> Please read the bundled installation guide (<code>사용방법_필독.txt</code>) before flashing. Always back up important data first; install and use at your own risk.',
-      '<strong>Feature Coverage (v1.16):</strong> Core One UI features—Galaxy Store, Good Lock, <strong>DeX (Wired, Wireless &amp; Standalone)</strong>, Second Screen, <strong>Smart View (Wireless Display)</strong>, <strong>Secure Folder</strong>, <strong>Work Profile</strong>, <strong>Samsung Health</strong>, <strong>Samsung TV Plus</strong>, and <strong>non-root Play Integrity 3/3 STRONG &amp; Play Protect Certification</strong>—work normally. Hardware TEE/VaultKeeper/SAK-dependent services (Samsung Pass, Wallet, Auto Blocker, Secure Wi-Fi, Gallery Private Album), Personal Data Intelligence, on-device Offline AI, and Galaxy Avatar Camera are excluded.',
+      '<strong>Feature Coverage (v1.17):</strong> Core One UI features—Galaxy Store, Good Lock, <strong>DeX (Wired, Wireless &amp; Standalone)</strong>, Second Screen, <strong>Smart View (Wireless Display)</strong>, <strong>Secure Folder</strong>, <strong>Work Profile</strong>, <strong>Samsung Health</strong>, <strong>Samsung TV Plus</strong>, and <strong>non-root Play Integrity 3/3 STRONG &amp; Play Protect Certification</strong>—work normally. Hardware TEE/VaultKeeper/SAK-dependent services (Samsung Pass, Wallet, Auto Blocker, Secure Wi-Fi, Gallery Private Album), Personal Data Intelligence, on-device Offline AI, and Galaxy Avatar Camera are excluded.',
       '<strong>Windows Second Screen Touch Tip:</strong> On your PC (<code>Win+K</code> cast menu), enable <em>"Allow mouse, keyboard, touch, and pen input from this device"</em>.'
     ]
   }
@@ -867,8 +867,74 @@ const UI = {
 
 const RELEASES = [
   {
-    "ver": "v1.16",
+    "ver": "v1.17",
     "latest": true,
+    "tool": "Prep Tool v1.3.9",
+    "date": "2027-01-01",
+    "title": {
+      "ko": "Release v1.17",
+      "en": "Release v1.17"
+    },
+    "summary": {
+      "ko": "블루투스 SW SSC 48kHz/24-bit 해금 & AAC/LDAC 오프로드·듀얼오디오 수정 · 삼성 게임부스터 성능/균형/배터리절약 ↔ 레노버 성능 HAL 양 기종 연동 · 갤럭시 아바타 카메라 & 화면녹화 셀카 PIP · 전수 감사 100+ 안정화 · Prep Tool v1.3.9",
+      "en": "Bluetooth SW SSC 48kHz/24-bit & Enforcing Offload/Dual Audio Fix · Samsung Game Booster Perf/Balanced/Battery Saver ↔ Lenovo HAL (Both Boards) · Galaxy Avatar Camera & Screen Recorder Selfie PIP · 100+ Full-Audit Fixes · Prep Tool v1.3.9"
+    },
+    "sections": [
+      {
+        "scope": "common",
+        "items": {
+          "ko": [
+            "<strong>블루투스 오디오 R4 전면 개선 (<code>oneui_Bluetooth_v13.apk</code> · <code>oneui_libbluetooth_jni_v14.so</code>):</strong> <code>v1.14+</code> Enforcing 환경에서 숨겨져 있던 AAC/LDAC 하드웨어 오프로드 손실(<code>vendor_default_prop</code> 차단 → <code>bluetooth_prop</code> 전환)을 수정하고, 삼성 이어폰 단독 연결 시 <strong>소프트웨어 SSC (<code>48kHz/24-bit</code>)</strong>를 정식 해금했습니다. 듀얼 오디오·기기 전환 시 QTI AIDL <code>-38</code> 빨리감기 오류를 유발하던 1초 재시작 락아웃을 제거해 버즈4 프로 SW SSC · Shokz AAC · LDAC 96kHz/32-bit · 듀얼 오디오 동시 재생(일시정지 후 SSC 자동 복귀)이 모두 정상 동작합니다.",
+            "<strong>삼성 게임부스터 성능 / 균형 / 배터리 절약 ↔ 레노버 순정 성능 HAL 양 기종 실시간 연동 (<code>oneui-sehbt.jar</code> + SELinux):</strong> 공식 삼성 <code>gamemanager</code> Binder(<code>TX #1</code>/<code>#16</code>) 및 <code>GOS IPM</code>의 <code>allow_more_heat_value</code>를 750 ms 주기로 감지해 레노버 <code>IPerformance/default</code> CPU 거버너와 <code>QTI Perf2</code> GPU 상한에 즉시 연동합니다(<code>TB322FC</code>: 성능 <code>performance</code>/<code>1100 MHz</code> · 균형 <code>walt</code>/<code>900 MHz</code> · 배터리 절약 <code>conservative</code>/<code>607 MHz</code>; <code>TB520FU</code>: 4정책 <code>0/2/5/7</code> · <code>903</code>/<code>720</code>/<code>500 MHz</code>; 게임 종료·홈 복귀 시 즉시 자동 원복, 레노버 게임도우미 모드 100% 보존).",
+            "<strong>갤럭시 아바타 카메라 (<code>AREmoji</code>) &amp; 화면 녹화 셀프 동영상 PIP 정식 지원:</strong> <code>AREmoji.apk</code> 표준 Camera2 폴백 및 구형 OAT 제거로 양 기종 라이브 프리뷰·마스크 촬영을 복구했고, <code>floating_feature.xml</code> <code>-pip</code> 제거로 갤럭시 스토어 최신 삼성 캡처에서도 <code>셀프 동영상 크기</code> PIP 옵션을 바로 사용할 수 있습니다.",
+            "<strong>전수 감사 기반 P0/코어/앱/SELinux/경량화 대규모 반영:</strong> <code>SecSettings</code> OTA·UI 안정화 21건, 핵심 JAR 8종(<code>framework</code>·<code>services</code>·<code>semwifi-service</code>·<code>FabricCryptoLib</code>·<code>QPerformance</code>·<code>UxPerformance</code>) 35건, <code>SystemUI</code>(DeX 재연결 고유 ID 수정 포함)/<code>TouchWizHome_2017</code>/<code>SmartManager_v5</code> 16건, <code>oneui-sehbt</code> 19건(<code>O01~O19</code> + <code>--verify-bypass</code>), <code>LenovoPenKB 1.0-r31</code>, 원자적 KSU OTA 가드 자동 2단 재부팅 복원, SELinux 중복 제거(<code>-48</code>/<code>-54</code>건 · <code>strict neverallow +0</code> · <code>PERMISSIVE=0</code>), 미사용 레거시/MTK 17개 파일(<code>5.05 MiB</code>) 안전 정리를 반영했습니다."
+          ],
+          "en": [
+            "<strong>Bluetooth Audio R4 Overhaul (<code>oneui_Bluetooth_v13.apk</code> · <code>oneui_libbluetooth_jni_v14.so</code>):</strong> Fixed hidden <code>v1.14+</code> Enforcing SELinux AAC/LDAC HW offload loss (switched to <code>bluetooth_prop</code>), unlocked single-peer <strong>Software SSC (<code>48kHz/24-bit</code>)</strong>, and eliminated the 1s restart lockout causing QTI AIDL <code>-38</code> fast-forward on Dual Audio/peer switches while preserving LDAC 96kHz/32-bit and Dual Audio SW SBC (auto-restoring SSC on pause).",
+            "<strong>Samsung Game Booster Performance / Balanced / Battery Saver ↔ Lenovo Performance HAL Integration (<code>oneui-sehbt.jar</code> + SELinux):</strong> Reads official Samsung <code>gamemanager</code> Binder (<code>TX #1</code>/<code>#16</code>) + <code>GOS IPM</code> <code>allow_more_heat_value</code> at 750 ms cadence to actuate Lenovo <code>IPerformance/default</code> CPU governors and <code>QTI Perf2</code> GPU caps live across global and per-game overrides (<code>TB322FC</code>: <code>performance</code>/<code>1100 MHz</code>, <code>walt</code>/<code>900 MHz</code>, <code>conservative</code>/<code>607 MHz</code>; <code>TB520FU</code>: all 4 policies <code>0/2/5/7</code>, <code>903</code>/<code>720</code>/<code>500 MHz</code>; instant auto-rollback on game exit/Home; Lenovo Legion mode 100% preserved).",
+            "<strong>Galaxy Avatar Camera (<code>AREmoji</code>) &amp; Screen Recorder Selfie PIP:</strong> Added standard Camera2 fallback in <code>AREmoji.apk</code> (removing stale OAT) restoring crash-free live preview/mask capture on both boards, and removed <code>-pip</code> from <code>floating_feature.xml</code> so Selfie Video PIP works natively even on Galaxy Store-updated Samsung Capture.",
+            "<strong>Comprehensive Full-Audit Hardening, Debloat &amp; Deep-Sleep Optimization:</strong> 21 <code>SecSettings</code> OTA/UI fixes, 35 Core JAR fixes across 8 JARs, 16 <code>SystemUI</code>/<code>TouchWizHome_2017</code>/<code>SmartManager_v5</code> fixes, 19 <code>oneui-sehbt</code> fixes + <code>--verify-bypass</code>, <code>LenovoPenKB 1.0-r31</code>, atomic KSU OTA guard automatic double-reboot recovery, 0-Permissive SELinux tightening (<code>-48</code>/<code>-54</code> redundant grants, <code>+0</code> strict neverallows), and safe removal of 17 zero-consumer legacy/MTK files (<code>5.05 MiB</code>)."
+          ]
+        }
+      },
+      {
+        "scope": "yoga",
+        "items": {
+          "ko": [
+            "<strong><code>vbmeta</code> raw <code>dd</code> 슬롯 덮어쓰기 및 SELinux 쓰기 권한 완전 제거:</strong> 부팅 시 <code>vbmeta</code> 블록 쓰기 경로를 제거하고 읽기 전용 <code>sys.oneui.slot_sync_status</code> 검증으로 전환했습니다.",
+            "<strong>Qualcomm <code>pineapple.api34</code> GPU 드라이버 정식 지정 (<code>/product/etc/build.prop</code>) &amp; <code>ro.oneui.hw_region</code> 자동 발행:</strong> <code>ro.gfx.driver.1=com.qualcomm.qti.gpudrivers.pineapple.api34</code> 적용 및 부팅 시 하드웨어 리전(<code>PRC</code>/<code>ROW</code>)을 자동 발행하며, Treble 34.0 neverallow를 준수하는 AIDL V1 해시 검증으로 <code>TB520FU</code> 레노버 성능 HAL 연동을 정식 해금했습니다."
+          ],
+          "en": [
+            "<strong>Removed raw <code>vbmeta</code> <code>dd</code> slot overwrite &amp; SELinux write grant:</strong> Replaced with read-only <code>sys.oneui.slot_sync_status</code> verification.",
+            "<strong>Configured Qualcomm <code>pineapple.api34</code> GPU driver (<code>/product/etc/build.prop</code>) &amp; boot-published <code>ro.oneui.hw_region</code>:</strong> Enabled <code>ro.gfx.driver.1=com.qualcomm.qti.gpudrivers.pineapple.api34</code>, boot-published <code>PRC</code>/<code>ROW</code> hardware region, and unlocked native <code>TB520FU</code> Lenovo Performance HAL support via Treble 34.0-compliant AIDL V1 hash + 4-policy validation."
+          ]
+        }
+      },
+      {
+        "scope": "tool",
+        "labelSuffix": "v1.3.9",
+        "items": {
+          "ko": [
+            "<strong><code>TB520FU</code> 하드웨어 리전(<code>PRC</code>/<code>ROW</code>) 정밀 판별 &amp; 안전 게이트:</strong> 순정 ZUI/ZUX 및 One UI 9 v1.17(<code>ro.oneui.hw_region</code>)에서 기기 트리 <code>region_country</code>를 자동 대조하며, 충돌·미확정 시 기존 선택을 해제하고 출시 지역 직접 확인 체크 전까지 플래싱을 차단합니다.",
+            "<strong>Windows USB 3.0 속도 감지 &amp; 백업/복원 원자적 안전성 강화:</strong> 일반 셸 미지원 시 Windows USB 허브·시리얼 대조 감지(<code>windows_usb.py</code>, Basic Mode 루트 무요청)를 지원하고, 저장소 복원 전 <code>/data/local/tmp</code> 여유 공간(<code>1.2× + 2 GiB</code>)·원격 SHA-256 스테이징 검증, 7-Zip 부분 아카이브 테스트·해시 후 원자적 교체, FCM 전용 복구 제외 필터 및 실패 마커 보존을 적용했습니다.",
+            "<strong>EDL·롤백·진단·UI 전수 감사 안정화 (<code>564</code> 자동 테스트):</strong> GPT 범위·<code>userdata</code>/<code>vbmeta_system</code> 중첩 쓰기 차단, 롤백 <code>SAFE</code>(실측 vs SPL 추정)/<code>SPL ↑</code>/<code>HIGH</code> 판정 세분화, KSU 다운로드 오리진·리다이렉트·서명 핀 검증, 로그 비밀값 마스킹, 작업 중 창 닫기 보호·<code>Stop</code> 버튼 우선 노출 및 안내서(<code>사용방법_필독.txt</code>) 전면 최신화를 반영했습니다."
+          ],
+          "en": [
+            "<strong><code>TB520FU</code> Hardware Region (<code>PRC</code>/<code>ROW</code>) Auto-Detection &amp; Safety Gate:</strong> Cross-checks device-tree <code>region_country</code> across stock ZUI/ZUX and One UI 9 v1.17 (<code>ro.oneui.hw_region</code>), clearing stale selection and blocking flashing until explicit hardware-region confirmation on unknown/conflicting states.",
+            "<strong>Windows USB 3.0 Speed Detection &amp; Atomic Staged Backup/Restore:</strong> Adds Windows hub/serial USB speed detection (<code>windows_usb.py</code>, zero root requests in Basic Mode), <code>/data/local/tmp</code> free-space (<code>1.2× + 2 GiB</code>) + remote SHA-256 staged storage restore verification, 7-Zip partial-archive test/hash atomic publication, FCM-only exclusion filtering, and failure-marker preservation.",
+            "<strong>Full-Audit EDL, Rollback, Diagnostics &amp; UI Hardening (<code>564</code> automated tests):</strong> Blocks GPT/<code>userdata</code>/<code>vbmeta_system</code> overlapping writes, distinguishes measured vs SPL-estimated rollback verdicts (<code>SAFE</code>/<code>SPL ↑</code>/<code>HIGH</code>), hardens KSU download origins/redirects/signature pinning, redacts secrets in logs, guards window close &amp; prioritizes <code>Stop</code> during busy operations, and updates the user guide (<code>사용방법_필독.txt</code>)."
+          ]
+        }
+      }
+    ],
+    "note": {
+      "ko": "<strong>v1.16 → v1.17 · 순정/KSU 공용 단일 Delta OTA &amp; Prep Tool v1.3.9 (GitHub Releases 원클릭 지원)</strong><div class=\"sizes\"><a href=\"https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.17/TB322FC_OneUI9_v1.16_to_v1.17_Delta_OTA.zip\" target=\"_blank\" rel=\"noopener\">TB322FC 167.18 MiB</a><a href=\"https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.17/TB520FU_OneUI9_v1.16_to_v1.17_Unified_Delta_OTA.zip\" target=\"_blank\" rel=\"noopener\">TB520FU 164.16 MiB</a><a href=\"https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.17/OneUI_Prep_Tool_1.3.9.exe\" target=\"_blank\" rel=\"noopener\">Prep Tool v1.3.9 (52.02 MiB)</a></div>/vendor · /odm · vendor_boot · dtbo · vbmeta.img · persist (및 TB322FC /product) 100% 무변조 · TB520FU 2026-08 롤백 트랙(1785888000) · 양 기종 Play Integrity 3/3 STRONG · Widevine L1 유지.",
+      "en": "<strong>v1.16 → v1.17 · Single unified Stock/KSU Delta OTA &amp; Prep Tool v1.3.9 (GitHub Releases One-Click)</strong><div class=\"sizes\"><a href=\"https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.17/TB322FC_OneUI9_v1.16_to_v1.17_Delta_OTA.zip\" target=\"_blank\" rel=\"noopener\">TB322FC 167.18 MiB</a><a href=\"https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.17/TB520FU_OneUI9_v1.16_to_v1.17_Unified_Delta_OTA.zip\" target=\"_blank\" rel=\"noopener\">TB520FU 164.16 MiB</a><a href=\"https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.17/OneUI_Prep_Tool_1.3.9.exe\" target=\"_blank\" rel=\"noopener\">Prep Tool v1.3.9 (52.02 MiB)</a></div>/vendor · /odm · vendor_boot · dtbo · vbmeta.img · persist (and TB322FC /product) 100% untouched; TB520FU preserves the 2026-08 rollback track (1785888000); Play Integrity 3/3 STRONG &amp; Widevine L1 preserved."
+    }
+  },
+  {
+    "ver": "v1.16",
+    "latest": false,
     "date": "2026-12-31",
     "title": {
       "ko": "Release v1.16",
@@ -1750,7 +1816,7 @@ const byId = id => document.getElementById(id);
 const all = selector => [...document.querySelectorAll(selector)];
 const tr = (ko,en) => root.lang === 'ko' ? ko : en;
 const save = (key,value) => { try { localStorage.setItem('oneui_changelog_'+key,value); } catch {} };
-const openState = { 'v1.16': true };
+const openState = { 'v1.17': true };
 const tabs = all('[role="tab"]');
 const versions = ['all',...RELEASES.map(r=>r.ver)];
 const devices = ['all','y700','yoga'];
