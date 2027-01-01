@@ -13,7 +13,44 @@
 ## 한국어 패치내역 (버전을 클릭해 펼치기)
 
 <details open>
-<summary><strong>Release v1.18 (2027-01-01 · 최신 · 필수 핫픽스)</strong> — 온라인 OTA 코드 9(FUSE-BPF SELinux) 영구 수정 · v1.16/v1.17 공용 로컬 델타 OTA · KernelSU-Next v3.5.0(33808) 풀펌웨어 내장 &amp; 기존 루팅 유저 선택 업그레이드 OTA</summary>
+<summary><strong>Release v1.19 (2027-01-02 · 최신 · Prep Tool v1.4.0)</strong> — Smart View·무선 DeX·세컨드 스크린 Enforcing 복구 · DeX 확장모드 검은 배경화면 수정 · 게임부스터 배터리 절약 오판 롤백 수정 · TB520FU 초기화 카메라 권한 자동 복구 · 원클릭 온라인 OTA 재개 · KSU v3.5.0 양 슬롯 정렬 OTA · Prep Tool v1.4.0</summary>
+
+#### 양 기기 공통
+- **Smart View · Miracast · 무선 DeX(UIBC `/dev/uhid` 포함) · 세컨드 스크린 · 삼성 플로우 미러링 Enforcing 완전 복구 (`system_ext_sepolicy.cil`):**
+  - `v1.14` 0-Permissive Enforcing 전환 이후 레노버 무변조 `/vendor`에 삼성 순정 `remotedisplay` 정책이 빠져 발생하던 `WFDNetworkSession socket failed (Permission denied)`(연결 시도 후 30초 타임아웃/VPN 오표시) 및 `secmm.wfd.engine` 6.1초 지연 원인을 규명했습니다.
+  - 삼성 순정 `SM-X840` 기준 `remotedisplay` 최소 정합 47규칙(`netdomain`, `hal_codec2/omx/allocator/graphics_allocator_client`, `uhid_device`, `audio_prop`/`wifi_prop`, `mediaserver`/`surfaceflinger`/`audioserver`/`mediaswcodec`/`mediametrics`/`hal_graphics_composer` IPC)을 `system_ext_sepolicy.cil`에 반영했습니다(`Permissive 0` · `strict neverallow +0` [`TB322FC 36==36` · `TB520FU 109==109`]).
+  - 실기 검증 결과 `secmm.wfd.engine=1` 기동 **`138~276 ms`**(기존 `6,088 ms` 정체 해소), Smart View · 무선 DeX · 유선 C-to-C DeX · 세컨드 스크린(`c2.qti.avc.decoder` HW 디코딩 `8.26 ms` / 0드롭) 모두 기능 AVC **0건**으로 정상 작동합니다.
+- **DeX 확장모드 배경화면 변경 시 검은화면으로 표시되는 버그 수정 (`system_ext_file_contexts` · `system_ext_sepolicy.cil` · `zz_oneui_app_pins.rc`):**
+  - `WallpaperManagerService`가 DeX 확장모드 배경화면을 `/data/system/users/0/wallpaper_desktop` · `wallpaper_lock_images/` 경로에 생성할 때 레노버 무변조 `/vendor`에 삼성 순정 `wallpaper_file` file_contexts가 없어 `system_data_file:s0`로 남고, Enforcing 정책이 `SystemUI` `ImageWallpaper`로의 Binder FD 전달을 차단해 검은 화면만 표시되던 원인을 규명했습니다.
+  - 삼성 순정 `SM-X840` `vendor_file_contexts`의 `wallpaper_desktop*` / `wallpaper_lock_images(/.*)?` / `wallpaper_sub_display*` / `wallpaper_virtual_display*` 10개 경로를 `system_ext_file_contexts`에 반영하고, 삼성 순정 `wallpaper_file` 5규칙(`installd`, `vold`, `system_app`, `system_server`, `Permissive 0` · `strict neverallow +0`) 및 `post-fs-data` `restorecon`을 추가해 기존 파일까지 부팅 시 자동 라벨 복구되도록 수정했습니다.
+- **삼성 게임부스터 배터리 절약 모드 오판 롤백 &amp; 영구 재시도 차단 수정 (`oneui-sehbt.jar`):**
+  - 게임 중 성능·균형·배터리 절약 모드를 반복 전환할 때 동적 CPU 주파수 변동(`Arrays.equals(before.limits, after.limits)`)을 실패로 오판해 `FAILED_WRITE_ROLLED_BACK`으로 균형(`walt`)으로 되돌리고, 이후 `failureEpoch`가 초기화되지 않아 `FAILED_REQUEST_WAITING_FOR_CHANGE` 상태로 배터리 절약 재시도가 영구 차단되던 버그를 수정했습니다.
+  - 거버너·HAL 리포트 모드 기반 검증(`readAfterWrite`, 쓰기 직후 + 최대 `3×25 ms` 안정화 재조회 및 15초 캐시 무효화)으로 교체하고, 목표 모드 변경 즉시 `failureEpoch`를 초기화하도록 개선했습니다(`20,082` JVM 테스트 PASS + 양 기종 `TB322FC` 2-policy / `TB520FU` 4-policy 13회 연속 3모드 빠른 전환 **0오류** 실기 PASS).
+- **순정 카메라(`ZuiCamera`) 초기화(WIPE) 설치 권한 오류 수정 &amp; 기존 기기 자동 복구 (`oneui_app_pins.sh`, 특히 `TB520FU`):**
+  - `v1.17`/`v1.18` 초기화(WIPE) 설치한 `TB520FU` 기기에서 설정 UI 권한을 모두 허용해도 `ZuiCamera`(`targetSdk=36`) 실행 시 *"실행에 필요한 권한이 없습니다"* 오류가 뜨던 원인을 규명했습니다(`seed_camera()`의 `NF==2` 조건이 Android 17 `dumpsys package`의 `, flags=[ ... ]` 라인과 일치하지 않아 설정 UI에 숨겨진 구형 `READ/WRITE_EXTERNAL_STORAGE` 권한이 미부여되고, `seed_appop()`도 `default; rejectTime=...` 상태를 건너뛰던 문제).
+  - `seed_camera()` 및 `seed_appop()` 파싱 로직을 Android 17 출력 형식에 맞게 수정하고, **이미 `v1.17`/`v1.18`을 초기화 설치한 기기도 `v1.19` OTA 적용 후 첫 부팅 시 ADB 없이 자동 복구**되도록 1회성 훅(`oneui_zui_camera_seed_v119`)을 양 기종에 추가했습니다.
+- **원클릭 온라인 Delta OTA 재개 (`v1.18 → v1.19`):**
+  - `v1.18` 이상 기기에서는 **설정 → 소프트웨어 업데이트**에서 원클릭 자동 다운로드·SHA-256 검증·설치가 바로 동작합니다(`v1.16`/`v1.17` 사용자는 먼저 `v1.18` 로컬 OTA 1회 적용 후 `v1.19` 온라인 OTA 진행).
+- **⚠️ [루팅 유저 필독] `KernelSU-Next v3.5.0` 양 슬롯 정렬 안내 (딱 1회만 적용하면 영구 해결):**
+  - `v1.18`에서 1슬롯 전용 `KSU v3.5.0 업그레이드 OTA`로 올린 루팅 유저가 `v1.19` 일반 통합 OTA를 설치하면 반대쪽 슬롯(아직 구 `v3.4.2 / UAPI 5` 커널)으로 전환되면서 KernelSU Next 매니저에 *"커널 버전(5)이 너무 낮습니다"* 경고와 함께 모듈이 잠시 비활성화될 수 있습니다.
+  - **해결 방법 (1회 영구 정렬):** `v1.19` 업데이트 완료 후 아래 기종별 **`v1.19_KSU_v3.5.0_Upgrade_OTA.zip` (~2.3 MiB)**을 받아 **로컬 OTA로 1회 추가 설치**하면 반대쪽 슬롯까지 `KSU v3.5.0 (UAPI 7)`으로 맞춰져, **그 이후(`v1.20+`) 모든 OTA에서는 이 문제가 영구적으로 재발하지 않습니다.** *(※ 신규 `v1.18+` 풀펌웨어 설치 유저는 처음부터 양 슬롯 정렬 가능 · 매니저 앱 내 `Direct Install` 절대 금지!)*
+
+#### PC 도구 (`OneUI_Prep_Tool v1.4.0`)
+- **EDL 쓰기 전 80개 파일(`16.19 GiB`) SHA-256 검증 고속화 &amp; 실시간 진행률 바:**
+  - 기존에 진행 표시 없이 10분 이상 멈춰 보이던 문제를 해결해 Windows `FILE_FLAG_SEQUENTIAL_SCAN` 단일 잠금 핸들 해싱으로 전환하고, **실시간 진행률 바(0~100%) + `GiB (%, MB/s)` 진행 로그** 및 `<15 MB/s` 저속 I/O 시 백신(알약/Defender)·OneDrive 실시간 감시 안내 경고를 추가했습니다.
+- **백업·복원 전 구간 실시간 진행률 바(0~100%) &amp; 숫자 `%` 표기 완비 (`575` 자동 테스트):**
+  - 풀 백업(ADB 수집·7-Zip 압축·`7z t -bsp1` 아카이브 무결성 검증·`.7z` SHA-256), 풀 복원(복원 전 사전 SHA-256/TAR 검사·7-Zip 해제·전송·복원), 기본 백업/복원까지 **멈춤 없는 결정적 0~100% 진행률 바와 우측 `%` 숫자 표시**를 모든 단계에 적용했습니다.
+
+> **v1.18 → v1.19 · 순정/KSU 공용 원클릭 온라인 Delta OTA 2종 &amp; 루팅 유저 양 슬롯 정렬용 KSU v3.5.0 OTA 2종 &amp; Prep Tool v1.4.0 (GitHub Release v1.19)**  
+> **TB322FC (Y700 4세대):** [v1.18→v1.19 (0.17 MiB)](https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.19/TB322FC_OneUI9_v1.18_to_v1.19_Delta_OTA.zip) · [v1.19 KSU v3.5.0 양슬롯 정렬 (2.29 MiB · 루팅전용)](https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.19/TB322FC_OneUI9_v1.19_KSU_v3.5.0_Upgrade_OTA.zip)<br>
+> **TB520FU (YogaPad Pro 12.7):** [v1.18→v1.19 (0.23 MiB)](https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.19/TB520FU_OneUI9_v1.18_to_v1.19_Unified_Delta_OTA.zip) · [v1.19 KSU v3.5.0 양슬롯 정렬 (2.30 MiB · 루팅전용)](https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.19/TB520FU_OneUI9_v1.19_KSU_v3.5.0_Upgrade_OTA.zip)<br>
+> **PC 도구:** [OneUI_Prep_Tool_1.4.0.exe (52.34 MiB)](https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.19/OneUI_Prep_Tool_1.4.0.exe)<br>
+> `/vendor` · `/odm` · `vendor_boot` · `dtbo` · `vbmeta.img` · `persist` 및 `TB322FC` `/product` 100% 무변조, `TB520FU` `2026-08` 롤백 트랙(`1785888000`) · 양 기종 `ota_downloads/` 실경로 Enforcing OTA E2E (AVC 0) · `Enforcing (permissive_types==['ksu'])` · `Play Integrity 3/3 STRONG` · `Widevine L1` 실기 검증 완료.
+
+</details>
+
+<details>
+<summary><strong>Release v1.18 (2027-01-01 · 필수 핫픽스)</strong> — 온라인 OTA 코드 9(FUSE-BPF SELinux) 영구 수정 · v1.16/v1.17 공용 로컬 델타 OTA · KernelSU-Next v3.5.0(33808) 풀펌웨어 내장 &amp; 기존 루팅 유저 선택 업그레이드 OTA</summary>
 
 #### 양 기기 공통
 - **온라인 OTA '페이로드 읽기/전송 오류 (코드 9)' 영구 해결 (`system_ext_sepolicy.cil`):**
@@ -446,12 +483,49 @@
 ## English Changelog (Click to Expand)
 
 <details>
-<summary><strong>🌐 View Full English Changelog (v1.0 ~ v1.18)</strong></summary>
+<summary><strong>🌐 View Full English Changelog (v1.0 ~ v1.19)</strong></summary>
+
+<details open>
+<summary><strong>Release v1.19 (2027-01-02 · Latest · Prep Tool v1.4.0)</strong> — Smart View / Wireless DeX / Second Screen Enforcing Fix · DeX Extended Mode Black Wallpaper Fix · Game Booster Battery Saver Fix · TB520FU Clean-WIPE ZuiCamera Auto-Repair · One-Click Online OTA · Dual-Slot KSU v3.5.0 Sync · Prep Tool v1.4.0</summary>
+
+#### Common (Both Devices)
+- **Fixed Smart View, Miracast, Wireless DeX (incl. UIBC `/dev/uhid`), Second Screen &amp; Samsung Flow Mirroring under 0-Permissive Enforcing (`system_ext_sepolicy.cil`):**
+  - Root-caused the `WFDNetworkSession socket failed (Permission denied)` 30s timeout and `6.1s` `secmm.wfd.engine` startup stall introduced after `v1.14` 0-Permissive Enforcing (stock Samsung `remotedisplay` vendor rules were missing on untouched Lenovo `/vendor`).
+  - Added the exact 47 stock `SM-X840` `remotedisplay` parity rules (`netdomain`, `hal_codec2/omx/allocator/graphics_allocator_client`, `uhid_device`, `audio_prop`/`wifi_prop`, `mediaserver`/`surfaceflinger`/`audioserver`/`mediaswcodec`/`mediametrics`/`hal_graphics_composer` IPC) while maintaining **`0` permissive domains &amp; `+0` strict neverallows** (`TB322FC 36==36`, `TB520FU 109==109`).
+  - Live-verified `secmm.wfd.engine=1` startup in **`138–276 ms`** (down from `6,088 ms`), with Smart View, Wireless DeX, Wired USB-C DeX, and Second Screen (`c2.qti.avc.decoder` HW decode `8.26 ms` / 0 drops) all working with **0 functional AVCs**.
+- **Fixed DeX Extended Mode Wallpaper Turning Solid Black (`system_ext_file_contexts`, `system_ext_sepolicy.cil`, `zz_oneui_app_pins.rc`):**
+  - Root-caused black DeX wallpaper changes: `WallpaperManagerService` creates `/data/system/users/0/wallpaper_desktop*` and `wallpaper_lock_images/`, which fell back to `system_data_file:s0` because stock Samsung `vendor_file_contexts` labels were absent on untouched Lenovo `/vendor`, causing SELinux Enforcing to block Binder FD handoff to `SystemUI` `ImageWallpaper`.
+  - Added the 10 stock `SM-X840` `wallpaper_file` path patterns to `system_ext_file_contexts`, 5 stock `wallpaper_file` SELinux rules (`0` permissive, `+0` strict neverallows), and `post-fs-data` `restorecon` so existing files self-heal on boot.
+- **Fixed Samsung Game Booster Battery Saver False Rollback &amp; Permanent Lockout (`oneui-sehbt.jar`):**
+  - Eliminated false `FAILED_WRITE_ROLLED_BACK` triggers caused by volatile cpufreq min/max fluctuations (`Arrays.equals(before.limits, after.limits)`) during repeated Performance / Balanced / Battery Saver toggling, and fixed `failureEpoch` staying stuck (`FAILED_REQUEST_WAITING_FOR_CHANGE`) across mode changes.
+  - Replaced with governor + HAL reported-mode verification + bounded `readAfterWrite` settle retry (up to `3×25 ms`, invalidating 15s cache) and immediate `failureEpoch` reset whenever the requested mode changes (`20,082` JVM assertions + 13/13 consecutive rapid 3-mode live HAL switches verified on both boards).
+- **Fixed Clean-WIPE `ZuiCamera` "Missing Permissions" Error &amp; Added Automatic Boot Repair (`oneui_app_pins.sh`, especially `TB520FU`):**
+  - Root-caused why clean-WIPE `v1.17`/`v1.18` `TB520FU` installs showed *"missing required permissions"* in stock `ZuiCamera` (`targetSdk=36`) even after granting every visible permission in Settings: `seed_camera()` checked `NF==2`, which never matched Android 17 `dumpsys package` lines ending in `, flags=[ ... ]`, leaving hidden legacy `READ/WRITE_EXTERNAL_STORAGE` ungranted, while `seed_appop()` skipped `default; rejectTime=...`.
+  - Fixed `seed_camera()` and `seed_appop()` for Android 17 formats and added a one-shot `oneui_zui_camera_seed_v119` boot hook so **already-wiped `v1.17`/`v1.18` tablets recover automatically on first boot after `v1.19` OTA without needing ADB**.
+- **One-Click Online Delta OTA Resumed (`v1.18 → v1.19`):**
+  - Devices on `v1.18` can now update with one click in **Settings → Software update** (automatic download, SHA-256 check, and install; `v1.16`/`v1.17` users should apply `v1.18` once via Local OTA first).
+- **⚠️ [Important for Root Users] One-Time `KernelSU-Next v3.5.0` Dual-Slot Alignment:**
+  - Root users who upgraded `v3.4.2 → v3.5.0` via the single-slot `v1.18 KSU v3.5.0 Upgrade OTA` may land on the opposite slot (still holding old `UAPI 5` `init_boot`) after installing `v1.19`, causing KSU Manager to warn *"kernel version (5) too low"* and pause modules.
+  - **Permanent One-Time Fix:** After updating to `v1.19`, flash your device's **`v1.19_KSU_v3.5.0_Upgrade_OTA.zip` (~2.3 MiB)** once via Local OTA (direct GitHub links below). Both slots will then hold `KSU v3.5.0 (UAPI 7)`, permanently preventing this issue on all future OTAs (`v1.20+`). *(NEVER use in-app `Direct Install` — it breaks `Verified Boot Green`!)*
+
+#### PC Tool (`OneUI_Prep_Tool v1.4.0`)
+- **Faster Locked Pre-Flash SHA-256 (80 files / `16.19 GiB`) + Real-Time Progress &amp; Slow-I/O Warning:**
+  - Replaced silent double-open locking with single-open `FILE_FLAG_SEQUENTIAL_SCAN` hashing, live `0–100%` progress bar + `GiB (%, MB/s)` telemetry, and `<15 MB/s` slow-I/O guidance (antivirus/OneDrive real-time scan).
+- **Full `0–100%` Determinate Progress Bars Across Backup &amp; Restore (`575` automated tests):**
+  - Added continuous determinate progress bars with numeric `%` readouts across Full Backup (`7z t -bsp1`, `.7z` SHA-256), Full Restore (preflight SHA-256/TAR scan, 7-Zip extract, transfer), and Basic Backup/Restore.
+
+> **v1.18 → v1.19 · One-Click Unified Stock/KSU Delta OTAs ×2 &amp; Dual-Slot KSU v3.5.0 Sync OTAs ×2 &amp; Prep Tool v1.4.0 (GitHub Release v1.19)**  
+> **TB322FC (Y700 4Gen):** [v1.18→v1.19 (0.17 MiB)](https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.19/TB322FC_OneUI9_v1.18_to_v1.19_Delta_OTA.zip) · [v1.19 KSU v3.5.0 Dual-Slot Sync (2.29 MiB · Root Only)](https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.19/TB322FC_OneUI9_v1.19_KSU_v3.5.0_Upgrade_OTA.zip)<br>
+> **TB520FU (YogaPad Pro 12.7):** [v1.18→v1.19 (0.23 MiB)](https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.19/TB520FU_OneUI9_v1.18_to_v1.19_Unified_Delta_OTA.zip) · [v1.19 KSU v3.5.0 Dual-Slot Sync (2.30 MiB · Root Only)](https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.19/TB520FU_OneUI9_v1.19_KSU_v3.5.0_Upgrade_OTA.zip)<br>
+> **PC Tool:** [OneUI_Prep_Tool_1.4.0.exe (52.34 MiB)](https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.19/OneUI_Prep_Tool_1.4.0.exe)<br>
+> `/vendor` · `/odm` · `vendor_boot` · `dtbo` · `vbmeta.img` · `persist` (and `TB322FC` `/product`) 100% untouched; `TB520FU` preserves Aug 2026 rollback track (`1785888000`); live-verified `ota_downloads/` Enforcing OTA E2E (0 AVC), 0-Permissive Enforcing, `Play Integrity 3/3 STRONG` &amp; `Widevine L1`.
+
+</details>
 
 <br>
 
-<details open>
-<summary><strong>Release v1.18 (2027-01-01 · Latest · Critical Hotfix)</strong> — Permanent Online OTA Error Code 9 (FUSE-BPF SELinux) Fix · Unified v1.16/v1.17→v1.18 Local Delta OTAs · KernelSU-Next v3.5.0 (33808) Full Firmware &amp; Optional Root Upgrade OTA</summary>
+<details>
+<summary><strong>Release v1.18 (2027-01-01 · Critical Hotfix)</strong> — Permanent Online OTA Error Code 9 (FUSE-BPF SELinux) Fix · Unified v1.16/v1.17→v1.18 Local Delta OTAs · KernelSU-Next v3.5.0 (33808) Full Firmware &amp; Optional Root Upgrade OTA</summary>
 
 #### Both devices
 - **Permanent Fix for Online OTA 'Payload Read/Transfer Error (Code 9)' (`system_ext_sepolicy.cil`):**

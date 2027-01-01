@@ -1094,7 +1094,7 @@ adb -s $serial logcat -d -v threadtime -t 1500 | Select-String 'OneUiKeyAttestat
 <script>
 const UI = {
   ko: {
-    pageTitleChangelog: 'One UI 9.0 Lenovo 포팅 패치내역 (v1.0 ~ v1.18)',
+    pageTitleChangelog: 'One UI 9.0 Lenovo 포팅 패치내역 (v1.0 ~ v1.19)',
     lblVer: '버전',
     lblDev: '기기',
     allVer: '전체 보기',
@@ -1111,12 +1111,12 @@ const UI = {
     infoTitle: '이용 안내 & 유의사항',
     infoItems: [
       '<strong>설치 방법:</strong> 상단 <button class="inline-link-btn" data-open-tab="guide">설치 가이드</button> 탭(또는 풀펌웨어 동봉 <code>사용방법_필독.txt</code>)을 먼저 꼭 읽어주세요. 작업 전 중요 데이터 백업은 필수이며, 모든 설치·사용은 본인 책임 하에 진행합니다.',
-      '<strong>지원 범위 (v1.17 기준):</strong> 갤럭시 스토어, Good Lock, <strong>DeX(유선·무선·단독)</strong>, 세컨드 스크린, <strong>Smart View(무선 디스플레이)</strong>, <strong>보안 폴더</strong>, <strong>직장 프로필</strong>, <strong>삼성 헬스</strong>, <strong>삼성 TV 플러스</strong>, <strong>비루팅 Play Integrity 3/3 STRONG &amp; Play 프로텍트 기기 인증</strong>이 정상 작동합니다. 단, 하드웨어 TEE/VaultKeeper/SAK 필수 Knox 서비스(삼성 패스·월렛·자동 차단·보안 Wi-Fi·갤러리 비공개 앨범), 퍼스널 데이터 인텔리전스, 온디바이스 오프라인 AI는 제외됩니다.',
+      '<strong>지원 범위 (v1.19 기준):</strong> 갤럭시 스토어, Good Lock, <strong>DeX(유선·무선·단독)</strong>, 세컨드 스크린, <strong>Smart View(무선 디스플레이)</strong>, <strong>보안 폴더</strong>, <strong>직장 프로필</strong>, <strong>삼성 헬스</strong>, <strong>삼성 TV 플러스</strong>, <strong>비루팅 Play Integrity 3/3 STRONG &amp; Play 프로텍트 기기 인증</strong>이 정상 작동합니다. 단, 하드웨어 TEE/VaultKeeper/SAK 필수 Knox 서비스(삼성 패스·월렛·자동 차단·보안 Wi-Fi·갤러리 비공개 앨범), 퍼스널 데이터 인텔리전스, 온디바이스 오프라인 AI는 제외됩니다.',
       '<strong>PC 세컨드 스크린 터치 팁:</strong> 윈도우 <code>Win+K</code> 연결 화면에서 <em>\'이 디바이스에서 마우스, 키보드, 터치 및 펜 입력 허용\'</em> 체크박스를 켜 주세요.'
     ]
   },
   en: {
-    pageTitleChangelog: 'One UI 9.0 Lenovo Port Changelog (v1.0 ~ v1.18)',
+    pageTitleChangelog: 'One UI 9.0 Lenovo Port Changelog (v1.0 ~ v1.19)',
     lblVer: 'Ver',
     lblDev: 'Device',
     allVer: 'All',
@@ -1133,7 +1133,7 @@ const UI = {
     infoTitle: 'Usage Notes & Disclaimer',
     infoItems: [
       '<strong>Installation:</strong> Please read the bundled installation guide (<code>사용방법_필독.txt</code>) before flashing. Always back up important data first; install and use at your own risk.',
-      '<strong>Feature Coverage (v1.17):</strong> Core One UI features—Galaxy Store, Good Lock, <strong>DeX (Wired, Wireless &amp; Standalone)</strong>, Second Screen, <strong>Smart View (Wireless Display)</strong>, <strong>Secure Folder</strong>, <strong>Work Profile</strong>, <strong>Samsung Health</strong>, <strong>Samsung TV Plus</strong>, and <strong>non-root Play Integrity 3/3 STRONG &amp; Play Protect Certification</strong>—work normally. Hardware TEE/VaultKeeper/SAK-dependent services (Samsung Pass, Wallet, Auto Blocker, Secure Wi-Fi, Gallery Private Album), Personal Data Intelligence, on-device Offline AI, and Galaxy Avatar Camera are excluded.',
+      '<strong>Feature Coverage (v1.19):</strong> Core One UI features—Galaxy Store, Good Lock, <strong>DeX (Wired, Wireless &amp; Standalone)</strong>, Second Screen, <strong>Smart View (Wireless Display)</strong>, <strong>Secure Folder</strong>, <strong>Work Profile</strong>, <strong>Samsung Health</strong>, <strong>Samsung TV Plus</strong>, and <strong>non-root Play Integrity 3/3 STRONG &amp; Play Protect Certification</strong>—work normally. Hardware TEE/VaultKeeper/SAK-dependent services (Samsung Pass, Wallet, Auto Blocker, Secure Wi-Fi, Gallery Private Album), Personal Data Intelligence, and on-device Offline AI are excluded.',
       '<strong>Windows Second Screen Touch Tip:</strong> On your PC (<code>Win+K</code> cast menu), enable <em>"Allow mouse, keyboard, touch, and pen input from this device"</em>.'
     ]
   }
@@ -1141,8 +1141,63 @@ const UI = {
 
 const RELEASES = [
   {
-    "ver": "v1.18",
+    "ver": "v1.19",
     "latest": true,
+    "tool": "Prep Tool v1.4.0",
+    "date": "2027-01-02",
+    "title": {
+      "ko": "Release v1.19",
+      "en": "Release v1.19"
+    },
+    "summary": {
+      "ko": "Smart View·무선 DeX·세컨드 스크린 Enforcing 복구 · DeX 확장모드 검은 배경화면 수정 · 게임부스터 배터리 절약 오판 롤백 수정 · TB520FU 초기화 카메라 권한 자동 복구 · 원클릭 온라인 OTA · KSU v3.5.0 양 슬롯 정렬 · Prep Tool v1.4.0",
+      "en": "Smart View / Wireless DeX / Second Screen Enforcing Fix · DeX Extended Mode Black Wallpaper Fix · Game Booster Battery Saver Fix · TB520FU Clean-WIPE ZuiCamera Auto-Repair · One-Click Online OTA · Dual-Slot KSU v3.5.0 Sync · Prep Tool v1.4.0"
+    },
+    "sections": [
+      {
+        "scope": "common",
+        "items": {
+          "ko": [
+            "<strong>Smart View · Miracast · 무선 DeX(UIBC <code>/dev/uhid</code> 포함) · 세컨드 스크린 · 삼성 플로우 미러링 Enforcing 완전 복구 (<code>system_ext_sepolicy.cil</code>):</strong> <code>v1.14</code> Enforcing 전환 이후 레노버 무변조 <code>/vendor</code>에 삼성 순정 <code>remotedisplay</code> 규칙이 빠져 발생하던 <code>WFDNetworkSession</code> 소켓 거부(30초 타임아웃/VPN 오표시) 및 <code>secmm.wfd.engine</code> 6.1초 지연 원인을 규명했습니다. 삼성 순정 <code>SM-X840</code> 기준 47규칙(<code>netdomain</code> · <code>hal_codec2</code> · <code>hal_omx</code> · <code>uhid_device</code> · <code>audio_prop</code> · <code>wifi_prop</code> · <code>mediaserver</code> · <code>surfaceflinger</code> · <code>audioserver</code> IPC)을 추가해 <code>Permissive 0</code> · <code>strict neverallow +0</code>를 유지하면서 <code>secmm.wfd.engine=1</code> <strong>138~276 ms</strong> 즉시 기동, Smart View · 무선 DeX · 유선 C-to-C DeX · 세컨드 스크린(<code>c2.qti.avc.decoder</code> HW 디코딩 <code>8.26 ms</code> / 0드롭)을 기능 AVC <strong>0건</strong>으로 복구했습니다.",
+            "<strong>DeX 확장모드 배경화면 변경 시 검은화면으로 표시되는 버그 수정 (<code>system_ext_file_contexts</code> · <code>system_ext_sepolicy.cil</code> · <code>zz_oneui_app_pins.rc</code>):</strong> <code>WallpaperManagerService</code>가 <code>/data/system/users/0/wallpaper_desktop*</code> · <code>wallpaper_lock_images/</code>를 생성할 때 레노버 무변조 <code>/vendor</code>에 삼성 순정 <code>wallpaper_file</code> 라벨이 빠져 <code>system_data_file:s0</code>로 남고, Enforcing이 <code>SystemUI</code> <code>ImageWallpaper</code>로의 FD 전달을 차단하던 원인을 규명했습니다. 삼성 순정 <code>SM-X840</code> 10경로 <code>file_contexts</code> + 5개 <code>wallpaper_file</code> SELinux 규칙(<code>Permissive 0</code> · <code>strict neverallow +0</code>) + <code>post-fs-data</code> <code>restorecon</code>을 적용해 기존 파일까지 부팅 시 자동 복구됩니다.",
+            "<strong>삼성 게임부스터 배터리 절약 모드 오판 롤백 &amp; 영구 재시도 차단 수정 (<code>oneui-sehbt.jar</code>):</strong> 게임 중 성능·균형·배터리 절약을 반복 전환할 때 동적 CPU 주파수 변동(<code>limits</code> 비교)을 쓰기 실패로 오판해 <code>FAILED_WRITE_ROLLED_BACK</code>으로 균형(<code>walt</code>) 복귀 후 <code>failureEpoch</code> 미초기화로 <code>FAILED_REQUEST_WAITING_FOR_CHANGE</code> 영구 차단에 빠지던 버그를 수정했습니다. 거버너·HAL 리포트 모드 검증 + 쓰기 후 안정화 재조회(최대 <code>3×25 ms</code>, 15초 캐시 무효화) + 모드 변경 시 <code>failureEpoch</code> 즉시 초기화를 적용해 양 기종 13회 연속 빠른 3모드 전환 <strong>0오류</strong>를 실기 검증했습니다.",
+            "<strong>순정 카메라(<code>ZuiCamera</code>) 초기화(WIPE) 설치 권한 오류 수정 &amp; 기존 기기 자동 복구 (<code>oneui_app_pins.sh</code>, 특히 <code>TB520FU</code>):</strong> <code>v1.17</code>/<code>v1.18</code> 초기화 설치 시 Android 17 <code>dumpsys package</code>의 <code>, flags=[...]</code> 포맷 때문에 <code>seed_camera()</code>가 설정 UI에 숨겨진 <code>READ/WRITE_EXTERNAL_STORAGE</code>를 부여하지 못하고 <code>seed_appop()</code>도 <code>default; rejectTime=...</code>를 건너뛰어 카메라 실행이 거부되던 버그를 수정했습니다. 1회성 복구 훅(<code>oneui_zui_camera_seed_v119</code>)을 추가해 <strong>이미 초기화 설치한 기기도 <code>v1.19</code> OTA 후 첫 부팅 시 ADB 없이 자동 복구</strong>됩니다.",
+            "<strong>원클릭 온라인 Delta OTA 재개 (<code>v1.18 → v1.19</code>):</strong> <code>v1.18</code> 이상 기기에서 <strong>설정 → 소프트웨어 업데이트</strong> 원클릭 자동 다운로드·SHA-256 검증·설치가 정상 동작합니다. (<code>v1.16</code>/<code>v1.17</code> 사용자는 먼저 <code>v1.18</code> 로컬 OTA 1회 적용 후 <code>v1.19</code> 온라인 OTA 진행)",
+            "<strong>⚠️ [루팅 유저 필독] <code>KernelSU-Next v3.5.0</code> 양 슬롯 정렬 (1회 설치로 영구 해결):</strong> <code>v1.18</code>에서 1슬롯 <code>KSU v3.5.0</code> 업그레이드 OTA로 올린 루팅 유저가 <code>v1.19</code> 통합 OTA 설치 시 반대 슬롯(구 <code>v3.4.2 / UAPI 5</code>)으로 넘어가면서 매니저에 <em>'커널 버전(5)이 너무 낮습니다'</em> 경고 및 모듈 일시 중지가 뜰 수 있습니다. <code>v1.19</code> 완료 후 아래 기종용 <strong><code>v1.19_KSU_v3.5.0_Upgrade_OTA.zip</code> (~2.3 MiB)</strong>을 로컬 OTA로 <strong>1회만 추가 설치</strong>하면 양 슬롯이 모두 <code>UAPI 7</code>로 정렬되어 <code>v1.20+</code>부터 영구적으로 재발하지 않습니다. <em>(※ 매니저 앱 내 <code>Direct Install</code> 절대 금지!)</em>"
+          ],
+          "en": [
+            "<strong>Fixed Smart View, Miracast, Wireless DeX (incl. UIBC <code>/dev/uhid</code>), Second Screen &amp; Samsung Flow Mirroring under 0-Permissive Enforcing (<code>system_ext_sepolicy.cil</code>):</strong> Root-caused the <code>WFDNetworkSession socket failed (Permission denied)</code> 30s timeout and 6.1s <code>secmm.wfd.engine</code> startup stall after <code>v1.14</code> Enforcing. Added 47 stock <code>SM-X840</code> <code>remotedisplay</code> parity rules (<code>0</code> permissive domains, <code>+0</code> strict neverallows), restoring <strong>138–276 ms</strong> startup and 0-AVC Smart View, Wireless DeX, Wired USB-C DeX, and Second Screen (<code>c2.qti.avc.decoder</code> HW decode <code>8.26 ms</code> / 0 drops).",
+            "<strong>Fixed DeX Extended Mode Wallpaper Turning Solid Black (<code>system_ext_file_contexts</code>, <code>system_ext_sepolicy.cil</code>, <code>zz_oneui_app_pins.rc</code>):</strong> Stock Samsung <code>wallpaper_desktop*</code> / <code>wallpaper_lock_images/</code> labels were absent on untouched Lenovo <code>/vendor</code>, leaving them as <code>system_data_file:s0</code> and blocked under Enforcing. Added 10 stock <code>SM-X840</code> paths to <code>system_ext_file_contexts</code>, 5 <code>wallpaper_file</code> SELinux rules (<code>0</code> permissive, <code>+0</code> strict neverallows), and <code>post-fs-data</code> <code>restorecon</code>.",
+            "<strong>Fixed Samsung Game Booster Battery Saver False Rollback &amp; Permanent Lockout (<code>oneui-sehbt.jar</code>):</strong> Removed volatile cpufreq min/max equality check (<code>limits</code>) that triggered false <code>FAILED_WRITE_ROLLED_BACK</code> rollbacks and permanent <code>FAILED_REQUEST_WAITING_FOR_CHANGE</code> lockouts during repeated mode switches. Added bounded <code>readAfterWrite</code> settle retry (up to <code>3×25 ms</code> with 15s cache invalidation) and immediate <code>failureEpoch</code> reset on mode change (13/13 consecutive rapid 3-mode HAL switches verified on both tablets).",
+            "<strong>Fixed Clean-WIPE <code>ZuiCamera</code> 'Missing Permissions' Error &amp; Automatic Boot Repair (<code>oneui_app_pins.sh</code>, esp. <code>TB520FU</code>):</strong> Fixed <code>seed_camera()</code> failing to parse Android 17 <code>dumpsys package</code> lines ending in <code>, flags=[...]</code> (leaving hidden legacy <code>READ/WRITE_EXTERNAL_STORAGE</code> ungranted on <code>targetSdk=36</code>) and <code>seed_appop()</code> skipping <code>default; rejectTime=...</code>. Added one-shot <code>oneui_zui_camera_seed_v119</code> so already-wiped <code>v1.17</code>/<code>v1.18</code> tablets self-heal automatically after <code>v1.19</code> OTA.",
+            "<strong>One-Click Online Delta OTA Resumed (<code>v1.18 → v1.19</code>):</strong> Devices on <code>v1.18</code> now support one-click automatic download, SHA-256 verification, and install via <strong>Settings → Software update</strong>. (<code>v1.16</code>/<code>v1.17</code> users should apply <code>v1.18</code> once via Local OTA first.)",
+            "<strong>⚠️ [Important for Root Users] One-Time <code>KernelSU-Next v3.5.0</code> Dual-Slot Alignment:</strong> Users who upgraded <code>v3.4.2 → v3.5.0</code> via the single-slot <code>v1.18</code> KSU Upgrade OTA may switch to the opposite slot (still on old <code>UAPI 5</code>) after installing <code>v1.19</code>, showing a <em>'kernel version (5) too low'</em> warning and paused modules. Flash your device's <strong><code>v1.19_KSU_v3.5.0_Upgrade_OTA.zip</code> (~2.3 MiB)</strong> once via Local OTA after <code>v1.19</code> to align BOTH slots to <code>UAPI 7</code> permanently for all future OTAs (<code>v1.20+</code>). <em>(NEVER use in-app <code>Direct Install</code>!)</em>"
+          ]
+        }
+      },
+      {
+        "scope": "tool",
+        "labelSuffix": "v1.4.0",
+        "items": {
+          "ko": [
+            "<strong>EDL 쓰기 전 80개 파일(<code>16.19 GiB</code>) SHA-256 잠금 검증 고속화 &amp; 실시간 진행률 바:</strong> 기존 무표시 10분+ 정체 오인 문제를 해결해 <code>FILE_FLAG_SEQUENTIAL_SCAN</code> 단일 잠금 핸들 해싱으로 전환하고, <strong>실시간 0~100% 진행률 바 + <code>GiB (%, MB/s)</code> 로그</strong> 및 <code>&lt;15 MB/s</code> 저속 I/O 시 백신(알약/Defender)·OneDrive 실시간 감시 안내 경고를 추가했습니다.",
+            "<strong>백업·복원 전 구간 0~100% 결정적 실시간 진행률 바 &amp; <code>%</code> 숫자 표기 완비 (<code>575</code> 자동 테스트):</strong> 풀 백업(<code>7z t -bsp1</code> 무결성 검증·<code>.7z</code> SHA-256 포함), 풀 복원(사전 SHA-256/TAR 스캔·7-Zip 해제·전송 포함), 기본 백업/복원의 모든 단계에 실시간 진행률 바와 숫자 <code>%</code> 표시를 적용했습니다."
+          ],
+          "en": [
+            "<strong>Faster Locked Pre-Flash SHA-256 (80 files / <code>16.19 GiB</code>) + Real-Time Progress &amp; Slow-I/O Warning:</strong> Switched to single-open <code>FILE_FLAG_SEQUENTIAL_SCAN</code> locked hashing with a live <code>0–100%</code> progress bar, <code>GiB (%, MB/s)</code> telemetry, and <code>&lt;15 MB/s</code> slow-I/O antivirus/OneDrive guidance.",
+            "<strong>Full <code>0–100%</code> Determinate Progress Bars &amp; Numeric <code>%</code> Across Backup &amp; Restore (<code>575</code> automated tests):</strong> Covers Full Backup (including <code>7z t -bsp1</code> &amp; <code>.7z</code> SHA-256), Full Restore (preflight SHA-256/TAR scan, 7-Zip extraction, transfer), and Basic Backup/Restore."
+          ]
+        }
+      }
+    ],
+    "note": {
+      "ko": "<strong>v1.18 → v1.19 · 원클릭 온라인 Delta OTA 2종 (순정·KSU 공용) &amp; 루팅 양슬롯 정렬 KSU v3.5.0 OTA 2종 &amp; Prep Tool v1.4.0 (GitHub Release v1.19)</strong><div class=\"sizes\"><a href=\"https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.19/TB322FC_OneUI9_v1.18_to_v1.19_Delta_OTA.zip\" target=\"_blank\" rel=\"noopener\">TB322FC v1.18→v1.19 (0.17 MiB)</a><a href=\"https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.19/TB322FC_OneUI9_v1.19_KSU_v3.5.0_Upgrade_OTA.zip\" target=\"_blank\" rel=\"noopener\">TB322FC KSU v3.5.0 정렬 (2.29 MiB · 루팅전용)</a><a href=\"https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.19/TB520FU_OneUI9_v1.18_to_v1.19_Unified_Delta_OTA.zip\" target=\"_blank\" rel=\"noopener\">TB520FU v1.18→v1.19 (0.23 MiB)</a><a href=\"https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.19/TB520FU_OneUI9_v1.19_KSU_v3.5.0_Upgrade_OTA.zip\" target=\"_blank\" rel=\"noopener\">TB520FU KSU v3.5.0 정렬 (2.30 MiB · 루팅전용)</a><a href=\"https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.19/OneUI_Prep_Tool_1.4.0.exe\" target=\"_blank\" rel=\"noopener\">Prep Tool v1.4.0 (52.34 MiB)</a></div>/vendor · /odm · vendor_boot · dtbo · vbmeta.img · persist (및 TB322FC /product) 100% 무변조 · TB520FU 2026-08 롤백 트랙(1785888000) · 양 기종 ota_downloads/ 실경로 Enforcing OTA E2E (AVC 0) · Enforcing(permissive_types==['ksu']) · Play Integrity 3/3 STRONG · Widevine L1 실기 검증 완료.",
+      "en": "<strong>v1.18 → v1.19 · One-Click Online Delta OTAs ×2 (Stock &amp; KSU) &amp; Dual-Slot KSU v3.5.0 Sync OTAs ×2 &amp; Prep Tool v1.4.0 (GitHub Release v1.19)</strong><div class=\"sizes\"><a href=\"https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.19/TB322FC_OneUI9_v1.18_to_v1.19_Delta_OTA.zip\" target=\"_blank\" rel=\"noopener\">TB322FC v1.18→v1.19 (0.17 MiB)</a><a href=\"https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.19/TB322FC_OneUI9_v1.19_KSU_v3.5.0_Upgrade_OTA.zip\" target=\"_blank\" rel=\"noopener\">TB322FC KSU v3.5.0 Sync (2.29 MiB · Root Only)</a><a href=\"https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.19/TB520FU_OneUI9_v1.18_to_v1.19_Unified_Delta_OTA.zip\" target=\"_blank\" rel=\"noopener\">TB520FU v1.18→v1.19 (0.23 MiB)</a><a href=\"https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.19/TB520FU_OneUI9_v1.19_KSU_v3.5.0_Upgrade_OTA.zip\" target=\"_blank\" rel=\"noopener\">TB520FU KSU v3.5.0 Sync (2.30 MiB · Root Only)</a><a href=\"https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.19/OneUI_Prep_Tool_1.4.0.exe\" target=\"_blank\" rel=\"noopener\">Prep Tool v1.4.0 (52.34 MiB)</a></div>/vendor · /odm · vendor_boot · dtbo · vbmeta.img · persist (and TB322FC /product) 100% untouched; TB520FU preserves Aug 2026 rollback track (1785888000); live-verified ota_downloads/ Enforcing OTA E2E (0 AVC), 0-Permissive Enforcing, Play Integrity 3/3 STRONG &amp; Widevine L1."
+    }
+  },
+  {
+    "ver": "v1.18",
+    "latest": false,
     "date": "2027-01-01",
     "title": {
       "ko": "Release v1.18",
@@ -2126,7 +2181,7 @@ const byId = id => document.getElementById(id);
 const all = selector => [...document.querySelectorAll(selector)];
 const tr = (ko,en) => root.lang === 'ko' ? ko : en;
 const save = (key,value) => { try { localStorage.setItem('oneui_changelog_'+key,value); } catch {} };
-const openState = { 'v1.18': true };
+const openState = { 'v1.19': true };
 const tabs = all('[role="tab"]');
 const versions = ['all',...RELEASES.map(r=>r.ver)];
 const devices = ['all','y700','yoga'];
