@@ -3,7 +3,7 @@
 > **Supported Devices:** **Lenovo Legion Y700 4Gen (`TB322FC`)** · **YogaPad Pro 12.7 (`TB520FU`)**  
 > Locked Bootloader (`Verified Boot Green`) · **Play Integrity `3/3 STRONG` & Play Protect Certified (Non-Root)** · Widevine L1 · SELinux Enforcing · Unified Local OTA (Stock & KernelSU)
 
-> 💡 **웹 버전 (기기 필터 · 한국어/English 전환 · Play Integrity 적용 원리 통합):** 👉 [패치내역 웹페이지 바로가기 (Korean)](https://xoey0814.github.io/OneUI9-Lenovo-Unofficial/?lang=ko) · [English](https://xoey0814.github.io/OneUI9-Lenovo-Unofficial/?lang=en) · [Play Integrity 원리](https://xoey0814.github.io/OneUI9-Lenovo-Unofficial/?tab=pi&lang=ko)
+> 💡 **웹 버전 (기기 필터 · 한국어/English 전환 · Play Integrity 적용 원리 통합):** 👉 [패치내역 웹페이지 (Korean)](https://xoey0814.github.io/OneUI9-Lenovo-Unofficial/?lang=ko) · [English](https://xoey0814.github.io/OneUI9-Lenovo-Unofficial/?lang=en) · [설치·업데이트 가이드](https://xoey0814.github.io/OneUI9-Lenovo-Unofficial/?tab=guide&lang=ko) · [Install Guide (EN)](https://xoey0814.github.io/OneUI9-Lenovo-Unofficial/?tab=guide&lang=en) · [Play Integrity 원리](https://xoey0814.github.io/OneUI9-Lenovo-Unofficial/?tab=pi&lang=ko)
 >
 > **지원 범위:** 갤럭시 스토어·Good Lock·**DeX(유선·무선·단독)**·세컨드 스크린·**Smart View(무선 디스플레이)**·**보안 폴더**·**직장 프로필**·**삼성 헬스**·**삼성 TV 플러스**·**비루팅 Play Integrity `3/3 STRONG` & Play 프로텍트 기기 인증** 정상 작동  
 > *(제외: 하드웨어 TEE/VaultKeeper/SAK 필수 Knox 서비스[삼성 패스·삼성 월렛·자동 차단·보안 Wi-Fi·갤러리 비공개 앨범], 퍼스널 데이터 인텔리전스, 온디바이스 오프라인 AI)*
