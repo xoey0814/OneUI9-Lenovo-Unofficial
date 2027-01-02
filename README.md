@@ -13,7 +13,40 @@
 ## 한국어 패치내역 (버전을 클릭해 펼치기)
 
 <details open>
-<summary><strong>Release v1.19 (2027-01-02 · 최신 · Prep Tool v1.4.0)</strong> — Smart View·무선 DeX·세컨드 스크린 Enforcing 복구 · DeX 확장모드 검은 배경화면 수정 · 게임부스터 배터리 절약 오판 롤백 수정 · TB520FU 초기화 카메라 권한 자동 복구 · 원클릭 온라인 OTA 재개 · KSU v3.5.0 양 슬롯 정렬 OTA · Prep Tool v1.4.0</summary>
+<summary><strong>Release v1.20 (2027-01-02 · 최신)</strong> — FlipFont Enforcing 복구 · 갤러리 텍스트 추출(T 버튼) 크래시 수정 · 4단 화면 재생률 UI(최대/최적화 120Hz/일반/고정) · 블러 스터터·BoostFramework 개선 · 선명한 화면/자동밝기 3000ms · 144/165Hz 펜 호환성 · 스피커 저음 튜닝 · TB520FU 카메라 썸네일</summary>
+
+#### 양 기기 공통
+- **갤럭시 FlipFont 서체(기본 · 갤럭시 스토어 · 커스텀) Enforcing 완전 복구 (`system_ext_sepolicy.cil` · `system_ext_file_contexts`):**
+  - 레노버 무변조 `/vendor`에 삼성 순정 `app_fonts_data_file` (`/data/app_fonts`) 정책이 없어 폰트 변경 시 Enforcing에 차단되던 문제를 `SM-X840` 순정 기준 14규칙 + `file_contexts` 정합으로 해결했습니다(`Permissive 0` · `strict neverallow +0`, 0 AVC).
+- **삼성 갤러리 사진 텍스트 추출(`T` 버튼) 강제 종료(`SIGABRT`) 수정 (`libSmartScan.camera.samsung.so`):**
+  - 카메라 사진(JPEG)에서 우하단 `T` 버튼을 누를 때 `DocumentScanner.findDocument` → `/system/lib64/libSmartScan.camera.samsung.so` (`NNet::init_net_options`)가 레노버 `/vendor`에 없는 삼성 전용 모델 경로(`""`)에 `std::string::substr(npos)`를 호출해 `St12out_of_range`로 튕기던 버그를 규명·수정했습니다(1비트 ARM64 패치 `0x4bce8: csinv → csel`, 정상 경로 100% 불변).
+  - `/system/lib64` 공용 라이브러리 레벨 수정이므로 Galaxy Store 최신 갤러리(`15.9.02.2`) 및 향후 업데이트에서도 영구 유지됩니다(양 기기 실기 JPEG `T` 버튼 0크래시·텍스트 추출/번역/복사 캡슐 표시 시각 검증 완료).
+- **4단 화면 재생률 UI &amp; 앱별 주사율 연동 확장 (`SecSettings.apk` · `oneui-sehbt.jar`):**
+  - **설정 → 디스플레이 → 부드러운 모션 및 화면 전환**을 **최대(기본 · 165/144Hz 가변) · 최적화(120Hz 가변) · 일반(60Hz) · 고정(30~165/144Hz)** + **앱별 화면 재생률** 4단으로 확장했습니다.
+  - `oneui-sehbt.jar` `AppRefreshBridge`가 `최적화(120Hz)` 사용 중에도 앱별 `144/165Hz` 규칙 진입 시 피크 주사율을 자동 상향했다가 홈/타 앱 이탈 시 `120Hz`로 안전 복원하도록 연동했습니다.
+- **최근 앱·앱 전환 블러 스터터 및 프레임 페이싱 개선 (`surfaceflinger` · `services.jar`):**
+  - `surfaceflinger` `SkiaRenderEngine` GPU 캐시 배수를 `3.5× → 6.0×`(`132.48 MiB`)로 상향하고 `services.jar`에 Qualcomm `BoostFramework.perfHint`(`0x1083`/`0x1081`)를 연동해 고주사율 전환 끊김을 줄였습니다.
+- **선명한 화면(Vivid) 화이트밸런스 &amp; 자동 밝기 하향 3000ms 디바운스 복원 (`services.jar`):**
+  - `ColorMode=9` 유지 및 자연스러운 화면 무영향 상태에서 선명한 화면 기본 화이트밸런스(`0, 9, 257`)와 자동 밝기 어두워짐 `3000ms` 디바운스를 복원했습니다.
+- **144/165Hz 펜 호환성 개선 &amp; `LenovoPenKB v1.0-r32` (`services.jar` · `oneui-sehbt.jar` · `LenovoPenKB.apk`):**
+  - `AP600U`/레노버 펜 사용 시 선제적 상한 전용(ceiling-only) `120Hz` 캡과 `LenovoPenKB` 내 `120Hz` 호환 토글을 추가해 평소 `144/165Hz`를 유지하면서 필기 미인식·끊김을 해소했습니다.
+- **스피커 Dolby Atmos 저음 튜닝 복원 (`oneui_dax-default.xml`):**
+  - 삼성 `3.10.2` 스키마에 맞춘 기종별 스피커 저음 튜닝을 복원했습니다.
+
+#### 기기별 전용 개선
+- **`TB322FC` (Y700 4세대):** `oneui_app_pins.sh`에 `v1.17`/`v1.18` 초기화(WIPE) 기기용 1회성 `repair_zui_game_v120()` 보정 훅 추가(기본 `peak_refresh_rate=165.0` 유지 · 사용자 명시 거부 보존).
+- **`TB520FU` (YogaPad Pro 12.7):** `ZuiCamera.apk`에 `GalleryBridge`를 정합해 촬영 직후 썸네일 미리보기 탭 시 삼성 갤러리로 정상 연동되도록 수정했습니다(`TB322FC`는 기존 정합 유지).
+
+> **v1.19 → v1.20 · 순정/KSU 공용 원클릭 온라인 Delta OTA 2종 &amp; Prep Tool v1.4.0 (GitHub Release v1.20)**  
+> **TB322FC (Y700 4세대):** [v1.19→v1.20 (53.73 MiB)](https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.20/TB322FC_OneUI9_v1.19_to_v1.20_Delta_OTA.zip)<br>
+> **TB520FU (YogaPad Pro 12.7):** [v1.19→v1.20 (188.48 MiB)](https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.20/TB520FU_OneUI9_v1.19_to_v1.20_Unified_Delta_OTA.zip)<br>
+> **PC 도구:** [OneUI_Prep_Tool_1.4.0.exe (52.34 MiB)](https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.20/OneUI_Prep_Tool_1.4.0.exe)<br>
+> `/vendor` · `/odm` · `vendor_boot` · `dtbo` · `vbmeta.img` · `persist` · `/product` 100% 무변조, `TB520FU` `2026-08` 롤백 트랙(`1785888000`) · 양 기종 `Enforcing (permissive_types==['ksu'])` · `strict neverallow +0` · 10분 딥슬립/실사용 소크 · `Play Integrity 3/3 STRONG` · `Widevine L1` 실기 검증 완료.
+
+</details>
+
+<details>
+<summary><strong>Release v1.19 (2027-01-02 · Prep Tool v1.4.0)</strong> — Smart View·무선 DeX·세컨드 스크린 Enforcing 복구 · DeX 확장모드 검은 배경화면 수정 · 게임부스터 배터리 절약 오판 롤백 수정 · TB520FU 초기화 카메라 권한 자동 복구 · 원클릭 온라인 OTA 재개 · KSU v3.5.0 양 슬롯 정렬 OTA · Prep Tool v1.4.0</summary>
 
 #### 양 기기 공통
 - **Smart View · Miracast · 무선 DeX(UIBC `/dev/uhid` 포함) · 세컨드 스크린 · 삼성 플로우 미러링 Enforcing 완전 복구 (`system_ext_sepolicy.cil`):**
@@ -483,10 +516,43 @@
 ## English Changelog (Click to Expand)
 
 <details>
-<summary><strong>🌐 View Full English Changelog (v1.0 ~ v1.19)</strong></summary>
+<summary><strong>🌐 View Full English Changelog (v1.0 ~ v1.20)</strong></summary>
 
 <details open>
-<summary><strong>Release v1.19 (2027-01-02 · Latest · Prep Tool v1.4.0)</strong> — Smart View / Wireless DeX / Second Screen Enforcing Fix · DeX Extended Mode Black Wallpaper Fix · Game Booster Battery Saver Fix · TB520FU Clean-WIPE ZuiCamera Auto-Repair · One-Click Online OTA · Dual-Slot KSU v3.5.0 Sync · Prep Tool v1.4.0</summary>
+<summary><strong>Release v1.20 (2027-01-02 · Latest)</strong> — FlipFont Enforcing Fix · Gallery T-Button Crash Fix · 4-Tier Refresh Rate UI (Max/Adaptive 120Hz/Standard/Fixed) · Blur Stutter &amp; BoostFramework · Vivid/3000ms Auto-Brightness · 144/165Hz Stylus Cap · Dolby Speaker Bass · TB520FU ZuiCamera GalleryBridge</summary>
+
+#### Common (Both Devices)
+- **Fixed Galaxy FlipFont (Built-in, Galaxy Store &amp; Custom) under 0-Permissive Enforcing (`system_ext_sepolicy.cil`, `system_ext_file_contexts`):**
+  - Added 14 stock `SM-X840` `app_fonts_data_file` (`/data/app_fonts`) SELinux rules and `file_contexts` parity (`0` permissive domains, `+0` strict neverallows, `0 AVC`).
+- **Fixed Samsung Gallery T-Button Text Extraction `SIGABRT` Crash (`libSmartScan.camera.samsung.so`):**
+  - Root-caused the crash when tapping the `T` button on camera photos (JPEG): `DocumentScanner.findDocument` → `/system/lib64/libSmartScan.camera.samsung.so` (`NNet::init_net_options`) called `std::string::substr(npos)` on an empty model path when Samsung-only `/vendor` SNAP models were absent, throwing uncaught `std::out_of_range`.
+  - Applied a surgical 1-bit ARM64 patch (`0x4bce8: csinv → csel`, normal paths 100% unchanged) in shared `/system/lib64`, surviving all Galaxy Store Gallery updates (`15.9.02.2+`). Live-verified on real JPEG photos on both tablets (`0` crashes, extracted text + translate/copy/share capsules visually confirmed).
+- **4-Tier Refresh Rate UI &amp; Adaptive Per-App Peak Lift (`SecSettings.apk`, `oneui-sehbt.jar`):**
+  - Expanded **Settings → Display → Motion smoothness** to **Maximum (default, 165/144Hz adaptive) · Adaptive (120Hz) · Standard (60Hz) · Fixed (30–165/144Hz)** + **Refresh rate by app**.
+  - Updated `AppRefreshBridge` so per-app `144/165Hz` rules temporarily lift `peak_refresh_rate` while using Adaptive `120Hz` and safely restore `120.0Hz` on exit.
+- **Reduced Recents / App-Switch Blur Stutter (`surfaceflinger`, `services.jar`):**
+  - Increased `SkiaRenderEngine` GPU cache multiplier (`3.5× → 6.0×`, `132.48 MiB`) and wired Qualcomm `BoostFramework.perfHint` (`0x1083`/`0x1081`) in `services.jar`.
+- **Restored Vivid White Balance &amp; 3000ms Auto-Brightness Darkening Debounce (`services.jar`):**
+  - Restored Vivid default white balance (`0, 9, 257`, keeping `ColorMode=9` and Natural untouched) and `3000ms` auto-brightness darkening debounce.
+- **Improved 144/165Hz Stylus Compatibility &amp; `LenovoPenKB v1.0-r32` (`services.jar`, `oneui-sehbt.jar`, `LenovoPenKB.apk`):**
+  - Added proactive ceiling-only `120Hz` stylus cap and `LenovoPenKB` `120Hz` toggle while preserving `144/165Hz` during normal use.
+- **Restored Per-Model Dolby Atmos Speaker Bass Tuning (`oneui_dax-default.xml`):**
+  - Restored per-board speaker bass curves in Samsung `3.10.2` DAX schema.
+
+#### Device-Specific
+- **`TB322FC` (Y700 4Gen):** Added one-shot `repair_zui_game_v120()` hook in `oneui_app_pins.sh` for `v1.17`/`v1.18` clean-WIPE installs (preserves default `peak_refresh_rate=165.0` and explicit user denials).
+- **`TB520FU` (YogaPad Pro 12.7):** Added `GalleryBridge` parity to `ZuiCamera.apk` so tapping the thumbnail preview opens Samsung Gallery seamlessly (`TB322FC` already at parity).
+
+> **v1.19 → v1.20 · One-Click Unified Stock/KSU Delta OTAs ×2 &amp; Prep Tool v1.4.0 (GitHub Release v1.20)**  
+> **TB322FC (Y700 4Gen):** [v1.19→v1.20 (53.73 MiB)](https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.20/TB322FC_OneUI9_v1.19_to_v1.20_Delta_OTA.zip)<br>
+> **TB520FU (YogaPad Pro 12.7):** [v1.19→v1.20 (188.48 MiB)](https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.20/TB520FU_OneUI9_v1.19_to_v1.20_Unified_Delta_OTA.zip)<br>
+> **PC Tool:** [OneUI_Prep_Tool_1.4.0.exe (52.34 MiB)](https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.20/OneUI_Prep_Tool_1.4.0.exe)<br>
+> `/vendor` · `/odm` · `vendor_boot` · `dtbo` · `vbmeta.img` · `persist` · `/product` 100% untouched; `TB520FU` preserves Aug 2026 rollback track (`1785888000`); live-verified 0-Permissive Enforcing, `+0` strict neverallows, 10-min deep sleep &amp; active soak, `Play Integrity 3/3 STRONG` &amp; `Widevine L1`.
+
+</details>
+
+<details>
+<summary><strong>Release v1.19 (2027-01-02 · Prep Tool v1.4.0)</strong> — Smart View / Wireless DeX / Second Screen Enforcing Fix · DeX Extended Mode Black Wallpaper Fix · Game Booster Battery Saver Fix · TB520FU Clean-WIPE ZuiCamera Auto-Repair · One-Click Online OTA · Dual-Slot KSU v3.5.0 Sync · Prep Tool v1.4.0</summary>
 
 #### Common (Both Devices)
 - **Fixed Smart View, Miracast, Wireless DeX (incl. UIBC `/dev/uhid`), Second Screen &amp; Samsung Flow Mirroring under 0-Permissive Enforcing (`system_ext_sepolicy.cil`):**

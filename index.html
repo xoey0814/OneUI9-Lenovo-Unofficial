@@ -1094,7 +1094,7 @@ adb -s $serial logcat -d -v threadtime -t 1500 | Select-String 'OneUiKeyAttestat
 <script>
 const UI = {
   ko: {
-    pageTitleChangelog: 'One UI 9.0 Lenovo 포팅 패치내역 (v1.0 ~ v1.19)',
+    pageTitleChangelog: 'One UI 9.0 Lenovo 포팅 패치내역 (v1.0 ~ v1.20)',
     lblVer: '버전',
     lblDev: '기기',
     allVer: '전체 보기',
@@ -1111,12 +1111,12 @@ const UI = {
     infoTitle: '이용 안내 & 유의사항',
     infoItems: [
       '<strong>설치 방법:</strong> 상단 <button class="inline-link-btn" data-open-tab="guide">설치 가이드</button> 탭(또는 풀펌웨어 동봉 <code>사용방법_필독.txt</code>)을 먼저 꼭 읽어주세요. 작업 전 중요 데이터 백업은 필수이며, 모든 설치·사용은 본인 책임 하에 진행합니다.',
-      '<strong>지원 범위 (v1.19 기준):</strong> 갤럭시 스토어, Good Lock, <strong>DeX(유선·무선·단독)</strong>, 세컨드 스크린, <strong>Smart View(무선 디스플레이)</strong>, <strong>보안 폴더</strong>, <strong>직장 프로필</strong>, <strong>삼성 헬스</strong>, <strong>삼성 TV 플러스</strong>, <strong>비루팅 Play Integrity 3/3 STRONG &amp; Play 프로텍트 기기 인증</strong>이 정상 작동합니다. 단, 하드웨어 TEE/VaultKeeper/SAK 필수 Knox 서비스(삼성 패스·월렛·자동 차단·보안 Wi-Fi·갤러리 비공개 앨범), 퍼스널 데이터 인텔리전스, 온디바이스 오프라인 AI는 제외됩니다.',
+      '<strong>지원 범위 (v1.20 기준):</strong> 갤럭시 스토어, Good Lock, <strong>DeX(유선·무선·단독)</strong>, 세컨드 스크린, <strong>Smart View(무선 디스플레이)</strong>, <strong>보안 폴더</strong>, <strong>직장 프로필</strong>, <strong>삼성 헬스</strong>, <strong>삼성 TV 플러스</strong>, <strong>비루팅 Play Integrity 3/3 STRONG &amp; Play 프로텍트 기기 인증</strong>이 정상 작동합니다. 단, 하드웨어 TEE/VaultKeeper/SAK 필수 Knox 서비스(삼성 패스·월렛·자동 차단·보안 Wi-Fi·갤러리 비공개 앨범), 퍼스널 데이터 인텔리전스, 온디바이스 오프라인 AI는 제외됩니다.',
       '<strong>PC 세컨드 스크린 터치 팁:</strong> 윈도우 <code>Win+K</code> 연결 화면에서 <em>\'이 디바이스에서 마우스, 키보드, 터치 및 펜 입력 허용\'</em> 체크박스를 켜 주세요.'
     ]
   },
   en: {
-    pageTitleChangelog: 'One UI 9.0 Lenovo Port Changelog (v1.0 ~ v1.19)',
+    pageTitleChangelog: 'One UI 9.0 Lenovo Port Changelog (v1.0 ~ v1.20)',
     lblVer: 'Ver',
     lblDev: 'Device',
     allVer: 'All',
@@ -1133,7 +1133,7 @@ const UI = {
     infoTitle: 'Usage Notes & Disclaimer',
     infoItems: [
       '<strong>Installation:</strong> Please read the bundled installation guide (<code>사용방법_필독.txt</code>) before flashing. Always back up important data first; install and use at your own risk.',
-      '<strong>Feature Coverage (v1.19):</strong> Core One UI features—Galaxy Store, Good Lock, <strong>DeX (Wired, Wireless &amp; Standalone)</strong>, Second Screen, <strong>Smart View (Wireless Display)</strong>, <strong>Secure Folder</strong>, <strong>Work Profile</strong>, <strong>Samsung Health</strong>, <strong>Samsung TV Plus</strong>, and <strong>non-root Play Integrity 3/3 STRONG &amp; Play Protect Certification</strong>—work normally. Hardware TEE/VaultKeeper/SAK-dependent services (Samsung Pass, Wallet, Auto Blocker, Secure Wi-Fi, Gallery Private Album), Personal Data Intelligence, and on-device Offline AI are excluded.',
+      '<strong>Feature Coverage (v1.20):</strong> Core One UI features—Galaxy Store, Good Lock, <strong>DeX (Wired, Wireless &amp; Standalone)</strong>, Second Screen, <strong>Smart View (Wireless Display)</strong>, <strong>Secure Folder</strong>, <strong>Work Profile</strong>, <strong>Samsung Health</strong>, <strong>Samsung TV Plus</strong>, and <strong>non-root Play Integrity 3/3 STRONG &amp; Play Protect Certification</strong>—work normally. Hardware TEE/VaultKeeper/SAK-dependent services (Samsung Pass, Wallet, Auto Blocker, Secure Wi-Fi, Gallery Private Album), Personal Data Intelligence, and on-device Offline AI are excluded.',
       '<strong>Windows Second Screen Touch Tip:</strong> On your PC (<code>Win+K</code> cast menu), enable <em>"Allow mouse, keyboard, touch, and pen input from this device"</em>.'
     ]
   }
@@ -1141,8 +1141,72 @@ const UI = {
 
 const RELEASES = [
   {
-    "ver": "v1.19",
+    "ver": "v1.20",
     "latest": true,
+    "date": "2027-01-02",
+    "title": {
+      "ko": "Release v1.20",
+      "en": "Release v1.20"
+    },
+    "summary": {
+      "ko": "FlipFont Enforcing 복구 · 갤러리 텍스트 추출(T 버튼) 크래시 수정 · 4단 화면 재생률 UI(최대/최적화 120Hz/일반/고정) · 블러 스터터·BoostFramework 개선 · 선명한 화면/자동밝기 3000ms · 144/165Hz 펜 호환성 · 스피커 저음 튜닝 · TB520FU 카메라 썸네일",
+      "en": "FlipFont Enforcing Fix · Gallery T-Button Crash Fix · 4-Tier Refresh Rate UI (Max/Adaptive 120Hz/Standard/Fixed) · Blur Stutter & BoostFramework · Vivid/3000ms Auto-Brightness · 144/165Hz Stylus Cap · Dolby Speaker Bass · TB520FU ZuiCamera GalleryBridge"
+    },
+    "sections": [
+      {
+        "scope": "common",
+        "items": {
+          "ko": [
+            "<strong>갤럭시 FlipFont 서체(기본 · 갤럭시 스토어 · 커스텀) Enforcing 완전 복구 (<code>system_ext_sepolicy.cil</code> · <code>system_ext_file_contexts</code>):</strong> 레노버 무변조 <code>/vendor</code>로 누락됐던 삼성 순정 <code>app_fonts_data_file</code>(<code>/data/app_fonts</code>) 14규칙 및 <code>file_contexts</code>를 정합화했습니다(<code>Permissive 0</code> · <code>strict neverallow +0</code> · 0 AVC).",
+            "<strong>삼성 갤러리 사진 텍스트 추출(<code>T</code> 버튼) 크래시(<code>SIGABRT</code>) 수정 (<code>libSmartScan.camera.samsung.so</code>):</strong> 카메라 사진(JPEG)에서 <code>T</code> 버튼 탭 시 <code>DocumentScanner.findDocument</code> → <code>NNet::init_net_options</code>가 빈 모델 경로에 <code>std::string::substr(npos)</code>를 호출해 <code>St12out_of_range</code>로 튕기던 문제를 1비트 ARM64 패치(<code>0x4bce8: csinv → csel</code>)로 영구 수정했습니다. Galaxy Store 최신 갤러리(<code>15.9.02.2+</code>) 포함 향후 업데이트에도 유지됩니다.",
+            "<strong>4단 화면 재생률 UI &amp; 앱별 주사율 연동 확장 (<code>SecSettings.apk</code> · <code>oneui-sehbt.jar</code>):</strong> 부드러운 모션 및 화면 전환을 <strong>최대(기본 · 165/144Hz 가변) · 최적화(120Hz 가변) · 일반(60Hz) · 고정(30~165/144Hz)</strong> + <strong>앱별 화면 재생률</strong> 4단으로 확장했습니다. <code>최적화(120Hz)</code> 사용 중에도 앱별 <code>144/165Hz</code> 규칙 진입 시 피크 주사율을 자동 상향하고 이탈 시 <code>120Hz</code>로 안전 복원합니다.",
+            "<strong>최근 앱·앱 전환 블러 스터터 개선 (<code>surfaceflinger</code> · <code>services.jar</code>):</strong> <code>SkiaRenderEngine</code> GPU 캐시 배수를 <code>3.5× → 6.0×</code>(<code>132.48 MiB</code>)로 상향하고 <code>services.jar</code>에 Qualcomm <code>BoostFramework.perfHint</code>를 연동했습니다.",
+            "<strong>선명한 화면(Vivid) 화이트밸런스 &amp; 자동 밝기 하향 3000ms 디바운스 복원 (<code>services.jar</code>):</strong> <code>ColorMode=9</code> 유지·자연스러운 화면 무영향 상태에서 선명한 화면 기본 화이트밸런스(<code>0, 9, 257</code>)와 자동 밝기 어두워짐 <code>3000ms</code> 디바운스를 복원했습니다.",
+            "<strong>144/165Hz 펜 호환성 개선 &amp; <code>LenovoPenKB v1.0-r32</code> (<code>services.jar</code> · <code>oneui-sehbt.jar</code> · <code>LenovoPenKB.apk</code>):</strong> 선제적 상한 전용(ceiling-only) <code>120Hz</code> 펜 캡과 <code>LenovoPenKB</code> 120Hz 호환 토글을 추가해 평소 <code>144/165Hz</code>를 유지하면서 필기 미인식을 해소했습니다.",
+            "<strong>스피커 Dolby Atmos 저음 튜닝 복원 (<code>oneui_dax-default.xml</code>):</strong> 삼성 <code>3.10.2</code> 스키마 호환 기종별 스피커 저음 튜닝을 복원했습니다."
+          ],
+          "en": [
+            "<strong>Fixed Galaxy FlipFont (Built-in / Store / Custom) under 0-Permissive Enforcing (<code>system_ext_sepolicy.cil</code>, <code>system_ext_file_contexts</code>):</strong> Added 14 stock <code>SM-X840</code> <code>app_fonts_data_file</code> (<code>/data/app_fonts</code>) SELinux rules and <code>file_contexts</code> parity (<code>0</code> permissive, <code>+0</code> strict neverallows, 0 AVC).",
+            "<strong>Fixed Samsung Gallery T-Button Text Extraction <code>SIGABRT</code> Crash (<code>libSmartScan.camera.samsung.so</code>):</strong> Fixed uncaught <code>std::out_of_range</code> in <code>NNet::init_net_options</code> when Samsung-only <code>/vendor</code> SNAP models are absent via a 1-bit ARM64 patch (<code>0x4bce8: csinv → csel</code>) in shared <code>/system/lib64</code>, surviving all Galaxy Store Gallery updates (<code>15.9.02.2+</code>).",
+            "<strong>4-Tier Refresh Rate UI &amp; Adaptive Per-App Peak Lift (<code>SecSettings.apk</code>, <code>oneui-sehbt.jar</code>):</strong> Expanded Motion smoothness to <strong>Maximum (default, 165/144Hz adaptive) · Adaptive (120Hz) · Standard (60Hz) · Fixed (30–165/144Hz)</strong> + <strong>Refresh rate by app</strong>. <code>AppRefreshBridge</code> lifts peak rate temporarily for <code>144/165Hz</code> per-app rules under Adaptive <code>120Hz</code> and restores <code>120Hz</code> on exit.",
+            "<strong>Reduced Recents / App-Switch Blur Stutter (<code>surfaceflinger</code>, <code>services.jar</code>):</strong> Raised <code>SkiaRenderEngine</code> GPU cache multiplier (<code>3.5× → 6.0×</code>, <code>132.48 MiB</code>) and wired Qualcomm <code>BoostFramework.perfHint</code>.",
+            "<strong>Restored Vivid White Balance &amp; 3000ms Auto-Brightness Darkening Debounce (<code>services.jar</code>):</strong> Applied Vivid default white balance (<code>0, 9, 257</code> keeping <code>ColorMode=9</code> and Natural untouched) and <code>3000ms</code> darkening debounce.",
+            "<strong>Improved 144/165Hz Stylus Compatibility &amp; <code>LenovoPenKB v1.0-r32</code>:</strong> Added proactive ceiling-only <code>120Hz</code> stylus cap and <code>LenovoPenKB</code> toggle while preserving <code>144/165Hz</code> during normal use.",
+            "<strong>Restored Per-Model Dolby Atmos Speaker Bass Tuning (<code>oneui_dax-default.xml</code>):</strong> Updated speaker bass curves in Samsung <code>3.10.2</code> DAX schema."
+          ]
+        }
+      },
+      {
+        "scope": "y700",
+        "items": {
+          "ko": [
+            "<strong>게임 도우미(<code>ZuiGameHelper</code>) 초기화 1회성 권한 보정 (<code>oneui_app_pins.sh</code>):</strong> <code>v1.17</code>/<code>v1.18</code> 초기화(WIPE) 기기에서 누락될 수 있는 오버레이·미디어 권한을 부팅 시 1회 자동 보정합니다(기본 <code>peak_refresh_rate=165.0</code> 유지 · 사용자 명시 거부 보존)."
+          ],
+          "en": [
+            "<strong>Game Helper (<code>ZuiGameHelper</code>) One-Shot Repair (<code>oneui_app_pins.sh</code>):</strong> Repairs missing overlay/media appops on <code>v1.17</code>/<code>v1.18</code> clean-WIPE installs while keeping default <code>peak_refresh_rate=165.0</code> and explicit user denials intact."
+          ]
+        }
+      },
+      {
+        "scope": "yoga",
+        "items": {
+          "ko": [
+            "<strong><code>ZuiCamera</code> 썸네일 미리보기 삼성 갤러리 연동 수정 (<code>ZuiCamera.apk</code>):</strong> <code>TB520FU</code> <code>ZuiCamera.apk</code>에 <code>GalleryBridge</code>를 정합해 촬영 직후 좌하단 썸네일 탭 시 삼성 갤러리로 매끄럽게 열립니다."
+          ],
+          "en": [
+            "<strong>Fixed <code>ZuiCamera</code> Thumbnail Preview Handoff (<code>ZuiCamera.apk</code>):</strong> Added <code>GalleryBridge</code> parity to <code>TB520FU</code> <code>ZuiCamera.apk</code> so tapping the capture thumbnail opens Samsung Gallery seamlessly."
+          ]
+        }
+      }
+    ],
+    "note": {
+      "ko": "<strong>v1.19 → v1.20 · 원클릭 온라인 Delta OTA 2종 (순정·KSU 공용) &amp; Prep Tool v1.4.0 (GitHub Release v1.20)</strong><div class=\"sizes\"><a href=\"https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.20/TB322FC_OneUI9_v1.19_to_v1.20_Delta_OTA.zip\" target=\"_blank\" rel=\"noopener\">TB322FC v1.19→v1.20 (53.73 MiB)</a><a href=\"https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.20/TB520FU_OneUI9_v1.19_to_v1.20_Unified_Delta_OTA.zip\" target=\"_blank\" rel=\"noopener\">TB520FU v1.19→v1.20 (188.48 MiB)</a><a href=\"https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.20/OneUI_Prep_Tool_1.4.0.exe\" target=\"_blank\" rel=\"noopener\">Prep Tool v1.4.0 (52.34 MiB)</a></div>/vendor · /odm · vendor_boot · dtbo · vbmeta.img · persist · /product 100% 무변조 · TB520FU 2026-08 롤백 트랙(1785888000) · Enforcing(permissive_types==['ksu']) · strict neverallow +0 · 10분 딥슬립/실사용 소크 · Play Integrity 3/3 STRONG · Widevine L1 실기 검증 완료.",
+      "en": "<strong>v1.19 → v1.20 · One-Click Online Delta OTAs ×2 (Stock &amp; KSU) &amp; Prep Tool v1.4.0 (GitHub Release v1.20)</strong><div class=\"sizes\"><a href=\"https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.20/TB322FC_OneUI9_v1.19_to_v1.20_Delta_OTA.zip\" target=\"_blank\" rel=\"noopener\">TB322FC v1.19→v1.20 (53.73 MiB)</a><a href=\"https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.20/TB520FU_OneUI9_v1.19_to_v1.20_Unified_Delta_OTA.zip\" target=\"_blank\" rel=\"noopener\">TB520FU v1.19→v1.20 (188.48 MiB)</a><a href=\"https://github.com/xoey0814/OneUI9-Lenovo-Unofficial/releases/download/v1.20/OneUI_Prep_Tool_1.4.0.exe\" target=\"_blank\" rel=\"noopener\">Prep Tool v1.4.0 (52.34 MiB)</a></div>/vendor · /odm · vendor_boot · dtbo · vbmeta.img · persist · /product 100% untouched; TB520FU preserves Aug 2026 rollback track (1785888000); 0-Permissive Enforcing, +0 strict neverallows, 10-min deep sleep &amp; active soak, Play Integrity 3/3 STRONG &amp; Widevine L1."
+    }
+  },
+  {
+    "ver": "v1.19",
+    "latest": false,
     "tool": "Prep Tool v1.4.0",
     "date": "2027-01-02",
     "title": {
@@ -2181,7 +2245,7 @@ const byId = id => document.getElementById(id);
 const all = selector => [...document.querySelectorAll(selector)];
 const tr = (ko,en) => root.lang === 'ko' ? ko : en;
 const save = (key,value) => { try { localStorage.setItem('oneui_changelog_'+key,value); } catch {} };
-const openState = { 'v1.19': true };
+const openState = { 'v1.20': true };
 const tabs = all('[role="tab"]');
 const versions = ['all',...RELEASES.map(r=>r.ver)];
 const devices = ['all','y700','yoga'];
